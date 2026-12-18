@@ -372,6 +372,37 @@
    "outcome": "4-tap mean: -3.7 dB at 6.25 kHz, nulls at 12.5/25 kHz, -15.2 to -18.3 dB at 22-23 kHz (aliases to 3-2 kHz; 22,021 Hz line -> 2,979 Hz); synthetic float error 1.5e-12, INT10 path within its 0.0097-sigma noise bound. Class-balanced z-scored energy removed (train; val within CIs): b2 accelerometers 1-7 %, axial/radial_b1 45-48 %, microphone 90 %; aliased share of remaining tokens 6-7 % (b1 axial/radial), 30 % (microphone) vs 45-49 % / 93 % for plain [::4] and ~0 for an 80 dB AA FIR. The 22,021 Hz line is present in all 7 sensor channels of every file of every class (coherence with axial_b1 0.86-0.99 vs <=0.33 at 0-5 kHz); its physical RMS is class-independent (bearing-vs-rest AUC 0.50/0.42 train/val) - D017's 'class-discriminative resonance' is a normalization ratio effect. Token energy (z-score before aggregation) preserves that ratio information (AUC 0.70-0.79, equal to the anti-aliased control). Fixed linear spectral probe, validation balanced accuracy: full band 99.93 %, C 99.70 %, deployed INT10 D 99.67 % (D-C -0.03 pp [-0.13, 0.05]); single channels lose up to 18 pp (axial_b1 77.8 -> 60.0 %). INT10 SQNR vs float 36.5-40.2 dB (accelerometers, = theory 9.39e-5 sigma^2), 28.5 dB microphone (rare +-511 clipping); round-half-away adds a +Delta/8 magnitude bias (measured cross term = prediction). 26/26 sanity checks PASS; protected files unchanged.",
    "limitations": "Train/validation only (test not loaded). Validation has 5 normal files. Linear band-energy probe is near ceiling and says nothing about which features the Transformer uses. Source of the 22 kHz line (electrical vs rig-wide tone) not identified. Existing SEQ=1024 vs SEQ=256 normal-recall drop (val 98.9 -> 90.3 %, test 99.0 -> 87.3 %) comes from separately trained models and is not attributable to aggregation without a controlled retraining. No decision-log entry records the SEQ=256 adoption against D017.",
    "next_action": "Advisor discussion. Optional: add DECISION_LOG D019 (SEQ=256 aggregation supersedes D017 rationale, cite SP01). Paper candidates: controlled multi-seed SEQ=1024 vs SEQ=256 (C/E/F) retraining, 22 kHz notch control, explicit window-sigma feature, integer CIC2/half-band decimator on FPGA, per-channel token rates."
+  },
+  {
+   "id": "SP02",
+   "hypothesis": "Giving the SEQ=256 F_1layer Transformer the 8 per-channel window sigmas (removed by per-window z-score) as a standardized log feature concatenated to the pooled representation improves classification, especially Normal recall, at the cost of sensor-gain robustness.",
+   "status": "software-measured",
+   "depends_on": [
+    "SP01"
+   ],
+   "command": "python -m pytest tests/test_sp02_amplitude.py -q; python -m tools.research.sp02_amplitude verify --n-files 4; python kaggle/sp02_amplitude/build_kernels.py --amp-feature log; kaggle kernels push -p kaggle/sp02_amplitude/stage1; kaggle kernels push -p kaggle/sp02_amplitude/stage2; kaggle kernels output mehrdadsheikhabbasi/fpga-fault-sp02-stage1-amplitude-probe -p <dir1>; kaggle kernels output mehrdadsheikhabbasi/fpga-fault-sp02-stage2-amplitude-transformer -p <dir2>; python -m tools.research.sp02_amplitude report --stage1 <dir1>/sp02_stage1 --stage2 <dir2>/sp02_stage2 --out artifacts/research/SP02_20261218",
+   "outputs": [
+    "artifacts/research/SP02_20261218/stage1/stage1_results.json",
+    "artifacts/research/SP02_20261218/stage1/stage1_val_predictions.npz",
+    "artifacts/research/SP02_20261218/stage2/stage2_results.json",
+    "artifacts/research/SP02_20261218/stage2/stage2_val_logits.npz",
+    "artifacts/research/SP02_20261218/stage2/A_control/best.pt",
+    "artifacts/research/SP02_20261218/stage2/B_amplitude/best.pt",
+    "artifacts/research/SP02_20261218/stage2/amp_standardizer.json",
+    "artifacts/research/SP02_20261218/sanity_checks.json",
+    "artifacts/research/SP02_20261218/*.csv",
+    "artifacts/research/SP02_20261218/figures/",
+    "artifacts/research/SP02_20261218/kaggle_logs/",
+    "docs/reports/amplitude_aware_transformer_20261218.md",
+    "docs/reports/amplitude_aware_transformer_fa_20261218.md"
+   ],
+   "kaggle_runs": {
+    "stage1": "mehrdadsheikhabbasi/fpga-fault-sp02-stage1-amplitude-probe v1 (ERROR: nvidia-smi on CPU, before data work), v2 complete (CPU, 754 s)",
+    "stage2": "mehrdadsheikhabbasi/fpga-fault-sp02-stage2-amplitude-transformer v1 complete (Tesla T4, torch 2.11.0, 3,581 s)"
+   },
+   "outcome": "Stage 1 (Kaggle CPU, all 1,365 train / 195 val files; fixed probes train->val; file bootstrap): log sigma alone 84.8 % balanced acc (LR; sigma 78.3 %), 96.3 % with GBDT; spectral+log sigma vs spectral (LR) +0.24 pp bal. acc [0.13, 0.36], Normal recall +0.74 pp [0.33, 1.15], false alarms 0.98 -> 0.25 % -> log sigma chosen. Stage 2 (Kaggle T4, one matched seed, identical budget/order/selection; B == A at init): validation A vs B accuracy 98.19 -> 99.55 % (+1.36 [0.82, 2.08]), balanced 98.00 -> 99.37 % (+1.37 [0.75, 1.98]), macro-F1 96.10 -> 99.45 % (+3.35 [2.28, 4.58]), Normal recall 95.98 -> 98.69 % (+2.70 [0.74, 4.51]), false-alarm 4.02 -> 1.31 %, fault recall 99.53 -> 99.99 %; 4/5 Normal files better, 1 slightly worse (94.7 -> 93.9 %). Params 9,492 -> 9,620; MAC +128 (+0.002 %). Gain robustness: A exactly invariant (0 changed predictions end-to-end); B Normal recall 94.2 % at global x1.1, 83.7 % at x1.25, 42.9 % at x2, can drop to ~0 % with one channel at x0.5/x2 (radial_b1, tangential_b1); +-10 % per-channel errors drop it to 85.9 % in 1/5 draws. 22/22 report sanity checks PASS; checkpoints reproduce Kaggle logits locally (<=1.3e-5).",
+   "limitations": "Single seed; validation-only and the same validation set selected both checkpoints; 5 Normal validation files; control hit the 30-epoch budget while still improving; synthetic multiplicative gain only; one rig (MAFAULDA) so absolute levels may not transfer; hardware numbers are estimates (no synthesis/board); test split not evaluated.",
+   "next_action": "Multi-seed (3-5) A/B with a longer-budget A; robust amplitude variants (gain augmentation, relative log-sigma across channels, coarse/clipped features, drop mic/radial_b1 amplitude) selected under a gain-perturbation protocol; only then INT10 export/HLS. Final locked test evaluation afterwards."
   }
  ],
  "conditional_branches": {

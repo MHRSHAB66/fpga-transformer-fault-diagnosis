@@ -1,0 +1,19 @@
+{
+  "id": "mehrdadsheikhabbasi/fpga-fault-sp02-stage2-amplitude-transformer",
+  "title": "FPGA Fault SP02 Stage2 Amplitude Transformer",
+  "code_file": "sp02-stage2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "mehrdadsheikhabbasi/fpga-fault-src",
+    "vuxuancu/mafaulda-full"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

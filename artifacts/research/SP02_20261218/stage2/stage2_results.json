@@ -1,0 +1,4902 @@
+{
+ "arms": {
+  "A_control": {
+   "best_epoch": 27,
+   "best_val_macro_f1": 0.9610100850406347,
+   "epochs_run": 30,
+   "seconds": 1407.1903195381165,
+   "params": 9492
+  },
+  "B_amplitude": {
+   "best_epoch": 11,
+   "best_val_macro_f1": 0.9945020445686554,
+   "epochs_run": 17,
+   "seconds": 797.5536534786224,
+   "params": 9620,
+   "init_max_abs_logit_diff_vs_A": 0.0
+  }
+ },
+ "amp_feature": "log",
+ "debug_max_files_per_class": 0,
+ "epochs_budget": 30,
+ "A": {
+  "accuracy": 0.9819041614123581,
+  "balanced_accuracy": 0.9799871860941265,
+  "macro_f1": 0.9610100850406347,
+  "precision": [
+   0.8418404025880661,
+   0.956397426733381,
+   0.9798275581584512,
+   0.9989412179914513
+  ],
+  "recall": [
+   0.9598360655737705,
+   0.9970193740685543,
+   0.9873770491803279,
+   0.9757162555538532
+  ],
+  "f1": [
+   0.8969743393335887,
+   0.9762860269974463,
+   0.9835878174246755,
+   0.9871921564068283
+  ],
+  "normal_recall": 0.9598360655737705,
+  "false_alarm_rate": 0.04016393442622951,
+  "fault_recall": 0.9952545297670405,
+  "missed_fault_rate": 0.004745470232959448,
+  "confusion": [
+   [
+    1171,
+    0,
+    49,
+    0
+   ],
+   [
+    9,
+    8028,
+    13,
+    2
+   ],
+   [
+    117,
+    12,
+    12046,
+    25
+   ],
+   [
+    94,
+    354,
+    186,
+    25474
+   ]
+  ],
+  "windows": 47580,
+  "ci": {
+   "accuracy": [
+    0.9742528373266078,
+    0.9877049180327869
+   ],
+   "balanced_accuracy": [
+    0.9748575156633749,
+    0.9849112785004944
+   ],
+   "macro_f1": [
+    0.9478200484579868,
+    0.97289145112188
+   ],
+   "normal_recall": [
+    0.9483606557377049,
+    0.9729508196721312
+   ],
+   "false_alarm_rate": [
+    0.027049180327868853,
+    0.051639344262295085
+   ],
+   "fault_recall": [
+    0.9927518334771355,
+    0.997411561691113
+   ]
+  }
+ },
+ "B": {
+  "accuracy": 0.9955443463640185,
+  "balanced_accuracy": 0.993682216295017,
+  "macro_f1": 0.9945020445686554,
+  "precision": [
+   0.9966887417218543,
+   0.9941853272299889,
+   0.993689559088674,
+   0.9967800053666577
+  ],
+  "recall": [
+   0.9868852459016394,
+   0.998012916045703,
+   0.9938524590163934,
+   0.9959782442163322
+  ],
+  "f1": [
+   0.9917627677100495,
+   0.9960954446854664,
+   0.9937710023768542,
+   0.9963789635022512
+  ],
+  "normal_recall": 0.9868852459016394,
+  "false_alarm_rate": 0.013114754098360656,
+  "fault_recall": 0.9999137187230371,
+  "missed_fault_rate": 8.628127696289905e-05,
+  "confusion": [
+   [
+    1204,
+    0,
+    5,
+    11
+   ],
+   [
+    0,
+    8036,
+    16,
+    0
+   ],
+   [
+    2,
+    0,
+    12125,
+    73
+   ],
+   [
+    2,
+    47,
+    56,
+    26003
+   ]
+  ],
+  "windows": 47580,
+  "ci": {
+   "accuracy": [
+    0.9918658049600673,
+    0.9981720260613703
+   ],
+   "balanced_accuracy": [
+    0.9871574903315365,
+    0.998421020376896
+   ],
+   "macro_f1": [
+    0.9903289027985547,
+    0.9978968338251801
+   ],
+   "normal_recall": [
+    0.9622950819672131,
+    1.0
+   ],
+   "false_alarm_rate": [
+    0.0,
+    0.03770491803278689
+   ],
+   "fault_recall": [
+    0.9997842968075927,
+    1.0
+   ]
+  }
+ },
+ "paired_B_minus_A": {
+  "accuracy": {
+   "point": 0.013640184951660306,
+   "ci": [
+    0.008174127784783571,
+    0.02076660361496426
+   ],
+   "p_le_0": 0.0
+  },
+  "balanced_accuracy": {
+   "point": 0.013695030200890468,
+   "ci": [
+    0.007467933316619465,
+    0.019820400893027123
+   ],
+   "p_le_0": 0.0
+  },
+  "macro_f1": {
+   "point": 0.033491959528020754,
+   "ci": [
+    0.022763503740139794,
+    0.04575217947621882
+   ],
+   "p_le_0": 0.0
+  },
+  "normal_recall": {
+   "point": 0.02704918032786885,
+   "ci": [
+    0.007377049180327888,
+    0.04508196721311475
+   ],
+   "p_le_0": 0.005
+  },
+  "false_alarm_rate": {
+   "point": -0.027049180327868853,
+   "ci": [
+    -0.045081967213114756,
+    -0.007377049180327867
+   ],
+   "p_le_0": 0.995
+  },
+  "fault_recall": {
+   "point": 0.004659188955996596,
+   "ci": [
+    0.0025668679896462265,
+    0.00713977566867996
+   ],
+   "p_le_0": 0.0
+  }
+ },
+ "changed_predictions": 952,
+ "coverage": {
+  "train_files": 1365,
+  "val_files": 195,
+  "train_windows": 333060,
+  "val_windows": 47580,
+  "test_files_listed_not_loaded": 391,
+  "val_files_per_class": [
+   5,
+   33,
+   50,
+   107
+  ]
+ },
+ "ops": {
+  "A": {
+   "mac": {
+    "input_projection": 65536,
+    "qkv": 786432,
+    "scores": 2097152,
+    "attn_x_v": 2097152,
+    "out_projection": 262144,
+    "ffn": 1048576,
+    "head": 576
+   },
+   "mac_total": 6357568,
+   "other": {
+    "softmax_exp": 262144,
+    "layernorm_elems": 16416,
+    "gelu": 16400,
+    "pool_adds": 8192,
+    "amp_log": 0,
+    "amp_affine": 0
+   }
+  },
+  "B": {
+   "mac": {
+    "input_projection": 65536,
+    "qkv": 786432,
+    "scores": 2097152,
+    "attn_x_v": 2097152,
+    "out_projection": 262144,
+    "ffn": 1048576,
+    "head": 704
+   },
+   "mac_total": 6357696,
+   "other": {
+    "softmax_exp": 262144,
+    "layernorm_elems": 16416,
+    "gelu": 16400,
+    "pool_adds": 8192,
+    "amp_log": 8,
+    "amp_affine": 8
+   }
+  }
+ },
+ "device": "Tesla T4",
+ "torch": "2.11.0+cu130",
+ "data_seconds": 1322.6066195964813,
+ "per_file": [
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/15g/40.1408.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/6g/54.6816.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9713114754098361,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    7,
+    0,
+    237
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/20g/61.44.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/6g/32.9728.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/35g/56.5248.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9754098360655737,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    6,
+    0,
+    238
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/35g/42.5984.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/normal/57.9584.csv",
+   "label": "normal",
+   "windows": 244,
+   "A_correct": 0.9672131147540983,
+   "B_correct": 0.9959016393442623,
+   "A_predicted": [
+    236,
+    0,
+    8,
+    0
+   ],
+   "B_predicted": [
+    243,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/15g/60.2112.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.78mm/56.5248.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/0.51mm/55.5008.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9795081967213115,
+   "B_correct": 0.7786885245901639,
+   "A_predicted": [
+    4,
+    0,
+    239,
+    1
+   ],
+   "B_predicted": [
+    0,
+    0,
+    190,
+    54
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/6g/37.2736.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/6g/30.72.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/35g/50.5856.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    1,
+    0,
+    243
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/20g/51.2.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/6g/26.8288.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.78mm/15.9744.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9877049180327869,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    3,
+    241,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/6g/42.3936.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9836065573770492,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    4,
+    0,
+    240
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/15g/53.8624.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/ball_fault/35g/19.456.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/6g/38.2976.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/0g/38.2976.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9221311475409836,
+   "B_correct": 0.9713114754098361,
+   "A_predicted": [
+    9,
+    0,
+    10,
+    225
+   ],
+   "B_predicted": [
+    0,
+    0,
+    7,
+    237
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/35g/46.4896.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/20g/49.3568.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.78mm/50.3808.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.40mm/37.888.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/20g/13.312.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.7663934426229508,
+   "B_correct": 0.9877049180327869,
+   "A_predicted": [
+    8,
+    2,
+    47,
+    187
+   ],
+   "B_predicted": [
+    0,
+    0,
+    3,
+    241
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/6g/50.5856.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/6g/35.6352.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/6g/21.7088.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/ball_fault/6g/16.9984.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/20g/21.7088.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/6g/45.4656.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9713114754098361,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    7,
+    0,
+    237
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/0.5mm/44.8512.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    1,
+    0,
+    243,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/25g/45.8752.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/6g/32.768.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/35g/32.9728.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/0g/55.0912.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/0g/58.5728.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9549180327868853,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    11,
+    233
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/6g/51.2.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.78mm/57.344.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/20g/21.504.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.78mm/23.9616.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/0.63mm/13.312.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.8524590163934426,
+   "B_correct": 0.9713114754098361,
+   "A_predicted": [
+    32,
+    2,
+    208,
+    2
+   ],
+   "B_predicted": [
+    1,
+    0,
+    237,
+    6
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/0.51mm/37.6832.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/20g/57.344.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/ball_fault/0g/40.3456.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/15g/58.1632.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.40mm/52.0192.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/6g/33.3824.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.40mm/54.272.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/6g/14.336.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    1,
+    243
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/30g/54.0672.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/0g/59.392.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/normal/23.552.csv",
+   "label": "normal",
+   "windows": 244,
+   "A_correct": 0.9549180327868853,
+   "B_correct": 1.0,
+   "A_predicted": [
+    233,
+    0,
+    11,
+    0
+   ],
+   "B_predicted": [
+    244,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/1.0mm/42.3936.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/20g/24.3712.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/1.5mm/30.5152.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/20g/53.4528.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/25g/39.5264.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/0.5mm/16.384.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9180327868852459,
+   "B_correct": 1.0,
+   "A_predicted": [
+    17,
+    1,
+    224,
+    2
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/30g/18.2272.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    243,
+    0,
+    1
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/35g/48.9472.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/2.0mm/56.32.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/20g/50.5856.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/0g/23.1424.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9713114754098361,
+   "B_correct": 1.0,
+   "A_predicted": [
+    1,
+    1,
+    5,
+    237
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.27mm/15.36.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9877049180327869,
+   "B_correct": 1.0,
+   "A_predicted": [
+    2,
+    1,
+    241,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/6g/14.336.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.8688524590163934,
+   "B_correct": 0.9959016393442623,
+   "A_predicted": [
+    27,
+    0,
+    5,
+    212
+   ],
+   "B_predicted": [
+    0,
+    0,
+    1,
+    243
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/20g/60.6208.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9467213114754098,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    13,
+    0,
+    231
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.40mm/40.7552.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    1,
+    0,
+    243,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/35g/31.1296.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9877049180327869,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    3,
+    0,
+    241
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/25g/27.2384.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/normal/32.9728.csv",
+   "label": "normal",
+   "windows": 244,
+   "A_correct": 0.9836065573770492,
+   "B_correct": 1.0,
+   "A_predicted": [
+    240,
+    0,
+    4,
+    0
+   ],
+   "B_predicted": [
+    244,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/35g/18.2272.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9426229508196722,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    14,
+    0,
+    230
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/20g/29.696.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9467213114754098,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    13,
+    0,
+    231
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/ball_fault/6g/41.5744.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/1.0mm/13.7216.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9385245901639344,
+   "B_correct": 0.9713114754098361,
+   "A_predicted": [
+    13,
+    0,
+    229,
+    2
+   ],
+   "B_predicted": [
+    0,
+    0,
+    237,
+    7
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/6g/57.5488.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/6g/58.1632.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/2.0mm/33.5872.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/20g/16.384.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9836065573770492,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    4,
+    0,
+    240
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/6g/29.0816.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/10g/29.4912.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/35g/35.2256.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9754098360655737,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    6,
+    0,
+    238
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/6g/46.4896.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/20g/14.5408.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9385245901639344,
+   "B_correct": 1.0,
+   "A_predicted": [
+    3,
+    3,
+    9,
+    229
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/20g/57.5488.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/6g/54.4768.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/0.63mm/33.5872.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/6g/49.9712.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/6g/17.2032.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/6g/55.7056.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/0g/46.2848.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    1,
+    243
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.27mm/43.4176.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/35g/55.0912.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/35g/28.672.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.6229508196721312,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    92,
+    0,
+    152
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/0g/52.8384.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/0.63mm/37.2736.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/35g/42.1888.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/35g/48.7424.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/20g/58.1632.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.78mm/20.48.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    1,
+    243,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/6g/21.2992.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    1,
+    243
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/20g/57.9584.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9877049180327869,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    3,
+    0,
+    241
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/20g/22.7328.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/20g/16.384.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9467213114754098,
+   "B_correct": 0.9467213114754098,
+   "A_predicted": [
+    10,
+    3,
+    0,
+    231
+   ],
+   "B_predicted": [
+    0,
+    0,
+    13,
+    231
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/15g/51.4048.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/ball_fault/0g/60.416.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/20g/30.72.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/20g/31.1296.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9877049180327869,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    3,
+    0,
+    241
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/0g/15.5648.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9098360655737705,
+   "B_correct": 0.8852459016393442,
+   "A_predicted": [
+    13,
+    0,
+    9,
+    222
+   ],
+   "B_predicted": [
+    2,
+    0,
+    26,
+    216
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/0g/14.1312.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9180327868852459,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    20,
+    224
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/35g/40.96.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/35g/50.5856.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9426229508196722,
+   "B_correct": 0.9918032786885246,
+   "A_predicted": [
+    0,
+    14,
+    0,
+    230
+   ],
+   "B_predicted": [
+    0,
+    2,
+    0,
+    242
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/0g/39.5264.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9467213114754098,
+   "B_correct": 0.9959016393442623,
+   "A_predicted": [
+    2,
+    0,
+    11,
+    231
+   ],
+   "B_predicted": [
+    0,
+    0,
+    1,
+    243
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/0.63mm/36.6592.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/6g/17.408.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 0.9098360655737705,
+   "B_correct": 0.9344262295081968,
+   "A_predicted": [
+    9,
+    222,
+    13,
+    0
+   ],
+   "B_predicted": [
+    0,
+    228,
+    16,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/0g/31.744.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9754098360655737,
+   "B_correct": 1.0,
+   "A_predicted": [
+    1,
+    0,
+    5,
+    238
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/20g/12.9024.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9672131147540983,
+   "B_correct": 0.9877049180327869,
+   "A_predicted": [
+    0,
+    0,
+    8,
+    236
+   ],
+   "B_predicted": [
+    0,
+    0,
+    3,
+    241
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/20g/37.0688.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9590163934426229,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    10,
+    0,
+    234
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/0.51mm/61.2352.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/20g/16.9984.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    1,
+    0,
+    0,
+    243
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/6g/30.5152.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/15g/34.816.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/0g/33.792.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9836065573770492,
+   "B_correct": 1.0,
+   "A_predicted": [
+    1,
+    0,
+    3,
+    240
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/15g/27.8528.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/25g/15.1552.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/25g/20.6848.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/35g/43.4176.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9754098360655737,
+   "B_correct": 0.9959016393442623,
+   "A_predicted": [
+    0,
+    6,
+    0,
+    238
+   ],
+   "B_predicted": [
+    0,
+    1,
+    0,
+    243
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/1.0mm/34.6112.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9877049180327869,
+   "B_correct": 1.0,
+   "A_predicted": [
+    2,
+    0,
+    241,
+    1
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/20g/18.2272.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    1,
+    0,
+    0,
+    243
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.90mm/49.3568.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/10g/22.9376.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/6g/40.5504.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    1,
+    0,
+    243
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.78mm/48.128.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/20g/44.4416.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/ball_fault/0g/45.2608.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/0g/24.576.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/0g/47.9232.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/20g/31.9488.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9057377049180327,
+   "B_correct": 0.9631147540983607,
+   "A_predicted": [
+    0,
+    23,
+    0,
+    221
+   ],
+   "B_predicted": [
+    0,
+    9,
+    0,
+    235
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/0g/22.3232.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9180327868852459,
+   "B_correct": 1.0,
+   "A_predicted": [
+    8,
+    1,
+    11,
+    224
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/35g/39.1168.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    243,
+    0,
+    1
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/normal/14.336.csv",
+   "label": "normal",
+   "windows": 244,
+   "A_correct": 0.9467213114754098,
+   "B_correct": 0.9385245901639344,
+   "A_predicted": [
+    231,
+    0,
+    13,
+    0
+   ],
+   "B_predicted": [
+    229,
+    0,
+    4,
+    11
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/0.63mm/31.1296.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/10g/13.9264.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/ball_fault/35g/26.4192.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.78mm/38.0928.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/ball_fault/0g/47.5136.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/20g/32.3584.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9713114754098361,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    7,
+    0,
+    237
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/35g/49.5616.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/0g/33.1776.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9631147540983607,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    9,
+    235
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.27mm/28.672.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/6g/60.6208.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/0.5mm/18.8416.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9016393442622951,
+   "B_correct": 1.0,
+   "A_predicted": [
+    20,
+    0,
+    220,
+    4
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/ball_fault/0g/27.4432.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/1.5mm/53.8624.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/2.0mm/34.2016.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.40mm/44.6464.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/20g/36.864.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/ball_fault/6g/48.5376.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/0.63mm/45.2608.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.40mm/36.0448.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/6g/37.6832.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.40mm/42.3936.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/6g/31.5392.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/0g/56.5248.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.8975409836065574,
+   "B_correct": 0.9918032786885246,
+   "A_predicted": [
+    5,
+    0,
+    20,
+    219
+   ],
+   "B_predicted": [
+    0,
+    0,
+    2,
+    242
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/1.0mm/50.176.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/0g/23.9616.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/1.0mm/23.7568.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.8934426229508197,
+   "B_correct": 1.0,
+   "A_predicted": [
+    15,
+    0,
+    218,
+    11
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/0.5mm/50.176.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 0.9959016393442623,
+   "A_predicted": [
+    1,
+    0,
+    243,
+    0
+   ],
+   "B_predicted": [
+    1,
+    0,
+    243,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/0g/55.296.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/1.5mm/50.5856.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 0.9754098360655737,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    238,
+    6
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/10g/27.648.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/15g/49.5616.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/1.0mm/43.4176.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/0.5mm/37.888.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9918032786885246,
+   "B_correct": 1.0,
+   "A_predicted": [
+    2,
+    0,
+    242,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/0g/35.2256.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9877049180327869,
+   "B_correct": 1.0,
+   "A_predicted": [
+    3,
+    0,
+    0,
+    241
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/1.5mm/20.6848.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9590163934426229,
+   "B_correct": 1.0,
+   "A_predicted": [
+    6,
+    2,
+    234,
+    2
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/20g/20.6848.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/0g/45.6704.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/25g/37.6832.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/ball_fault/6g/42.3936.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/0.51mm/32.3584.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/6g/53.6576.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9795081967213115,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    5,
+    0,
+    239
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/15g/19.6608.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/outer_race/20g/57.5488.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/0.63mm/25.6.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/35g/20.2752.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.610655737704918,
+   "B_correct": 0.8565573770491803,
+   "A_predicted": [
+    0,
+    95,
+    0,
+    149
+   ],
+   "B_predicted": [
+    0,
+    35,
+    0,
+    209
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/normal/59.5968.csv",
+   "label": "normal",
+   "windows": 244,
+   "A_correct": 0.9467213114754098,
+   "B_correct": 1.0,
+   "A_predicted": [
+    231,
+    0,
+    13,
+    0
+   ],
+   "B_predicted": [
+    244,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/vertical-misalignment/1.78mm/15.1552.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 0.9877049180327869,
+   "B_correct": 1.0,
+   "A_predicted": [
+    1,
+    2,
+    241,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/horizontal-misalignment/2.0mm/24.1664.csv",
+   "label": "misalignment",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    244,
+    0
+   ],
+   "B_predicted": [
+    0,
+    0,
+    244,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/imbalance/15g/46.4896.csv",
+   "label": "imbalance",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    244,
+    0,
+    0
+   ],
+   "B_predicted": [
+    0,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/cage_fault/35g/36.4544.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    0,
+    0,
+    244
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/cage_fault/20g/43.4176.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    1,
+    0,
+    243
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/overhang/outer_race/20g/23.552.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9754098360655737,
+   "B_correct": 1.0,
+   "A_predicted": [
+    0,
+    6,
+    0,
+    238
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  },
+  {
+   "file": "/kaggle/input/datasets/vuxuancu/mafaulda-full/mafaulda/underhang/ball_fault/20g/14.1312.csv",
+   "label": "bearing_fault",
+   "windows": 244,
+   "A_correct": 0.9959016393442623,
+   "B_correct": 1.0,
+   "A_predicted": [
+    1,
+    0,
+    0,
+    243
+   ],
+   "B_predicted": [
+    0,
+    0,
+    0,
+    244
+   ]
+  }
+ ],
+ "gain_study": {
+  "B_head_grid": [
+   {
+    "scenario": "global x0.5",
+    "kind": "global",
+    "accuracy": 0.9653005464480874,
+    "balanced_accuracy": 0.9501534012563199,
+    "macro_f1": 0.9492787991092851,
+    "normal_recall": 0.8991803278688525,
+    "false_alarm_rate": 0.10081967213114754,
+    "fault_recall": 0.9979508196721312,
+    "recall": [
+     0.8991803278688525,
+     1.0,
+     0.9248360655737705,
+     0.9765972115826567
+    ],
+    "changed_vs_nominal": 1600
+   },
+   {
+    "scenario": "global x0.63",
+    "kind": "global",
+    "accuracy": 0.9816309373686423,
+    "balanced_accuracy": 0.9795748429600122,
+    "macro_f1": 0.9757627275061143,
+    "normal_recall": 0.9721311475409836,
+    "false_alarm_rate": 0.027868852459016394,
+    "fault_recall": 0.9986842105263158,
+    "recall": [
+     0.9721311475409836,
+     1.0,
+     0.959344262295082,
+     0.9868239620039835
+    ],
+    "changed_vs_nominal": 806
+   },
+   {
+    "scenario": "global x0.8",
+    "kind": "global",
+    "accuracy": 0.9925809163514081,
+    "balanced_accuracy": 0.9915177108142866,
+    "macro_f1": 0.989968020632946,
+    "normal_recall": 0.9877049180327869,
+    "false_alarm_rate": 0.012295081967213115,
+    "fault_recall": 0.9993960310612597,
+    "recall": [
+     0.9877049180327869,
+     0.9998758072528564,
+     0.9838524590163934,
+     0.9946376589551096
+    ],
+    "changed_vs_nominal": 253
+   },
+   {
+    "scenario": "global x0.9",
+    "kind": "global",
+    "accuracy": 0.9947667087011349,
+    "balanced_accuracy": 0.99385461788097,
+    "macro_f1": 0.9932284539478281,
+    "normal_recall": 0.9901639344262295,
+    "false_alarm_rate": 0.009836065573770493,
+    "fault_recall": 0.9996764452113891,
+    "recall": [
+     0.9901639344262295,
+     0.9992548435171386,
+     0.990327868852459,
+     0.9956718247280527
+    ],
+    "changed_vs_nominal": 110
+   },
+   {
+    "scenario": "global x1.0",
+    "kind": "global",
+    "accuracy": 0.9955443463640185,
+    "balanced_accuracy": 0.993682216295017,
+    "macro_f1": 0.9945020445686554,
+    "normal_recall": 0.9868852459016394,
+    "false_alarm_rate": 0.013114754098360656,
+    "fault_recall": 0.9999137187230371,
+    "recall": [
+     0.9868852459016394,
+     0.998012916045703,
+     0.9938524590163934,
+     0.9959782442163322
+    ],
+    "changed_vs_nominal": 0
+   },
+   {
+    "scenario": "global x1.1",
+    "kind": "global",
+    "accuracy": 0.9935477091214796,
+    "balanced_accuracy": 0.981439103769424,
+    "macro_f1": 0.9873942306587866,
+    "normal_recall": 0.9418032786885245,
+    "false_alarm_rate": 0.05819672131147541,
+    "fault_recall": 0.9998921484037964,
+    "recall": [
+     0.9418032786885245,
+     0.994287133631396,
+     0.9942622950819672,
+     0.9954037076758082
+    ],
+    "changed_vs_nominal": 158
+   },
+   {
+    "scenario": "global x1.25",
+    "kind": "global",
+    "accuracy": 0.9882513661202186,
+    "balanced_accuracy": 0.9526880417473339,
+    "macro_f1": 0.9696188299658522,
+    "normal_recall": 0.8368852459016394,
+    "false_alarm_rate": 0.16311475409836065,
+    "fault_recall": 0.9999137187230371,
+    "recall": [
+     0.8368852459016394,
+     0.9875807252856433,
+     0.9929508196721312,
+     0.9933353761299218
+    ],
+    "changed_vs_nominal": 436
+   },
+   {
+    "scenario": "global x1.6",
+    "kind": "global",
+    "accuracy": 0.9799495586380832,
+    "balanced_accuracy": 0.9166066014828845,
+    "macro_f1": 0.9447380082145387,
+    "normal_recall": 0.7147540983606557,
+    "false_alarm_rate": 0.28524590163934427,
+    "fault_recall": 0.9999784296807592,
+    "recall": [
+     0.7147540983606557,
+     0.9744162940884252,
+     0.9860655737704918,
+     0.9911904397119656
+    ],
+    "changed_vs_nominal": 855
+   },
+   {
+    "scenario": "global x2.0",
+    "kind": "global",
+    "accuracy": 0.9694199243379571,
+    "balanced_accuracy": 0.8407788684299715,
+    "macro_f1": 0.8819127482565505,
+    "normal_recall": 0.42868852459016393,
+    "false_alarm_rate": 0.5713114754098361,
+    "fault_recall": 1.0,
+    "recall": [
+     0.42868852459016393,
+     0.9692001987083955,
+     0.9713934426229508,
+     0.993833307798376
+    ],
+    "changed_vs_nominal": 1378
+   },
+   {
+    "scenario": "per-channel spread 0.1 draw 0",
+    "kind": "spread_0.1",
+    "accuracy": 0.9944724674232871,
+    "balanced_accuracy": 0.99509428202664,
+    "macro_f1": 0.9935265337388902,
+    "normal_recall": 0.9934426229508196,
+    "false_alarm_rate": 0.006557377049180328,
+    "fault_recall": 0.9997195858498705,
+    "recall": [
+     0.9934426229508196,
+     0.99826130153999,
+     0.9960655737704918,
+     0.9926076298452582
+    ],
+    "changed_vs_nominal": 135
+   },
+   {
+    "scenario": "per-channel spread 0.1 draw 1",
+    "kind": "spread_0.1",
+    "accuracy": 0.990941572089113,
+    "balanced_accuracy": 0.9590813218751015,
+    "macro_f1": 0.9747452237175757,
+    "normal_recall": 0.8590163934426229,
+    "false_alarm_rate": 0.14098360655737704,
+    "fault_recall": 1.0,
+    "recall": [
+     0.8590163934426229,
+     0.9867113760556383,
+     0.9932786885245901,
+     0.9973188294775548
+    ],
+    "changed_vs_nominal": 297
+   },
+   {
+    "scenario": "per-channel spread 0.1 draw 2",
+    "kind": "spread_0.1",
+    "accuracy": 0.9907944514501892,
+    "balanced_accuracy": 0.9949039363297445,
+    "macro_f1": 0.987376066325133,
+    "normal_recall": 0.9983606557377049,
+    "false_alarm_rate": 0.001639344262295082,
+    "fault_recall": 0.9987920621225194,
+    "recall": [
+     0.9983606557377049,
+     0.9993790362642822,
+     0.9969672131147541,
+     0.9849088402022369
+    ],
+    "changed_vs_nominal": 380
+   },
+   {
+    "scenario": "per-channel spread 0.1 draw 3",
+    "kind": "spread_0.1",
+    "accuracy": 0.9914459857082808,
+    "balanced_accuracy": 0.99504385628926,
+    "macro_f1": 0.9807543396302111,
+    "normal_recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "fault_recall": 0.9969801553062986,
+    "recall": [
+     1.0,
+     1.0,
+     0.9920491803278688,
+     0.9881262448291711
+    ],
+    "changed_vs_nominal": 328
+   },
+   {
+    "scenario": "per-channel spread 0.1 draw 4",
+    "kind": "spread_0.1",
+    "accuracy": 0.9950189155107187,
+    "balanced_accuracy": 0.9962933804105092,
+    "macro_f1": 0.9925709270021972,
+    "normal_recall": 0.9983606557377049,
+    "false_alarm_rate": 0.001639344262295082,
+    "fault_recall": 0.9992666091458153,
+    "recall": [
+     0.9983606557377049,
+     0.9995032290114257,
+     0.9927868852459016,
+     0.9945227516470048
+    ],
+    "changed_vs_nominal": 101
+   },
+   {
+    "scenario": "per-channel spread 0.25 draw 0",
+    "kind": "spread_0.25",
+    "accuracy": 0.985603194619588,
+    "balanced_accuracy": 0.9546284083364671,
+    "macro_f1": 0.9709311721085967,
+    "normal_recall": 0.860655737704918,
+    "false_alarm_rate": 0.13934426229508196,
+    "fault_recall": 0.9996764452113891,
+    "recall": [
+     0.860655737704918,
+     0.9976403378042722,
+     0.960983606557377,
+     0.9992339512793014
+    ],
+    "changed_vs_nominal": 652
+   },
+   {
+    "scenario": "per-channel spread 0.25 draw 1",
+    "kind": "spread_0.25",
+    "accuracy": 0.9828499369482976,
+    "balanced_accuracy": 0.9895916960318676,
+    "macro_f1": 0.9498061016561004,
+    "normal_recall": 0.9975409836065574,
+    "false_alarm_rate": 0.002459016393442623,
+    "fault_recall": 0.9897972389991372,
+    "recall": [
+     0.9975409836065574,
+     1.0,
+     0.9849180327868853,
+     0.9759077677340279
+    ],
+    "changed_vs_nominal": 760
+   },
+   {
+    "scenario": "per-channel spread 0.25 draw 2",
+    "kind": "spread_0.25",
+    "accuracy": 0.9936317780580076,
+    "balanced_accuracy": 0.9947320744599357,
+    "macro_f1": 0.9863634291858046,
+    "normal_recall": 0.9983606557377049,
+    "false_alarm_rate": 0.001639344262295082,
+    "fault_recall": 0.9979939603106126,
+    "recall": [
+     0.9983606557377049,
+     1.0,
+     0.9851639344262295,
+     0.9954037076758082
+    ],
+    "changed_vs_nominal": 221
+   },
+   {
+    "scenario": "per-channel spread 0.25 draw 3",
+    "kind": "spread_0.25",
+    "accuracy": 0.9937578814627995,
+    "balanced_accuracy": 0.993389672734701,
+    "macro_f1": 0.9904276682542641,
+    "normal_recall": 0.9934426229508196,
+    "false_alarm_rate": 0.006557377049180328,
+    "fault_recall": 0.9991156169111303,
+    "recall": [
+     0.9934426229508196,
+     0.9995032290114257,
+     0.9840983606557377,
+     0.9965144783208212
+    ],
+    "changed_vs_nominal": 206
+   },
+   {
+    "scenario": "per-channel spread 0.25 draw 4",
+    "kind": "spread_0.25",
+    "accuracy": 0.9936738125262715,
+    "balanced_accuracy": 0.9953780450436649,
+    "macro_f1": 0.9901638090537069,
+    "normal_recall": 0.9950819672131147,
+    "false_alarm_rate": 0.004918032786885246,
+    "fault_recall": 0.998986194995686,
+    "recall": [
+     0.9950819672131147,
+     1.0,
+     0.9957377049180328,
+     0.9906925080435116
+    ],
+    "changed_vs_nominal": 234
+   },
+   {
+    "scenario": "per-channel spread 0.5 draw 0",
+    "kind": "spread_0.5",
+    "accuracy": 0.892896174863388,
+    "balanced_accuracy": 0.9144754481385016,
+    "macro_f1": 0.7828166022846635,
+    "normal_recall": 0.9959016393442623,
+    "false_alarm_rate": 0.004098360655737705,
+    "fault_recall": 0.9264020707506471,
+    "recall": [
+     0.9959016393442623,
+     1.0,
+     0.7315573770491803,
+     0.9304427761605638
+    ],
+    "changed_vs_nominal": 5036
+   },
+   {
+    "scenario": "per-channel spread 0.5 draw 1",
+    "kind": "spread_0.5",
+    "accuracy": 0.9776586801176965,
+    "balanced_accuracy": 0.8560030711589621,
+    "macro_f1": 0.8944844817077486,
+    "normal_recall": 0.4663934426229508,
+    "false_alarm_rate": 0.5336065573770492,
+    "fault_recall": 1.0,
+    "recall": [
+     0.4663934426229508,
+     0.9668405365126677,
+     0.9931147540983607,
+     0.9976635514018691
+    ],
+    "changed_vs_nominal": 976
+   },
+   {
+    "scenario": "per-channel spread 0.5 draw 2",
+    "kind": "spread_0.5",
+    "accuracy": 0.9275535939470366,
+    "balanced_accuracy": 0.7198582461662744,
+    "macro_f1": 0.7047345685848456,
+    "normal_recall": 0.003278688524590164,
+    "false_alarm_rate": 0.9967213114754099,
+    "fault_recall": 1.0,
+    "recall": [
+     0.003278688524590164,
+     0.9444858420268256,
+     1.0,
+     0.9316684541136816
+    ],
+    "changed_vs_nominal": 3474
+   },
+   {
+    "scenario": "per-channel spread 0.5 draw 3",
+    "kind": "spread_0.5",
+    "accuracy": 0.9640184951660361,
+    "balanced_accuracy": 0.915911156919277,
+    "macro_f1": 0.9451386166548095,
+    "normal_recall": 0.7819672131147541,
+    "false_alarm_rate": 0.2180327868852459,
+    "fault_recall": 0.9999352890422778,
+    "recall": [
+     0.7819672131147541,
+     0.9976403378042722,
+     0.8849180327868853,
+     0.9991190439711966
+    ],
+    "changed_vs_nominal": 1692
+   },
+   {
+    "scenario": "per-channel spread 0.5 draw 4",
+    "kind": "spread_0.5",
+    "accuracy": 0.9610130306851619,
+    "balanced_accuracy": 0.7464122862608001,
+    "macro_f1": 0.7540965928048263,
+    "normal_recall": 0.06393442622950819,
+    "false_alarm_rate": 0.9360655737704918,
+    "fault_recall": 1.0,
+    "recall": [
+     0.06393442622950819,
+     0.9338052657724789,
+     0.9902459016393442,
+     0.9976635514018691
+    ],
+    "changed_vs_nominal": 1767
+   },
+   {
+    "scenario": "channel 0 x0.5",
+    "kind": "single_channel",
+    "accuracy": 0.9948717948717949,
+    "balanced_accuracy": 0.9883866027364189,
+    "macro_f1": 0.9917020344447542,
+    "normal_recall": 0.9672131147540983,
+    "false_alarm_rate": 0.03278688524590164,
+    "fault_recall": 0.9999352890422778,
+    "recall": [
+     0.9672131147540983,
+     0.9963984103328366,
+     0.9936885245901639,
+     0.9962463612685767
+    ],
+    "changed_vs_nominal": 58
+   },
+   {
+    "scenario": "channel 0 x2.0",
+    "kind": "single_channel",
+    "accuracy": 0.9952501050861706,
+    "balanced_accuracy": 0.9954888667585926,
+    "macro_f1": 0.9941806878462143,
+    "normal_recall": 0.9950819672131147,
+    "false_alarm_rate": 0.004918032786885246,
+    "fault_recall": 0.9996764452113891,
+    "recall": [
+     0.9950819672131147,
+     0.9986338797814208,
+     0.9929508196721312,
+     0.9952888003677034
+    ],
+    "changed_vs_nominal": 53
+   },
+   {
+    "scenario": "channel 1 x0.5",
+    "kind": "single_channel",
+    "accuracy": 0.9099411517444305,
+    "balanced_accuracy": 0.9416812157889606,
+    "macro_f1": 0.9019242253572081,
+    "normal_recall": 0.9278688524590164,
+    "false_alarm_rate": 0.07213114754098361,
+    "fault_recall": 0.994909404659189,
+    "recall": [
+     0.9278688524590164,
+     0.9996274217585693,
+     0.9997540983606558,
+     0.8394744905776007
+    ],
+    "changed_vs_nominal": 4267
+   },
+   {
+    "scenario": "channel 1 x2.0",
+    "kind": "single_channel",
+    "accuracy": 0.9221941992433795,
+    "balanced_accuracy": 0.815277019466923,
+    "macro_f1": 0.867220134358457,
+    "normal_recall": 0.5245901639344263,
+    "false_alarm_rate": 0.47540983606557374,
+    "fault_recall": 1.0,
+    "recall": [
+     0.5245901639344263,
+     0.975906607054148,
+     0.7611475409836066,
+     0.999463765895511
+    ],
+    "changed_vs_nominal": 3693
+   },
+   {
+    "scenario": "channel 2 x0.5",
+    "kind": "single_channel",
+    "accuracy": 0.9502101723413199,
+    "balanced_accuracy": 0.7237033987028242,
+    "macro_f1": 0.7233509706961723,
+    "normal_recall": 0.001639344262295082,
+    "false_alarm_rate": 0.9983606557377049,
+    "fault_recall": 1.0,
+    "recall": [
+     0.001639344262295082,
+     0.9617486338797814,
+     0.9318852459016393,
+     0.9995403707675808
+    ],
+    "changed_vs_nominal": 2354
+   },
+   {
+    "scenario": "channel 2 x2.0",
+    "kind": "single_channel",
+    "accuracy": 0.9337326607818411,
+    "balanced_accuracy": 0.9517969587865788,
+    "macro_f1": 0.8420515638881041,
+    "normal_recall": 0.9762295081967213,
+    "false_alarm_rate": 0.023770491803278688,
+    "fault_recall": 0.9498058671268335,
+    "recall": [
+     0.9762295081967213,
+     1.0,
+     0.9072950819672131,
+     0.9236632449823808
+    ],
+    "changed_vs_nominal": 3119
+   },
+   {
+    "scenario": "channel 3 x0.5",
+    "kind": "single_channel",
+    "accuracy": 0.8188314417822614,
+    "balanced_accuracy": 0.8411977171748123,
+    "macro_f1": 0.6848481257859678,
+    "normal_recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "fault_recall": 0.8460310612597066,
+    "recall": [
+     1.0,
+     1.0,
+     0.4273770491803279,
+     0.9374138195189214
+    ],
+    "changed_vs_nominal": 8578
+   },
+   {
+    "scenario": "channel 3 x2.0",
+    "kind": "single_channel",
+    "accuracy": 0.9484447246742329,
+    "balanced_accuracy": 0.7159044307793733,
+    "macro_f1": 0.7098434493182846,
+    "normal_recall": 0.000819672131147541,
+    "false_alarm_rate": 0.9991803278688525,
+    "fault_recall": 1.0,
+    "recall": [
+     0.000819672131147541,
+     0.8745653253849975,
+     0.9940163934426229,
+     0.9942163321587253
+    ],
+    "changed_vs_nominal": 2395
+   },
+   {
+    "scenario": "channel 4 x0.5",
+    "kind": "single_channel",
+    "accuracy": 0.9885666246321984,
+    "balanced_accuracy": 0.9815664767794383,
+    "macro_f1": 0.9835791667815937,
+    "normal_recall": 0.95,
+    "false_alarm_rate": 0.05,
+    "fault_recall": 0.9998490077653149,
+    "recall": [
+     0.95,
+     0.9995032290114257,
+     0.9908196721311475,
+     0.98594300597518
+    ],
+    "changed_vs_nominal": 419
+   },
+   {
+    "scenario": "channel 4 x2.0",
+    "kind": "single_channel",
+    "accuracy": 0.9902269861286255,
+    "balanced_accuracy": 0.970949923627264,
+    "macro_f1": 0.9789562882778098,
+    "normal_recall": 0.910655737704918,
+    "false_alarm_rate": 0.08934426229508197,
+    "fault_recall": 0.9994823123382226,
+    "recall": [
+     0.910655737704918,
+     0.9878291107799304,
+     0.990983606557377,
+     0.9943312394668301
+    ],
+    "changed_vs_nominal": 330
+   },
+   {
+    "scenario": "channel 5 x0.5",
+    "kind": "single_channel",
+    "accuracy": 0.9933165195460277,
+    "balanced_accuracy": 0.9956148527561504,
+    "macro_f1": 0.9894124896429186,
+    "normal_recall": 0.9991803278688525,
+    "false_alarm_rate": 0.000819672131147541,
+    "fault_recall": 0.9988567730802416,
+    "recall": [
+     0.9991803278688525,
+     0.9995032290114257,
+     0.9920491803278688,
+     0.9917266738164547
+    ],
+    "changed_vs_nominal": 203
+   },
+   {
+    "scenario": "channel 5 x2.0",
+    "kind": "single_channel",
+    "accuracy": 0.9923707440100883,
+    "balanced_accuracy": 0.9679671156176441,
+    "macro_f1": 0.9805160103870109,
+    "normal_recall": 0.8901639344262295,
+    "false_alarm_rate": 0.10983606557377049,
+    "fault_recall": 1.0,
+    "recall": [
+     0.8901639344262295,
+     0.9929210134128167,
+     0.9913114754098361,
+     0.9974720392216945
+    ],
+    "changed_vs_nominal": 237
+   },
+   {
+    "scenario": "channel 6 x0.5",
+    "kind": "single_channel",
+    "accuracy": 0.9904581757040773,
+    "balanced_accuracy": 0.9580509050981703,
+    "macro_f1": 0.9741425793249443,
+    "normal_recall": 0.8573770491803279,
+    "false_alarm_rate": 0.14262295081967213,
+    "fault_recall": 0.9998921484037964,
+    "recall": [
+     0.8573770491803279,
+     0.9883258817685047,
+     0.9880327868852459,
+     0.9984679025586027
+    ],
+    "changed_vs_nominal": 390
+   },
+   {
+    "scenario": "channel 6 x2.0",
+    "kind": "single_channel",
+    "accuracy": 0.9908154686843211,
+    "balanced_accuracy": 0.9872259228565724,
+    "macro_f1": 0.9843530030750339,
+    "normal_recall": 0.9680327868852459,
+    "false_alarm_rate": 0.031967213114754096,
+    "fault_recall": 0.9989646246764452,
+    "recall": [
+     0.9680327868852459,
+     0.9998758072528564,
+     0.9928688524590163,
+     0.9881262448291711
+    ],
+    "changed_vs_nominal": 331
+   },
+   {
+    "scenario": "channel 7 x0.5",
+    "kind": "single_channel",
+    "accuracy": 0.9294241277847836,
+    "balanced_accuracy": 0.7266210519473887,
+    "macro_f1": 0.7547738775521824,
+    "normal_recall": 0.11229508196721312,
+    "false_alarm_rate": 0.8877049180327868,
+    "fault_recall": 1.0,
+    "recall": [
+     0.11229508196721312,
+     0.9390213611525087,
+     0.8563934426229508,
+     0.9987743220468822
+    ],
+    "changed_vs_nominal": 3327
+   },
+   {
+    "scenario": "channel 7 x2.0",
+    "kind": "single_channel",
+    "accuracy": 0.9653635981504834,
+    "balanced_accuracy": 0.9742130590414642,
+    "macro_f1": 0.9104952440011478,
+    "normal_recall": 0.9606557377049181,
+    "false_alarm_rate": 0.03934426229508197,
+    "fault_recall": 0.9802631578947368,
+    "recall": [
+     0.9606557377049181,
+     0.9988822652757079,
+     0.9967213114754099,
+     0.9405929217098208
+    ],
+    "changed_vs_nominal": 1657
+   }
+  ],
+  "end_to_end": [
+   {
+    "scenario": "global x0.5",
+    "gains": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "max_abs_token_change": 0.0,
+    "A_changed_predictions": 0,
+    "B_changed_predictions": 1600,
+    "A": {
+     "accuracy": 0.9819041614123581,
+     "balanced_accuracy": 0.9799871860941265,
+     "macro_f1": 0.9610100850406347,
+     "precision": [
+      0.8418404025880661,
+      0.956397426733381,
+      0.9798275581584512,
+      0.9989412179914513
+     ],
+     "recall": [
+      0.9598360655737705,
+      0.9970193740685543,
+      0.9873770491803279,
+      0.9757162555538532
+     ],
+     "f1": [
+      0.8969743393335887,
+      0.9762860269974463,
+      0.9835878174246755,
+      0.9871921564068283
+     ],
+     "normal_recall": 0.9598360655737705,
+     "false_alarm_rate": 0.04016393442622951,
+     "fault_recall": 0.9952545297670405,
+     "missed_fault_rate": 0.004745470232959448,
+     "windows": 47580
+    },
+    "B": {
+     "accuracy": 0.9653005464480874,
+     "balanced_accuracy": 0.9501534012563199,
+     "macro_f1": 0.9492787991092851,
+     "precision": [
+      0.9203020134228188,
+      0.9099333257995253,
+      0.9994685091682168,
+      0.9713142857142857
+     ],
+     "recall": [
+      0.8991803278688525,
+      1.0,
+      0.9248360655737705,
+      0.9765972115826567
+     ],
+     "f1": [
+      0.9096185737976784,
+      0.9528430270398202,
+      0.9607050108561455,
+      0.9739485847434967
+     ],
+     "normal_recall": 0.8991803278688525,
+     "false_alarm_rate": 0.10081967213114754,
+     "fault_recall": 0.9979508196721312,
+     "missed_fault_rate": 0.0020491803278688526,
+     "windows": 47580
+    }
+   },
+   {
+    "scenario": "global x2.0",
+    "gains": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ],
+    "max_abs_token_change": 0.0,
+    "A_changed_predictions": 0,
+    "B_changed_predictions": 1378,
+    "A": {
+     "accuracy": 0.9819041614123581,
+     "balanced_accuracy": 0.9799871860941265,
+     "macro_f1": 0.9610100850406347,
+     "precision": [
+      0.8418404025880661,
+      0.956397426733381,
+      0.9798275581584512,
+      0.9989412179914513
+     ],
+     "recall": [
+      0.9598360655737705,
+      0.9970193740685543,
+      0.9873770491803279,
+      0.9757162555538532
+     ],
+     "f1": [
+      0.8969743393335887,
+      0.9762860269974463,
+      0.9835878174246755,
+      0.9871921564068283
+     ],
+     "normal_recall": 0.9598360655737705,
+     "false_alarm_rate": 0.04016393442622951,
+     "fault_recall": 0.9952545297670405,
+     "missed_fault_rate": 0.004745470232959448,
+     "windows": 47580
+    },
+    "B": {
+     "accuracy": 0.9694199243379571,
+     "balanced_accuracy": 0.8407788684299715,
+     "macro_f1": 0.8819127482565505,
+     "precision": [
+      1.0,
+      0.9996157294735494,
+      0.9555716819867763,
+      0.9664407032181168
+     ],
+     "recall": [
+      0.42868852459016393,
+      0.9692001987083955,
+      0.9713934426229508,
+      0.993833307798376
+     ],
+     "f1": [
+      0.6001147446930579,
+      0.9841730247808815,
+      0.9634176083245265,
+      0.9799456152277363
+     ],
+     "normal_recall": 0.42868852459016393,
+     "false_alarm_rate": 0.5713114754098361,
+     "fault_recall": 1.0,
+     "missed_fault_rate": 0.0,
+     "windows": 47580
+    }
+   },
+   {
+    "scenario": "per-channel spread 0.5 draw 0",
+    "gains": [
+     1.2487702133159975,
+     0.951642994721719,
+     1.3374942339702653,
+     1.173571541287551,
+     0.719575480683007,
+     1.4706383179676887,
+     1.2358587530005785,
+     1.2610922227576327
+    ],
+    "max_abs_token_change": 3.254413604736328e-05,
+    "A_changed_predictions": 0,
+    "B_changed_predictions": 821,
+    "A": {
+     "accuracy": 0.9819041614123581,
+     "balanced_accuracy": 0.9799871860941265,
+     "macro_f1": 0.9610100850406347,
+     "precision": [
+      0.8418404025880661,
+      0.956397426733381,
+      0.9798275581584512,
+      0.9989412179914513
+     ],
+     "recall": [
+      0.9598360655737705,
+      0.9970193740685543,
+      0.9873770491803279,
+      0.9757162555538532
+     ],
+     "f1": [
+      0.8969743393335887,
+      0.9762860269974463,
+      0.9835878174246755,
+      0.9871921564068283
+     ],
+     "normal_recall": 0.9598360655737705,
+     "false_alarm_rate": 0.04016393442622951,
+     "fault_recall": 0.9952545297670405,
+     "missed_fault_rate": 0.004745470232959448,
+     "windows": 47580
+    },
+    "B": {
+     "accuracy": 0.98213535098781,
+     "balanced_accuracy": 0.9897231024044644,
+     "macro_f1": 0.9732870293345395,
+     "precision": [
+      0.9010416666666666,
+      0.9671796104832893,
+      0.9655145076898684,
+      0.9996443250079039
+     ],
+     "recall": [
+      0.9926229508196721,
+      0.9991306507699951,
+      0.9982786885245901,
+      0.9688601195036004
+     ],
+     "f1": [
+      0.9446177847113884,
+      0.982895540623091,
+      0.9816232771822359,
+      0.9840115148214424
+     ],
+     "normal_recall": 0.9926229508196721,
+     "false_alarm_rate": 0.007377049180327869,
+     "fault_recall": 0.9971311475409836,
+     "missed_fault_rate": 0.0028688524590163933,
+     "windows": 47580
+    }
+   }
+  ],
+  "note": "grid: B head recomputed with sigma*g on cached pooled encoder output (tokens are z-scored, hence gain-invariant); end_to_end: tokens and sigma recomputed from scaled raw"
+ },
+ "seconds": 3581.3053543567657
+}
