@@ -1,6 +1,6 @@
 {
  "schema": "ledger v1: one entry per experiment; status in {proposed, implemented, running, software-measured, simulated, synthesized, post-route, physically-measured, independently-confirmed, stopped, rejected}",
- "updated": "2026-11-21",
+ "updated": "2026-12-18",
  "protocol": "artifacts/research/F00_20261113/preregistered_protocol.json",
  "baseline_identity": "artifacts/research/F00_20261113/frozen_baseline_manifest.json",
  "entries": [
@@ -347,6 +347,31 @@
    "outcome": "Canonical seed-42/20-file scales reproduced bit-for-bit (and historical 12-file). Validation (195 files, 47,580 windows): canonical 98.098 % / macro-F1 96.476 %; all 11 alternatives 98.060-98.167 %, every file-level bootstrap 95 % CI of the accuracy and macro-F1 difference includes 0; 94-212 changed predictions. Scales are outlier-driven and not converged even at 80 files (l0.scores up to +175 %); larger sets reduce pool/cls1 saturation without measurable accuracy effect. Numeric tests 32/32 PASS (31 at e5972c2 + 1 audit) incl. native and ap_int builds of the deployed HLS top; float64 reference == Q40 over all reachable accumulators for the deployed constants. Audit 2026-11-21 (tools/audit_day2_calibration.py, 51/51 checks): Kaggle shards COMPLETE and SHA-256-identical on re-download; exact validation coverage; train-only calibration; metrics, saturation counters and bootstrap recomputed exactly; stock-path local re-run identical to Kaggle on 488 windows x 12 configs; class-stratified bootstrap also includes 0.",
    "limitations": "Validation-only (test NOT RUN). Normal class has 5 validation files. Accuracy uses the float64 reference; bit-equality with Q40 proven only for the deployed constants, not for the 11 alternative scale sets (no HLS export made). Max-abs calibration only; percentile calibration not tested. Audit: float64 reference != Q40 for 5 of the 11 alternative scale sets (2-6 accumulator values each; minimal cases in audit/q40_equivalence_alternatives.json); for s42_n12 a Q40-exact run changes 0/47,580 validation predictions; the other 4 were not run on the full split.",
    "next_action": "None required; keep deployed scales. A larger/percentile calibration is a candidate only if a re-export happens for other reasons (needs its own validation, export, C-model and board check)."
+  },
+  {
+   "id": "SP01",
+   "hypothesis": "Post-aggregation frequency analysis (no training): the deployed 4:1 mean (float and exact INT10 raw-core path) is characterized analytically and on all 1,560 train+validation files; the 22-23 kHz band is attenuated/aliased; class-discriminative spectral information is still linearly available after aggregation; INT10 adds no measurable spectral loss.",
+   "status": "software-measured",
+   "depends_on": [],
+   "command": "python -m pytest tests/test_sp01_aggregation_theory.py -q; python -m tools.research.sp01_aggregation_spectrum theory --out artifacts/research/SP01_20261218; python -m tools.research.sp01_aggregation_spectrum extract --split train --workers 9 --cache D:/fpga_cache/sp01; python -m tools.research.sp01_aggregation_spectrum extract --split val --workers 9 --cache D:/fpga_cache/sp01; python -m tools.research.sp01_aggregation_spectrum analyze --cache D:/fpga_cache/sp01 --out artifacts/research/SP01_20261218",
+   "outputs": [
+    "artifacts/research/SP01_20261218/results.json",
+    "artifacts/research/SP01_20261218/theory.json",
+    "artifacts/research/SP01_20261218/sanity_checks.json",
+    "artifacts/research/SP01_20261218/experiment_config.json",
+    "artifacts/research/SP01_20261218/energy_retention.csv",
+    "artifacts/research/SP01_20261218/alias_fraction.csv",
+    "artifacts/research/SP01_20261218/band_energy.csv",
+    "artifacts/research/SP01_20261218/quantization_sqnr.csv",
+    "artifacts/research/SP01_20261218/probe_val_metrics.csv",
+    "artifacts/research/SP01_20261218/class_mean_spectra.npz",
+    "artifacts/research/SP01_20261218/figures/",
+    "docs/reports/aggregation_spectral_analysis_20261218.md",
+    "docs/reports/aggregation_spectral_analysis_fa_20261218.md"
+   ],
+   "outcome": "4-tap mean: -3.7 dB at 6.25 kHz, nulls at 12.5/25 kHz, -15.2 to -18.3 dB at 22-23 kHz (aliases to 3-2 kHz; 22,021 Hz line -> 2,979 Hz); synthetic float error 1.5e-12, INT10 path within its 0.0097-sigma noise bound. Class-balanced z-scored energy removed (train; val within CIs): b2 accelerometers 1-7 %, axial/radial_b1 45-48 %, microphone 90 %; aliased share of remaining tokens 6-7 % (b1 axial/radial), 30 % (microphone) vs 45-49 % / 93 % for plain [::4] and ~0 for an 80 dB AA FIR. The 22,021 Hz line is present in all 7 sensor channels of every file of every class (coherence with axial_b1 0.86-0.99 vs <=0.33 at 0-5 kHz); its physical RMS is class-independent (bearing-vs-rest AUC 0.50/0.42 train/val) - D017's 'class-discriminative resonance' is a normalization ratio effect. Token energy (z-score before aggregation) preserves that ratio information (AUC 0.70-0.79, equal to the anti-aliased control). Fixed linear spectral probe, validation balanced accuracy: full band 99.93 %, C 99.70 %, deployed INT10 D 99.67 % (D-C -0.03 pp [-0.13, 0.05]); single channels lose up to 18 pp (axial_b1 77.8 -> 60.0 %). INT10 SQNR vs float 36.5-40.2 dB (accelerometers, = theory 9.39e-5 sigma^2), 28.5 dB microphone (rare +-511 clipping); round-half-away adds a +Delta/8 magnitude bias (measured cross term = prediction). 26/26 sanity checks PASS; protected files unchanged.",
+   "limitations": "Train/validation only (test not loaded). Validation has 5 normal files. Linear band-energy probe is near ceiling and says nothing about which features the Transformer uses. Source of the 22 kHz line (electrical vs rig-wide tone) not identified. Existing SEQ=1024 vs SEQ=256 normal-recall drop (val 98.9 -> 90.3 %, test 99.0 -> 87.3 %) comes from separately trained models and is not attributable to aggregation without a controlled retraining. No decision-log entry records the SEQ=256 adoption against D017.",
+   "next_action": "Advisor discussion. Optional: add DECISION_LOG D019 (SEQ=256 aggregation supersedes D017 rationale, cite SP01). Paper candidates: controlled multi-seed SEQ=1024 vs SEQ=256 (C/E/F) retraining, 22 kHz notch control, explicit window-sigma feature, integer CIC2/half-band decimator on FPGA, per-channel token rates."
   }
  ],
  "conditional_branches": {

@@ -1,0 +1,54 @@
+{
+ "experiment_id": "SP01",
+ "date": "2026-12-18",
+ "seed": 42,
+ "n_boot": 2000,
+ "fs_hz": 50000.0,
+ "window": 1024,
+ "factor": 4,
+ "probe_stride": 8,
+ "band22_hz": [
+  22000.0,
+  23000.0
+ ],
+ "alias_band_hz": [
+  2000.0,
+  3000.0
+ ],
+ "aa_filter": {
+  "type": "Kaiser-window FIR (firwin)",
+  "pass_hz": 5500.0,
+  "stop_hz": 6250.0,
+  "atten_db": 80.0,
+  "numtaps": 345,
+  "application": "zero-phase (centred) convolution of the continuous file, reflect padding; normalized with each window's own mean/std; then [::4]"
+ },
+ "psd": "one-sided Hann periodogram per window (mean removed), averaged over all windows of a file; units sigma^2/Hz (B..F) or signal-units^2/Hz (A)",
+ "class_balance": "file-level values; class mean over files, balanced = mean of the 4 class means; CIs = stratified file bootstrap (2.5/97.5 pct)",
+ "s_in": 0.028626115354773118,
+ "deployed_scale_source": "artifacts\\quantized\\f_seq256_int10\\integer_config.json",
+ "raw_contract": "artifacts\\preprocessing\\raw_input_contract_v1.json",
+ "splits_used": [
+  "train (exploration)",
+  "val (confirmation)"
+ ],
+ "test_split": "not loaded",
+ "git_head": "f9720eb8bf02b4d8a24940119917940c0839f9ab",
+ "protected_sha256": {
+  "artifacts/quantized/f_seq256_int10/integer_config.json": "76381cbfb1e54a325043ea078a525ccdb789d621dc5740eed5a0ba1a057874bf",
+  "artifacts/preprocessing/raw_input_contract_v1.json": "1bf78ebf859f97735cc4d463404136afe8f8c967cff5818c3338b868c0dee388",
+  "src/data/token_aggregation.py": "80c144d80ca3f757407c3e50bb70d300972899e211420eca0b84e11725cb6905",
+  "src/quantize/onchip_preprocess.py": "e91feb5df923db88289c2ae2505f187eb488c6cab5bbf22fffd13c70ced4fce5",
+  "src/data/prepare_dataset.py": "7800f1cf36bb0b5904a7fce5995cc7df7edc66ae06c30288937947319ab10cf2"
+ },
+ "python": "3.12.2",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "numpy": "2.2.3",
+ "scipy": "1.17.1",
+ "sklearn": "1.9.0",
+ "extract_seconds": {
+  "train": 838.1373338699341,
+  "val": 52.81568956375122
+ },
+ "cache_dir": "D:\\fpga_cache\\sp01"
+}
