@@ -465,20 +465,34 @@ def figures(S, jobs, fig, t3):
     # 1 clean comparison
     f, axs = plt.subplots(1, 3, figsize=(13, 0.32 * len(order) + 1.6), sharey=True)
     y = np.arange(len(order))
+    lims = {"balanced_accuracy": (94.0, 100.4), "normal_recall": (84.0, 100.6),
+            "false_alarm_rate": (-0.6, 16.0)}
     for a, k, t in zip(axs, ("balanced_accuracy", "normal_recall", "false_alarm_rate"),
                        ("balanced accuracy", "Normal recall", "false-alarm rate")):
+        lo, hi = lims[k]
         for i, m in enumerate(order):
             v = E1[m]
-            a.hlines(i, v["ci"][k][0] * 100, v["ci"][k][1] * 100, color="#c3c2b7", lw=2)
-            a.plot(v["seed42"][k] * 100, i, "o", color=colour(m), ms=6)
-            ms = v["multi_seed"][k]
-            if ms["n"] > 1:
-                a.plot(ms["mean"] * 100, i, "D", mfc="white", mec=colour(m), ms=5)
+            val = v["seed42"][k] * 100
+            if lo <= val <= hi:
+                a.hlines(i, max(v["ci"][k][0] * 100, lo), min(v["ci"][k][1] * 100, hi),
+                         color="#c3c2b7", lw=2)
+                a.plot(val, i, "o", color=colour(m), ms=6)
+                ms = v["multi_seed"][k]
+                if ms["n"] > 1:
+                    a.plot(min(max(ms["mean"] * 100, lo), hi), i, "D", mfc="white",
+                           mec=colour(m), ms=5)
+            else:                                    # off-scale: pin to the edge, print value
+                edge = lo if val < lo else hi
+                a.plot(edge, i, "<" if val < lo else ">", color=colour(m), ms=6)
+                a.text(edge + (0.02 if val < lo else -0.02) * (hi - lo), i + 0.3,
+                       f"{val:.1f} (off scale)", fontsize=6.5, color="#52514e",
+                       ha="left" if val < lo else "right")
+        a.set_xlim(lo, hi)
         a.set_title(t + " (%)", loc="left")
     axs[0].set_yticks(y, order)
-    axs[0].plot([], [], "o", color="#52514e", label="seed 42 (bar: 95% file-bootstrap CI)")
-    axs[0].plot([], [], "D", mfc="white", mec="#52514e", label="mean over seeds")
-    axs[0].legend(fontsize=7, loc="lower left")
+    axs[1].plot([], [], "o", color="#52514e", label="seed 42 (bar: 95% file-bootstrap CI)")
+    axs[1].plot([], [], "D", mfc="white", mec="#52514e", label="mean over seeds")
+    axs[1].legend(fontsize=7, loc="upper left", bbox_to_anchor=(0.0, -0.06), ncol=2)
     f.suptitle("E1 — clean validation performance (195 files, 47,580 windows)", x=0.01,
                ha="left", fontsize=9.5)
     f.tight_layout()
@@ -607,14 +621,18 @@ def figures(S, jobs, fig, t3):
         if not h or "SP02" in m:
             continue
         mac = max(h["mac"], 1) + h.get("comparisons_max", 0)
-        axs[0].plot(mac, v["seed42"]["balanced_accuracy"] * 100, "o", color=colour(m), ms=7)
-        axs[0].annotate(m, (mac, v["seed42"]["balanced_accuracy"] * 100), fontsize=6.5,
-                        xytext=(4, 2), textcoords="offset points")
+        c, _, mk = style(m)
+        axs[0].plot(mac, v["seed42"]["balanced_accuracy"] * 100, mk, color=c, ms=7, label=m,
+                    mec="white", mew=0.8)
         rob = S["E2"].get(m, {}).get("curve", {}).get("0", {}).get("balanced_accuracy")
         if rob is not None:
-            axs[1].plot(mac, rob * 100, "o", color=colour(m), ms=7)
-            axs[1].annotate(m, (mac, rob * 100), fontsize=6.5, xytext=(4, 2),
-                            textcoords="offset points")
+            axs[1].plot(mac, rob * 100, mk, color=c, ms=7, mec="white", mew=0.8)
+    axs[0].set_ylim(94, 100.4)
+    axs[0].text(0.01, 0.02, "off scale (< 94 %): " + ", ".join(
+        f"{m} {E1[m]['seed42']['balanced_accuracy'] * 100:.1f}" for m in E1
+        if E1[m]["seed42"]["balanced_accuracy"] < 0.94 and "SP02" not in m),
+        transform=axs[0].transAxes, fontsize=6.5, color="#52514e")
+    axs[0].legend(fontsize=6.5, ncol=2, loc="lower right")
     for a, t in zip(axs, ("clean balanced accuracy (%)", "balanced accuracy at 0 dB SNR (%)")):
         a.set_xscale("log")
         a.set_xlabel("arithmetic per window (MAC + tree comparisons; analytic, incl. FFT features)")

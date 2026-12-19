@@ -1,0 +1,101 @@
+{
+ "status": "draft",
+ "note": "DRAFT for approval. tools/research/sp03_final_test.py refuses to run unless status=='frozen' and the caller passes this file's SHA-256. Nothing has been evaluated on the test split.",
+ "selection_basis": "validation only (SP03 E1-E5); seed-42 checkpoints of the compared families; classical models refit deterministically and checked against recorded validation predictions",
+ "neural": [
+  {
+   "name": "T1",
+   "family": "T1",
+   "checkpoint": "artifacts/research/SP03_20261218/runs/r1/T1_random_s42/best.pt",
+   "checkpoint_sha256": "542c3f971215075f36c7d41a19cc699bb6986d40a4a898dc4a8fcf35dc4fe181"
+  },
+  {
+   "name": "T2",
+   "family": "T2",
+   "checkpoint": "artifacts/research/SP03_20261218/runs/r1/T2_random_s42/best.pt",
+   "checkpoint_sha256": "37d3bc6be681539890ee31b7bf1c33e283b37a74a698528fcb74bcfa4dceafb3"
+  },
+  {
+   "name": "T3b",
+   "family": "T3b",
+   "checkpoint": "artifacts/research/SP03_20261218/runs/r1/T3b_random_s42/best.pt",
+   "checkpoint_sha256": "194accc83128abfa73a6266bea865573e6e01d9c618c828b6a6e93cc3c1b3b87"
+  },
+  {
+   "name": "N1",
+   "family": "N1",
+   "checkpoint": "artifacts/research/SP03_20261218/runs/r1/N1_random_s42/best.pt",
+   "checkpoint_sha256": "9f5fb64b950331442444a9c881a6c7ed1c0614867b6cd7d6e96435b09eb8cd19"
+  },
+  {
+   "name": "T1+noise",
+   "family": "T1",
+   "checkpoint": "artifacts/research/SP03_20261218/runs/r2b/T1_random_s42_noise_aug1/best.pt",
+   "checkpoint_sha256": "b0369577b01c246c4b985a183cbb1b6dec52f3e5bf435d1fa95c7edbf60c0eaf"
+  },
+  {
+   "name": "T3b+noise",
+   "family": "T3b",
+   "checkpoint": "artifacts/research/SP03_20261218/runs/r2b/T3b_random_s42_noise_aug1/best.pt",
+   "checkpoint_sha256": "9700a472e9e27f40ff9adb782913f4eaa55b13daffa9574a6c3d3ed49f869ade"
+  },
+  {
+   "name": "N1+noise",
+   "family": "N1",
+   "checkpoint": "artifacts/research/SP03_20261218/runs/r2b/N1_random_s42_noise_aug1/best.pt",
+   "checkpoint_sha256": "d40d80966a6abc01044d46481e3905cec56c0f7511c654e55aa62be4d6ec07da"
+  }
+ ],
+ "classical": [
+  {
+   "name": "LR-spec",
+   "clf": "LR",
+   "feat": "spec",
+   "seed": 42,
+   "recorded_preds": "artifacts/research/SP03_20261218/runs/classical/LR_spec_random_s42/preds.npz"
+  },
+  {
+   "name": "LR-spec_amp",
+   "clf": "LR",
+   "feat": "spec_amp",
+   "seed": 42,
+   "recorded_preds": "artifacts/research/SP03_20261218/runs/classical/LR_spec_amp_random_s42/preds.npz"
+  },
+  {
+   "name": "HGB-spec",
+   "clf": "HGB",
+   "feat": "spec",
+   "seed": 42,
+   "recorded_preds": "artifacts/research/SP03_20261218/runs/classical/HGB_spec_random_s42/preds.npz"
+  },
+  {
+   "name": "HGB-spec_amp",
+   "clf": "HGB",
+   "feat": "spec_amp",
+   "seed": 42,
+   "recorded_preds": "artifacts/research/SP03_20261218/runs/classical/HGB_spec_amp_random_s42/preds.npz"
+  }
+ ],
+ "metrics": [
+  "accuracy",
+  "balanced_accuracy",
+  "macro_f1",
+  "per-class precision/recall",
+  "normal_recall",
+  "false_alarm_rate",
+  "fault_recall",
+  "missed_fault_rate"
+ ],
+ "statistics": {
+  "bootstrap": "stratified by test file, 2000 resamples, seed 42",
+  "paired": [
+   "N1 - T1",
+   "T2 - T1",
+   "T3b - T1",
+   "LR-spec_amp - T1",
+   "HGB-spec_amp - T1",
+   "N1+noise - T1+noise"
+  ]
+ },
+ "out_of_scope": "noise-augmented classical models (refit needs the noise-feature generator) unless added before freezing"
+}

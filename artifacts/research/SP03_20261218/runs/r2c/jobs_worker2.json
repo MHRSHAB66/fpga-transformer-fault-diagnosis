@@ -1,0 +1,9 @@
+[
+ {
+  "id": "N2_random_s2",
+  "family": "N2",
+  "seed": 2,
+  "split": "random",
+  "cost": 0.5
+ }
+]

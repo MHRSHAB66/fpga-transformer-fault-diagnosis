@@ -1,0 +1,16 @@
+{
+ "jobs": [
+  "T1_random_s42_noise_aug1",
+  "T3b_random_s42_noise_aug1",
+  "N1_random_s42_noise_aug1"
+ ],
+ "done": [
+  "N1_random_s42_noise_aug1",
+  "T1_random_s42_noise_aug1",
+  "T3b_random_s42_noise_aug1"
+ ],
+ "failed": [],
+ "wall_seconds": 2330.3175485134125,
+ "gpus": 2,
+ "workers": 2
+}

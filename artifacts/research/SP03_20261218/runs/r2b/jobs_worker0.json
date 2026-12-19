@@ -1,0 +1,18 @@
+[
+ {
+  "id": "T1_random_s42_noise_aug1",
+  "family": "T1",
+  "seed": 42,
+  "split": "random",
+  "cost": 4,
+  "noise_aug": 1
+ },
+ {
+  "id": "N1_random_s42_noise_aug1",
+  "family": "N1",
+  "seed": 42,
+  "split": "random",
+  "cost": 2,
+  "noise_aug": 1
+ }
+]

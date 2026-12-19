@@ -1,0 +1,146 @@
+[
+ {
+  "epoch": 1,
+  "train_loss": 1.0522602261025462,
+  "train_acc": 0.514667026962109,
+  "sel_macro_f1": 0.5135868111417673,
+  "sel_balanced_accuracy": 0.5551038518322492,
+  "sel_normal_recall": 0.1483606557377049,
+  "seconds": 10.77614951133728
+ },
+ {
+  "epoch": 2,
+  "train_loss": 0.9892514015614202,
+  "train_acc": 0.6167777577613643,
+  "sel_macro_f1": 0.5496402486078271,
+  "sel_balanced_accuracy": 0.6039210668040911,
+  "sel_normal_recall": 0.27049180327868855,
+  "seconds": 10.360554933547974
+ },
+ {
+  "epoch": 3,
+  "train_loss": 0.960719610703698,
+  "train_acc": 0.6720050441361917,
+  "sel_macro_f1": 0.5888209024670163,
+  "sel_balanced_accuracy": 0.626165543128543,
+  "sel_normal_recall": 0.16557377049180327,
+  "seconds": 10.064910411834717
+ },
+ {
+  "epoch": 4,
+  "train_loss": 0.9333565380156938,
+  "train_acc": 0.7016783762685402,
+  "sel_macro_f1": 0.6057751081205496,
+  "sel_balanced_accuracy": 0.6329556713140289,
+  "sel_normal_recall": 0.14672131147540984,
+  "seconds": 10.148479461669922
+ },
+ {
+  "epoch": 5,
+  "train_loss": 0.9213774312532521,
+  "train_acc": 0.6993724854380592,
+  "sel_macro_f1": 0.593532454260419,
+  "sel_balanced_accuracy": 0.6337596336430027,
+  "sel_normal_recall": 0.21721311475409835,
+  "seconds": 10.2636079788208
+ },
+ {
+  "epoch": 6,
+  "train_loss": 0.9003868777429936,
+  "train_acc": 0.6688764787125443,
+  "sel_macro_f1": 0.5615502615101071,
+  "sel_balanced_accuracy": 0.6164375600651838,
+  "sel_normal_recall": 0.2680327868852459,
+  "seconds": 10.164613962173462
+ },
+ {
+  "epoch": 7,
+  "train_loss": 0.87552618341876,
+  "train_acc": 0.6588962949618687,
+  "sel_macro_f1": 0.5810599275757341,
+  "sel_balanced_accuracy": 0.6495470040530942,
+  "sel_normal_recall": 0.3319672131147541,
+  "seconds": 9.835564613342285
+ },
+ {
+  "epoch": 8,
+  "train_loss": 0.8641045498835792,
+  "train_acc": 0.6669729177925899,
+  "sel_macro_f1": 0.5917767375423642,
+  "sel_balanced_accuracy": 0.6439824261459393,
+  "sel_normal_recall": 0.24180327868852458,
+  "seconds": 9.949392318725586
+ },
+ {
+  "epoch": 9,
+  "train_loss": 0.8560011527863721,
+  "train_acc": 0.6719419924337957,
+  "sel_macro_f1": 0.593624443894376,
+  "sel_balanced_accuracy": 0.6484112555770668,
+  "sel_normal_recall": 0.2819672131147541,
+  "seconds": 9.930330991744995
+ },
+ {
+  "epoch": 10,
+  "train_loss": 0.8525905579981744,
+  "train_acc": 0.6727166276346604,
+  "sel_macro_f1": 0.5929235154855577,
+  "sel_balanced_accuracy": 0.6561023150920884,
+  "sel_normal_recall": 0.3081967213114754,
+  "seconds": 9.908491373062134
+ },
+ {
+  "epoch": 11,
+  "train_loss": 0.8527575620078457,
+  "train_acc": 0.6745901639344263,
+  "sel_macro_f1": 0.5809266043731405,
+  "sel_balanced_accuracy": 0.6473460300105389,
+  "sel_normal_recall": 0.30491803278688523,
+  "seconds": 9.95020079612732
+ },
+ {
+  "epoch": 12,
+  "train_loss": 0.8480283063044887,
+  "train_acc": 0.6750825677055186,
+  "sel_macro_f1": 0.596812305865577,
+  "sel_balanced_accuracy": 0.6632224593878109,
+  "sel_normal_recall": 0.34590163934426227,
+  "seconds": 9.920114517211914
+ },
+ {
+  "epoch": 13,
+  "train_loss": 0.8449826659425661,
+  "train_acc": 0.6763255869813247,
+  "sel_macro_f1": 0.5970039541592203,
+  "sel_balanced_accuracy": 0.6588114579996378,
+  "sel_normal_recall": 0.3,
+  "seconds": 9.991289138793945
+ },
+ {
+  "epoch": 14,
+  "train_loss": 0.8428978453103124,
+  "train_acc": 0.6769440941572089,
+  "sel_macro_f1": 0.6008631836585673,
+  "sel_balanced_accuracy": 0.6600443553816083,
+  "sel_normal_recall": 0.33524590163934426,
+  "seconds": 10.011488676071167
+ },
+ {
+  "epoch": 15,
+  "train_loss": 0.8426133243713924,
+  "train_acc": 0.6778027982946015,
+  "sel_macro_f1": 0.603354406574378,
+  "sel_balanced_accuracy": 0.6602278994944077,
+  "sel_normal_recall": 0.2967213114754098,
+  "seconds": 10.145117044448853
+ },
+ {
+  "epoch": 16,
+  "train_loss": 0.8404238066300754,
+  "train_acc": 0.6769320843091335,
+  "sel_macro_f1": 0.5975718456688229,
+  "sel_balanced_accuracy": 0.658296029081995,
+  "sel_normal_recall": 0.27377049180327867,
+  "seconds": 10.029366254806519
+ }
+]

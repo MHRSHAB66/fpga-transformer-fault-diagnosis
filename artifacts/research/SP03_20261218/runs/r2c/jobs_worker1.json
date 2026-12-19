@@ -1,0 +1,9 @@
+[
+ {
+  "id": "T3b_random_s2",
+  "family": "T3b",
+  "seed": 2,
+  "split": "random",
+  "cost": 3
+ }
+]

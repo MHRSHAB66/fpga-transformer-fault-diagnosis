@@ -1,0 +1,155 @@
+[{"stream_name":"stdout","time":2.807191043,"data":"Sat Dec 19 06:19:04 2026       \n"}
+,{"stream_name":"stdout","time":2.80724806,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":2.807254992,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":2.807259574,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":2.807263744,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":2.807268089,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":2.807291962,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":2.80729654,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":2.864692087,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":2.864719455,"data":"| N/A   30C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":2.864724794,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":2.864734988,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":2.864752191,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":2.864757306,"data":"| N/A   37C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":2.864761756,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":2.864766085,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":2.865267195,"data":"\n"}
+,{"stream_name":"stdout","time":2.8652917,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":2.865296395,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":2.865300429,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":2.865304671,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":2.865308592,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":2.86698493,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":2.866998213,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":3.208545308,"data":"cpu_count 4\n"}
+,{"stream_name":"stdout","time":3.667036412,"data":"cmd ['/usr/bin/python3', '-m', 'tools.research.sp03_benchmark', 'gpu', '--jobs', '/kaggle/working/jobs.json', '--cache', '/kaggle/input/notebooks/mehrdadsheikhabbasi/fpga-fault-sp03-cache/sp03_cache', '--out', '/kaggle/working/sp03_r2c', '--workers-per-gpu', '2']\n"}
+,{"stream_name":"stdout","time":2841.433258199,"data":"[gpu] worker 0 exit 0 after 2829s\n"}
+,{"stream_name":"stdout","time":2841.433525655,"data":"/kaggle/working/sp03pkg/tools/research/sp03_benchmark.py:576: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stdout","time":2841.433547779,"data":"  parts.append(torch.as_tensor(np.ascontiguousarray(a[i:i + 20000])).to(device))\n"}
+,{"stream_name":"stdout","time":2841.433554332,"data":"[worker 0] data on cuda in 340s; 1 jobs\n"}
+,{"stream_name":"stdout","time":2841.433560129,"data":"[T2_random_s2] ep1 loss=0.2619 sel_mF1=0.9018 (88s)\n"}
+,{"stream_name":"stdout","time":2841.433565337,"data":"[T2_random_s2] ep2 loss=0.0837 sel_mF1=0.9601 (86s)\n"}
+,{"stream_name":"stdout","time":2841.43357058,"data":"[T2_random_s2] ep3 loss=0.0567 sel_mF1=0.9603 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433575164,"data":"[T2_random_s2] ep4 loss=0.0433 sel_mF1=0.9798 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433579918,"data":"[T2_random_s2] ep5 loss=0.0352 sel_mF1=0.9857 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433586389,"data":"[T2_random_s2] ep6 loss=0.0316 sel_mF1=0.9669 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433595104,"data":"[T2_random_s2] ep7 loss=0.0279 sel_mF1=0.9452 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433598411,"data":"[T2_random_s2] ep8 loss=0.0261 sel_mF1=0.9830 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433601973,"data":"[T2_random_s2] ep9 loss=0.0231 sel_mF1=0.9851 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433605169,"data":"[T2_random_s2] ep10 loss=0.0214 sel_mF1=0.9932 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433608361,"data":"[T2_random_s2] ep11 loss=0.0201 sel_mF1=0.9918 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433611571,"data":"[T2_random_s2] ep12 loss=0.0198 sel_mF1=0.9891 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433614848,"data":"[T2_random_s2] ep13 loss=0.0184 sel_mF1=0.9922 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433617958,"data":"[T2_random_s2] ep14 loss=0.0177 sel_mF1=0.9883 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433621011,"data":"[T2_random_s2] ep15 loss=0.0169 sel_mF1=0.9962 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433624061,"data":"[T2_random_s2] ep16 loss=0.0160 sel_mF1=0.9928 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433627176,"data":"[T2_random_s2] ep17 loss=0.0144 sel_mF1=0.9947 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433630229,"data":"[T2_random_s2] ep18 loss=0.0154 sel_mF1=0.9949 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433633284,"data":"[T2_random_s2] ep19 loss=0.0154 sel_mF1=0.9955 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433636395,"data":"[T2_random_s2] ep20 loss=0.0145 sel_mF1=0.9934 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433639523,"data":"[T2_random_s2] ep21 loss=0.0141 sel_mF1=0.9791 (85s)\n"}
+,{"stream_name":"stdout","time":2841.43364258,"data":"[T2_random_s2] ep22 loss=0.0138 sel_mF1=0.9945 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433645649,"data":"[T2_random_s2] ep23 loss=0.0127 sel_mF1=0.9946 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433648698,"data":"[T2_random_s2] ep24 loss=0.0132 sel_mF1=0.9934 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433651809,"data":"[T2_random_s2] ep25 loss=0.0134 sel_mF1=0.9943 (85s)\n"}
+,{"stream_name":"stdout","time":2841.43365486,"data":"[T2_random_s2] ep26 loss=0.0125 sel_mF1=0.9894 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433673117,"data":"[T2_random_s2] ep27 loss=0.0129 sel_mF1=0.9956 (85s)\n"}
+,{"stream_name":"stdout","time":2841.433676805,"data":"[worker 0] DONE T2_random_s2 2485s\n"}
+,{"stream_name":"stdout","time":2841.433679292,"data":"\n"}
+,{"stream_name":"stdout","time":3603.021333073,"data":"[gpu] worker 1 exit 0 after 3590s\n"}
+,{"stream_name":"stdout","time":3603.021499372,"data":" UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stdout","time":3603.021516234,"data":"  parts.append(torch.as_tensor(np.ascontiguousarray(a[i:i + 20000])).to(device))\n"}
+,{"stream_name":"stdout","time":3603.021522089,"data":"[worker 1] data on cuda in 340s; 1 jobs\n"}
+,{"stream_name":"stdout","time":3603.02152719,"data":"[T3b_random_s2] ep1 loss=0.3041 sel_mF1=0.8380 (88s)\n"}
+,{"stream_name":"stdout","time":3603.021531798,"data":"[T3b_random_s2] ep2 loss=0.1443 sel_mF1=0.8998 (86s)\n"}
+,{"stream_name":"stdout","time":3603.02153637,"data":"[T3b_random_s2] ep3 loss=0.1134 sel_mF1=0.9279 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021541315,"data":"[T3b_random_s2] ep4 loss=0.0965 sel_mF1=0.9183 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021546496,"data":"[T3b_random_s2] ep5 loss=0.0865 sel_mF1=0.9504 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021551848,"data":"[T3b_random_s2] ep6 loss=0.0788 sel_mF1=0.9541 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021557682,"data":"[T3b_random_s2] ep7 loss=0.0753 sel_mF1=0.9711 (85s)\n"}
+,{"stream_name":"stdout","time":3603.02156273,"data":"[T3b_random_s2] ep8 loss=0.0694 sel_mF1=0.9612 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021567659,"data":"[T3b_random_s2] ep9 loss=0.0660 sel_mF1=0.9447 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021572508,"data":"[T3b_random_s2] ep10 loss=0.0644 sel_mF1=0.9636 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021577014,"data":"[T3b_random_s2] ep11 loss=0.0617 sel_mF1=0.9595 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021582176,"data":"[T3b_random_s2] ep12 loss=0.0574 sel_mF1=0.8919 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021587784,"data":"[T3b_random_s2] ep13 loss=0.0571 sel_mF1=0.9159 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021593095,"data":"[T3b_random_s2] ep14 loss=0.0554 sel_mF1=0.9554 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021598672,"data":"[T3b_random_s2] ep15 loss=0.0515 sel_mF1=0.9726 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021603425,"data":"[T3b_random_s2] ep16 loss=0.0507 sel_mF1=0.9754 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021608386,"data":"[T3b_random_s2] ep17 loss=0.0479 sel_mF1=0.9761 (85s)\n"}
+,{"stream_name":"stdout","time":3603.02161297,"data":"[T3b_random_s2] ep18 loss=0.0473 sel_mF1=0.9825 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021617465,"data":"[T3b_random_s2] ep19 loss=0.0469 sel_mF1=0.9430 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021622621,"data":"[T3b_random_s2] ep20 loss=0.0450 sel_mF1=0.9645 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021628027,"data":"[T3b_random_s2] ep21 loss=0.0435 sel_mF1=0.9768 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021632751,"data":"[T3b_random_s2] ep22 loss=0.0424 sel_mF1=0.9842 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021637734,"data":"[T3b_random_s2] ep23 loss=0.0433 sel_mF1=0.9698 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021642682,"data":"[T3b_random_s2] ep24 loss=0.0395 sel_mF1=0.9778 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021661399,"data":"[T3b_random_s2] ep25 loss=0.0403 sel_mF1=0.9839 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021665607,"data":"[T3b_random_s2] ep26 loss=0.0399 sel_mF1=0.9429 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021669751,"data":"[T3b_random_s2] ep27 loss=0.0389 sel_mF1=0.9707 (85s)\n"}
+,{"stream_name":"stdout","time":3603.021673894,"data":"[T3b_random_s2] ep28 loss=0.0396 sel_mF1=0.9777 (99s)\n"}
+,{"stream_name":"stdout","time":3603.021679219,"data":"[T3b_random_s2] ep29 loss=0.0375 sel_mF1=0.9829 (87s)\n"}
+,{"stream_name":"stdout","time":3603.021683804,"data":"[T3b_random_s2] ep30 loss=0.0387 sel_mF1=0.9815 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021687286,"data":"[T3b_random_s2] ep31 loss=0.0367 sel_mF1=0.9742 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021690798,"data":"[T3b_random_s2] ep32 loss=0.0359 sel_mF1=0.9830 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021694636,"data":"[T3b_random_s2] ep33 loss=0.0362 sel_mF1=0.9885 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021698584,"data":"[T3b_random_s2] ep34 loss=0.0350 sel_mF1=0.9802 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021702587,"data":"[T3b_random_s2] ep35 loss=0.0344 sel_mF1=0.9726 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021706969,"data":"[T3b_random_s2] ep36 loss=0.0345 sel_mF1=0.9864 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021711146,"data":"[T3b_random_s2] ep37 loss=0.0355 sel_mF1=0.9808 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021714791,"data":"[T3b_random_s2] ep38 loss=0.0341 sel_mF1=0.9843 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021729961,"data":"[T3b_random_s2] ep39 loss=0.0353 sel_mF1=0.9777 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021733489,"data":"[T3b_random_s2] ep40 loss=0.0333 sel_mF1=0.9867 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021737045,"data":"[T3b_random_s2] ep41 loss=0.0333 sel_mF1=0.9705 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021740597,"data":"[T3b_random_s2] ep42 loss=0.0320 sel_mF1=0.9655 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021743841,"data":"[T3b_random_s2] ep43 loss=0.0331 sel_mF1=0.9845 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021747161,"data":"[T3b_random_s2] ep44 loss=0.0335 sel_mF1=0.9773 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021750519,"data":"[T3b_random_s2] ep45 loss=0.0319 sel_mF1=0.9870 (41s)\n"}
+,{"stream_name":"stdout","time":3603.021754103,"data":"[worker 1] DONE T3b_random_s2 3247s\n"}
+,{"stream_name":"stdout","time":3603.021757607,"data":"\n"}
+,{"stream_name":"stdout","time":3603.021760885,"data":"[gpu] worker 2 exit 0 after 3590s\n"}
+,{"stream_name":"stdout","time":3603.021769829,"data":"/kaggle/working/sp03pkg/tools/research/sp03_benchmark.py:576: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stdout","time":3603.021775949,"data":"  parts.append(torch.as_tensor(np.ascontiguousarray(a[i:i + 20000])).to(device))\n"}
+,{"stream_name":"stdout","time":3603.021779433,"data":"[worker 2] data on cuda in 339s; 1 jobs\n"}
+,{"stream_name":"stdout","time":3603.021782999,"data":"[N2_random_s2] ep1 loss=1.0523 sel_mF1=0.5136 (11s)\n"}
+,{"stream_name":"stdout","time":3603.021786443,"data":"[N2_random_s2] ep2 loss=0.9893 sel_mF1=0.5496 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021790237,"data":"[N2_random_s2] ep3 loss=0.9607 sel_mF1=0.5888 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021799008,"data":"[N2_random_s2] ep4 loss=0.9334 sel_mF1=0.6058 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021802571,"data":"[N2_random_s2] ep5 loss=0.9214 sel_mF1=0.5935 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021806177,"data":"[N2_random_s2] ep6 loss=0.9004 sel_mF1=0.5616 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021809375,"data":"[N2_random_s2] ep7 loss=0.8755 sel_mF1=0.5811 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021812888,"data":"[N2_random_s2] ep8 loss=0.8641 sel_mF1=0.5918 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021816469,"data":"[N2_random_s2] ep9 loss=0.8560 sel_mF1=0.5936 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021820385,"data":"[N2_random_s2] ep10 loss=0.8526 sel_mF1=0.5929 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021823889,"data":"[N2_random_s2] ep11 loss=0.8528 sel_mF1=0.5809 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021827498,"data":"[N2_random_s2] ep12 loss=0.8480 sel_mF1=0.5968 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021831133,"data":"[N2_random_s2] ep13 loss=0.8450 sel_mF1=0.5970 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021834678,"data":"[N2_random_s2] ep14 loss=0.8429 sel_mF1=0.6009 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021837969,"data":"[N2_random_s2] ep15 loss=0.8426 sel_mF1=0.6034 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021841223,"data":"[N2_random_s2] ep16 loss=0.8404 sel_mF1=0.5976 (10s)\n"}
+,{"stream_name":"stdout","time":3603.021844697,"data":"[worker 2] DONE N2_random_s2 187s\n"}
+,{"stream_name":"stdout","time":3603.021848202,"data":"\n"}
+,{"stream_name":"stdout","time":3603.022410021,"data":"{\n"}
+,{"stream_name":"stdout","time":3603.022428947,"data":" \"jobs\": [\n"}
+,{"stream_name":"stdout","time":3603.022433609,"data":"  \"T2_random_s2\",\n"}
+,{"stream_name":"stdout","time":3603.022437682,"data":"  \"T3b_random_s2\",\n"}
+,{"stream_name":"stdout","time":3603.022441454,"data":"  \"N2_random_s2\"\n"}
+,{"stream_name":"stdout","time":3603.022445346,"data":" ],\n"}
+,{"stream_name":"stdout","time":3603.022449044,"data":" \"done\": [\n"}
+,{"stream_name":"stdout","time":3603.022452731,"data":"  \"N2_random_s2\",\n"}
+,{"stream_name":"stdout","time":3603.02245644,"data":"  \"T2_random_s2\",\n"}
+,{"stream_name":"stdout","time":3603.022460573,"data":"  \"T3b_random_s2\"\n"}
+,{"stream_name":"stdout","time":3603.022464444,"data":" ],\n"}
+,{"stream_name":"stdout","time":3603.022468314,"data":" \"failed\": [],\n"}
+,{"stream_name":"stdout","time":3603.022472118,"data":" \"wall_seconds\": 3590.1732885837555,\n"}
+,{"stream_name":"stdout","time":3603.022475782,"data":" \"gpus\": 2,\n"}
+,{"stream_name":"stdout","time":3603.022479315,"data":" \"workers\": 4\n"}
+,{"stream_name":"stdout","time":3603.022482967,"data":"}\n"}
+,{"stream_name":"stderr","time":3605.934496766,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3605.934522575,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3606.261112669,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3606.261145339,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3607.237808053,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3608.36945205,"data":"[NbConvertApp] Writing 603785 bytes to __results__.html\n"}
+]

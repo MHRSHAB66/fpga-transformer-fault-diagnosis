@@ -1,0 +1,10 @@
+[
+ {
+  "id": "T3b_random_s42_noise_aug1",
+  "family": "T3b",
+  "seed": 42,
+  "split": "random",
+  "cost": 4,
+  "noise_aug": 1
+ }
+]

@@ -1,6 +1,6 @@
 {
  "schema": "ledger v1: one entry per experiment; status in {proposed, implemented, running, software-measured, simulated, synthesized, post-route, physically-measured, independently-confirmed, stopped, rejected}",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "protocol": "artifacts/research/F00_20261113/preregistered_protocol.json",
  "baseline_identity": "artifacts/research/F00_20261113/frozen_baseline_manifest.json",
  "entries": [
@@ -403,6 +403,44 @@
    "outcome": "Stage 1 (Kaggle CPU, all 1,365 train / 195 val files; fixed probes train->val; file bootstrap): log sigma alone 84.8 % balanced acc (LR; sigma 78.3 %), 96.3 % with GBDT; spectral+log sigma vs spectral (LR) +0.24 pp bal. acc [0.13, 0.36], Normal recall +0.74 pp [0.33, 1.15], false alarms 0.98 -> 0.25 % -> log sigma chosen. Stage 2 (Kaggle T4, one matched seed, identical budget/order/selection; B == A at init): validation A vs B accuracy 98.19 -> 99.55 % (+1.36 [0.82, 2.08]), balanced 98.00 -> 99.37 % (+1.37 [0.75, 1.98]), macro-F1 96.10 -> 99.45 % (+3.35 [2.28, 4.58]), Normal recall 95.98 -> 98.69 % (+2.70 [0.74, 4.51]), false-alarm 4.02 -> 1.31 %, fault recall 99.53 -> 99.99 %; 4/5 Normal files better, 1 slightly worse (94.7 -> 93.9 %). Params 9,492 -> 9,620; MAC +128 (+0.002 %). Gain robustness: A exactly invariant (0 changed predictions end-to-end); B Normal recall 94.2 % at global x1.1, 83.7 % at x1.25, 42.9 % at x2, can drop to ~0 % with one channel at x0.5/x2 (radial_b1, tangential_b1); +-10 % per-channel errors drop it to 85.9 % in 1/5 draws. 22/22 report sanity checks PASS; checkpoints reproduce Kaggle logits locally (<=1.3e-5).",
    "limitations": "Single seed; validation-only and the same validation set selected both checkpoints; 5 Normal validation files; control hit the 30-epoch budget while still improving; synthetic multiplicative gain only; one rig (MAFAULDA) so absolute levels may not transfer; hardware numbers are estimates (no synthesis/board); test split not evaluated.",
    "next_action": "Multi-seed (3-5) A/B with a longer-budget A; robust amplitude variants (gain augmentation, relative log-sigma across channels, coarse/clipped features, drop mic/radial_b1 amplitude) selected under a gain-perturbation protocol; only then INT10 export/HLS. Final locked test evaluation afterwards."
+  },
+  {
+   "id": "SP03",
+   "hypothesis": "The SEQ=256 Transformer offers advantages over simpler models (1D CNN, MLP, logistic regression, histogram GBDT on spectral/amplitude features) when clean accuracy, noise, sensor gain, unseen severity/speed, data efficiency and FPGA cost are considered together.",
+   "status": "software-measured",
+   "depends_on": [
+    "SP01",
+    "SP02"
+   ],
+   "command": "python -m pytest tests/test_sp03_benchmark.py -q; python kaggle/sp03/build_kernels.py --t3 T3b; kaggle kernels push -p kaggle/sp03/{cache,gpu-r1,classical,gpu-r3b,gpu-r2,gpu-r3a,gpu-r2b,gpu-r2c}; kaggle kernels output mehrdadsheikhabbasi/fpga-fault-sp03-<kernel> -p <dir>; python -m tools.research.sp03_report --runs artifacts/research/SP03_20261218/runs --out artifacts/research/SP03_20261218/analysis --t3 T3b",
+   "outputs": [
+    "artifacts/research/SP03_20261218/runs/",
+    "artifacts/research/SP03_20261218/analysis/summary.json",
+    "artifacts/research/SP03_20261218/analysis/sanity_checks.json",
+    "artifacts/research/SP03_20261218/analysis/E1_clean.csv",
+    "artifacts/research/SP03_20261218/analysis/E2_noise.csv",
+    "artifacts/research/SP03_20261218/analysis/E3_gain.csv",
+    "artifacts/research/SP03_20261218/analysis/E4_generalization.csv",
+    "artifacts/research/SP03_20261218/analysis/E5_data_efficiency.csv",
+    "artifacts/research/SP03_20261218/analysis/E6_hardware.csv",
+    "artifacts/research/SP03_20261218/analysis/figures/",
+    "artifacts/research/SP03_20261218/final_test_protocol_DRAFT.json",
+    "docs/reports/model_comparison_benchmark_20261219.md",
+    "docs/reports/model_comparison_benchmark_fa_20261219.md"
+   ],
+   "kaggle_runs": {
+    "cache": "fpga-fault-sp03-cache v1 (CPU, cache 688 s)",
+    "r1": "fpga-fault-sp03-gpu-r1 v1 (2xT4, 7,913 s, 9/9)",
+    "classical": "fpga-fault-sp03-classical v1 (CPU, 2,921 s, 68/68)",
+    "r3b": "fpga-fault-sp03-gpu-r3b v1 (4,101 s, 24/24)",
+    "r2": "fpga-fault-sp03-gpu-r2 v1 (5,493 s, 7/13; 6 never started: GPU OOM loading noise data)",
+    "r3a": "fpga-fault-sp03-gpu-r3a v1 (6,116 s, 12/12)",
+    "r2b": "fpga-fault-sp03-gpu-r2b v1 (1 worker/GPU, 2,330 s, 3/3)",
+    "r2c": "fpga-fault-sp03-gpu-r2c v1 (3,590 s, 3/3)"
+   },
+   "outcome": "Validation (test split never loaded), balanced accuracy. Clean, 3 seeds: CNN 99.99+-0.01, GBDT-spec 99.97, GBDT-spec_amp 99.98, LR-spec_amp 99.93 (1 run), T2 99.76+-0.09, T3b 99.34+-0.15, T1 98.15+-0.39 (paired vs T1: CNN +1.98 pp [0.97, 3.51]); 60-epoch budget does not help T1. Noise, matched noise-augmented training, 0 dB: GBDT-spec_amp 96.9, CNN 96.4, LR-spec_amp 94.0, T3b 92.9, T1 85.4; clean-trained amplitude-aware Transformers degrade most gracefully (T3a 90.5 at 0 dB); clean LR misses faults under noise (fault recall 37-40 % at 0 dB). Gain: T1/CNN/spectral-only invariant by construction; T2 GRS 0.961 worst 68.7; T3b (per-channel gain aug, chosen by pre-declared GRS rule) GRS 0.992 worst 94.3 at -0.4 pp clean; LR-spec_amp GRS 0.999 worst 98.5. Unseen severity/speed (1 seed): T1 worst on sev_max_nmid 77.7 and speed_mid 96.0; sev_mid T1 93.0 / T3b 92.2 vs others >99; on sev_max_nmid T2/T3b best accuracy/macro-F1 but balanced accuracy tied 91-92.6 with CNN/LR/GBDT-spec; GBDT-spec_amp 85.1 (imbalance recall 41 %). Data efficiency at 5 % files: LR 94.6, CNN 90.7, GBDT 87.8, T2 82.0, T1 73.6. Hardware (analytic except T1 measured): T1 6.36 M MAC + exp/LN/GELU, 14.95 ms on board; CNN 0.88 M MAC ReLU only; FFT+LR ~25 k mult + 136 log; GBDT 400 trees / 24,400 nodes ~293 KB. Conclusion: on MAFAULDA the Transformer is not necessary; a small CNN is the stronger accuracy/cost candidate (estimate). 126/126 jobs, all sanity checks PASS (SP02 checkpoints reproduced).",
+   "limitations": "Multi-seed only for E1 and E5 (5-25 %); E4, E7, noise-aug and T3a/T3c single seed. Validation used for neural checkpoint selection and reporting. 5 Normal validation files. No architecture search for any family (Transformer kept deployed configuration; CNN designed once). Synthetic white noise and multiplicative gain only; one rig. Hardware for non-T1 models analytic. GPU timings with shared GPUs. Test split not evaluated (protocol draft awaits approval).",
+   "next_action": "Owner approval of the frozen final-test protocol (final_test_protocol_DRAFT.json -> status frozen) then one locked test run; quantized CNN on the Z-7020 with measured resources/latency; multi-seed E4 and noise-aug; equal-budget architecture search; second dataset or lab data."
   }
  ],
  "conditional_branches": {

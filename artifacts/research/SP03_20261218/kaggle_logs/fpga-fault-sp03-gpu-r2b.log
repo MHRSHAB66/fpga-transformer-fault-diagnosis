@@ -1,0 +1,133 @@
+[{"stream_name":"stdout","time":1.934562663,"data":"Sat Dec 19 06:18:59 2026       \n"}
+,{"stream_name":"stdout","time":1.934608972,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.934628153,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.934632602,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.934636345,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.934640361,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.9346444630000001,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.934648207,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.9844117570000002,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.984431191,"data":"| N/A   51C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.984437556,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.9844452769999998,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.984447869,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.9844503470000001,"data":"| N/A   53C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.984452852,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.98445531,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.9850485199999999,"data":"\n"}
+,{"stream_name":"stdout","time":1.985056652,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.985060497,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.985064022,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.9850675089999998,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.9850712449999999,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.98660815,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.986620073,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":2.327525609,"data":"cpu_count 4\n"}
+,{"stream_name":"stdout","time":2.723039822,"data":"cmd ['/usr/bin/python3', '-m', 'tools.research.sp03_benchmark', 'gpu', '--jobs', '/kaggle/working/jobs.json', '--cache', '/kaggle/input/notebooks/mehrdadsheikhabbasi/fpga-fault-sp03-cache/sp03_cache', '--out', '/kaggle/working/sp03_r2b', '--workers-per-gpu', '1']\n"}
+,{"stream_name":"stdout","time":2339.390941327,"data":"[gpu] worker 0 exit 0 after 2330s\n"}
+,{"stream_name":"stdout","time":2339.39119649,"data":"] DONE T1_random_s42_noise_aug1 1329s\n"}
+,{"stream_name":"stdout","time":2339.391211172,"data":"[N1_random_s42_noise_aug1] ep1 loss=0.0955 sel_mF1=0.9811 (19s)\n"}
+,{"stream_name":"stdout","time":2339.391237121,"data":"[N1_random_s42_noise_aug1] ep2 loss=0.0294 sel_mF1=0.9804 (17s)\n"}
+,{"stream_name":"stdout","time":2339.391242841,"data":"[N1_random_s42_noise_aug1] ep3 loss=0.0223 sel_mF1=0.9960 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391248413,"data":"[N1_random_s42_noise_aug1] ep4 loss=0.0189 sel_mF1=0.9754 (17s)\n"}
+,{"stream_name":"stdout","time":2339.391253742,"data":"[N1_random_s42_noise_aug1] ep5 loss=0.0161 sel_mF1=0.9974 (17s)\n"}
+,{"stream_name":"stdout","time":2339.391259068,"data":"[N1_random_s42_noise_aug1] ep6 loss=0.0156 sel_mF1=0.9982 (17s)\n"}
+,{"stream_name":"stdout","time":2339.391264361,"data":"[N1_random_s42_noise_aug1] ep7 loss=0.0137 sel_mF1=0.9978 (17s)\n"}
+,{"stream_name":"stdout","time":2339.391269709,"data":"[N1_random_s42_noise_aug1] ep8 loss=0.0127 sel_mF1=0.9965 (17s)\n"}
+,{"stream_name":"stdout","time":2339.391274375,"data":"[N1_random_s42_noise_aug1] ep9 loss=0.0116 sel_mF1=0.9994 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391279016,"data":"[N1_random_s42_noise_aug1] ep10 loss=0.0115 sel_mF1=0.9986 (17s)\n"}
+,{"stream_name":"stdout","time":2339.391283612,"data":"[N1_random_s42_noise_aug1] ep11 loss=0.0104 sel_mF1=0.9989 (17s)\n"}
+,{"stream_name":"stdout","time":2339.391288657,"data":"[N1_random_s42_noise_aug1] ep12 loss=0.0108 sel_mF1=0.9954 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391293241,"data":"[N1_random_s42_noise_aug1] ep13 loss=0.0096 sel_mF1=0.9982 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391297807,"data":"[N1_random_s42_noise_aug1] ep14 loss=0.0098 sel_mF1=0.9993 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391302313,"data":"[N1_random_s42_noise_aug1] ep15 loss=0.0091 sel_mF1=0.9986 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391306888,"data":"[N1_random_s42_noise_aug1] ep16 loss=0.0091 sel_mF1=0.9993 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391311453,"data":"[N1_random_s42_noise_aug1] ep17 loss=0.0086 sel_mF1=0.9975 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391317647,"data":"[N1_random_s42_noise_aug1] ep18 loss=0.0094 sel_mF1=0.9964 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391322365,"data":"[N1_random_s42_noise_aug1] ep19 loss=0.0087 sel_mF1=0.9996 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391328713,"data":"[N1_random_s42_noise_aug1] ep20 loss=0.0079 sel_mF1=0.9979 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391334022,"data":"[N1_random_s42_noise_aug1] ep21 loss=0.0076 sel_mF1=0.9984 (16s)\n"}
+,{"stream_name":"stdout","time":2339.39133928,"data":"[N1_random_s42_noise_aug1] ep22 loss=0.0075 sel_mF1=0.9991 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391344916,"data":"[N1_random_s42_noise_aug1] ep23 loss=0.0074 sel_mF1=0.9985 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391350275,"data":"[N1_random_s42_noise_aug1] ep24 loss=0.0072 sel_mF1=0.9989 (16s)\n"}
+,{"stream_name":"stdout","time":2339.39135494,"data":"[N1_random_s42_noise_aug1] ep25 loss=0.0069 sel_mF1=0.9992 (16s)\n"}
+,{"stream_name":"stdout","time":2339.39135949,"data":"[N1_random_s42_noise_aug1] ep26 loss=0.0070 sel_mF1=0.9994 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391364011,"data":"[N1_random_s42_noise_aug1] ep27 loss=0.0067 sel_mF1=0.9995 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391368577,"data":"[N1_random_s42_noise_aug1] ep28 loss=0.0064 sel_mF1=0.9997 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391373262,"data":"[N1_random_s42_noise_aug1] ep29 loss=0.0069 sel_mF1=0.9994 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391392455,"data":"[N1_random_s42_noise_aug1] ep30 loss=0.0066 sel_mF1=0.9995 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391397025,"data":"[N1_random_s42_noise_aug1] ep31 loss=0.0063 sel_mF1=0.9995 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391402386,"data":"[N1_random_s42_noise_aug1] ep32 loss=0.0055 sel_mF1=0.9997 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391406717,"data":"[N1_random_s42_noise_aug1] ep33 loss=0.0064 sel_mF1=0.9999 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391410962,"data":"[N1_random_s42_noise_aug1] ep34 loss=0.0060 sel_mF1=0.9997 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391415156,"data":"[N1_random_s42_noise_aug1] ep35 loss=0.0062 sel_mF1=0.9996 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391419403,"data":"[N1_random_s42_noise_aug1] ep36 loss=0.0051 sel_mF1=0.9997 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391423954,"data":"[N1_random_s42_noise_aug1] ep37 loss=0.0062 sel_mF1=0.9994 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391428378,"data":"[N1_random_s42_noise_aug1] ep38 loss=0.0056 sel_mF1=0.9995 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391432969,"data":"[N1_random_s42_noise_aug1] ep39 loss=0.0057 sel_mF1=0.9992 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391436836,"data":"[N1_random_s42_noise_aug1] ep40 loss=0.0052 sel_mF1=0.9998 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391440525,"data":"[N1_random_s42_noise_aug1] ep41 loss=0.0054 sel_mF1=0.9889 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391444192,"data":"[N1_random_s42_noise_aug1] ep42 loss=0.0055 sel_mF1=0.9996 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391447809,"data":"[N1_random_s42_noise_aug1] ep43 loss=0.0058 sel_mF1=0.9985 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391451409,"data":"[N1_random_s42_noise_aug1] ep44 loss=0.0054 sel_mF1=0.9998 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391455032,"data":"[N1_random_s42_noise_aug1] ep45 loss=0.0050 sel_mF1=0.9994 (16s)\n"}
+,{"stream_name":"stdout","time":2339.391458764,"data":"[worker 0] DONE N1_random_s42_noise_aug1 730s\n"}
+,{"stream_name":"stdout","time":2339.391462423,"data":"\n"}
+,{"stream_name":"stdout","time":2339.391466026,"data":"[gpu] worker 1 exit 0 after 2330s\n"}
+,{"stream_name":"stdout","time":2339.39147079,"data":"/kaggle/working/sp03pkg/tools/research/sp03_benchmark.py:576: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stdout","time":2339.391477651,"data":"  parts.append(torch.as_tensor(np.ascontiguousarray(a[i:i + 20000])).to(device))\n"}
+,{"stream_name":"stdout","time":2339.391481462,"data":"[worker 1] data on cuda in 268s; 1 jobs\n"}
+,{"stream_name":"stdout","time":2339.391485093,"data":"[T3b_random_s42_noise_aug1] ep1 loss=0.3279 sel_mF1=0.8476 (49s)\n"}
+,{"stream_name":"stdout","time":2339.391490738,"data":"[T3b_random_s42_noise_aug1] ep2 loss=0.1599 sel_mF1=0.8868 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391518149,"data":"[T3b_random_s42_noise_aug1] ep3 loss=0.1311 sel_mF1=0.9214 (47s)\n"}
+,{"stream_name":"stdout","time":2339.391522651,"data":"[T3b_random_s42_noise_aug1] ep4 loss=0.1165 sel_mF1=0.9095 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391526996,"data":"[T3b_random_s42_noise_aug1] ep5 loss=0.1063 sel_mF1=0.9252 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391531419,"data":"[T3b_random_s42_noise_aug1] ep6 loss=0.0995 sel_mF1=0.9141 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391540424,"data":"[T3b_random_s42_noise_aug1] ep7 loss=0.0943 sel_mF1=0.9579 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391557124,"data":"[T3b_random_s42_noise_aug1] ep8 loss=0.0880 sel_mF1=0.9541 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391560731,"data":"[T3b_random_s42_noise_aug1] ep9 loss=0.0836 sel_mF1=0.9378 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391564156,"data":"[T3b_random_s42_noise_aug1] ep10 loss=0.0798 sel_mF1=0.9305 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391567558,"data":"[T3b_random_s42_noise_aug1] ep11 loss=0.0774 sel_mF1=0.9349 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391570983,"data":"[T3b_random_s42_noise_aug1] ep12 loss=0.0755 sel_mF1=0.9096 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391574417,"data":"[T3b_random_s42_noise_aug1] ep13 loss=0.0705 sel_mF1=0.9620 (46s)\n"}
+,{"stream_name":"stdout","time":2339.39157784,"data":"[T3b_random_s42_noise_aug1] ep14 loss=0.0705 sel_mF1=0.9446 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391581248,"data":"[T3b_random_s42_noise_aug1] ep15 loss=0.0669 sel_mF1=0.9613 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391584638,"data":"[T3b_random_s42_noise_aug1] ep16 loss=0.0663 sel_mF1=0.9376 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391587978,"data":"[T3b_random_s42_noise_aug1] ep17 loss=0.0616 sel_mF1=0.9784 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391591344,"data":"[T3b_random_s42_noise_aug1] ep18 loss=0.0625 sel_mF1=0.9611 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391594789,"data":"[T3b_random_s42_noise_aug1] ep19 loss=0.0594 sel_mF1=0.8710 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391600063,"data":"[T3b_random_s42_noise_aug1] ep20 loss=0.0581 sel_mF1=0.9697 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391603553,"data":"[T3b_random_s42_noise_aug1] ep21 loss=0.0594 sel_mF1=0.9572 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391608651,"data":"[T3b_random_s42_noise_aug1] ep22 loss=0.0555 sel_mF1=0.9625 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391612565,"data":"[T3b_random_s42_noise_aug1] ep23 loss=0.0565 sel_mF1=0.9150 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391616683,"data":"[T3b_random_s42_noise_aug1] ep24 loss=0.0558 sel_mF1=0.9623 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391620645,"data":"[T3b_random_s42_noise_aug1] ep25 loss=0.0543 sel_mF1=0.9772 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391624918,"data":"[T3b_random_s42_noise_aug1] ep26 loss=0.0531 sel_mF1=0.9389 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391628506,"data":"[T3b_random_s42_noise_aug1] ep27 loss=0.0533 sel_mF1=0.9732 (47s)\n"}
+,{"stream_name":"stdout","time":2339.391631952,"data":"[T3b_random_s42_noise_aug1] ep28 loss=0.0523 sel_mF1=0.9623 (46s)\n"}
+,{"stream_name":"stdout","time":2339.391635432,"data":"[T3b_random_s42_noise_aug1] ep29 loss=0.0511 sel_mF1=0.9658 (48s)\n"}
+,{"stream_name":"stdout","time":2339.391638914,"data":"[worker 1] DONE T3b_random_s42_noise_aug1 1457s\n"}
+,{"stream_name":"stdout","time":2339.391642373,"data":"\n"}
+,{"stream_name":"stdout","time":2339.391967208,"data":"{\n"}
+,{"stream_name":"stdout","time":2339.391976688,"data":" \"jobs\": [\n"}
+,{"stream_name":"stdout","time":2339.391980342,"data":"  \"T1_random_s42_noise_aug1\",\n"}
+,{"stream_name":"stdout","time":2339.391983796,"data":"  \"T3b_random_s42_noise_aug1\",\n"}
+,{"stream_name":"stdout","time":2339.391987218,"data":"  \"N1_random_s42_noise_aug1\"\n"}
+,{"stream_name":"stdout","time":2339.391990667,"data":" ],\n"}
+,{"stream_name":"stdout","time":2339.391993904,"data":" \"done\": [\n"}
+,{"stream_name":"stdout","time":2339.391997299,"data":"  \"N1_random_s42_noise_aug1\",\n"}
+,{"stream_name":"stdout","time":2339.39200063,"data":"  \"T1_random_s42_noise_aug1\",\n"}
+,{"stream_name":"stdout","time":2339.392044435,"data":"  \"T3b_random_s42_noise_aug1\"\n"}
+,{"stream_name":"stdout","time":2339.392049357,"data":" ],\n"}
+,{"stream_name":"stdout","time":2339.392053298,"data":" \"failed\": [],\n"}
+,{"stream_name":"stdout","time":2339.392056755,"data":" \"wall_seconds\": 2330.3175485134125,\n"}
+,{"stream_name":"stdout","time":2339.392060394,"data":" \"gpus\": 2,\n"}
+,{"stream_name":"stdout","time":2339.392063761,"data":" \"workers\": 2\n"}
+,{"stream_name":"stdout","time":2339.392067192,"data":"}\n"}
+,{"stream_name":"stderr","time":2341.814833465,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2341.814866243,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2342.045524524,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2342.045559368,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2342.853599461,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2343.797771076,"data":"[NbConvertApp] Writing 604152 bytes to __results__.html\n"}
+]
