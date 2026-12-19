@@ -1,0 +1,77 @@
+[{"stream_name":"stdout","time":7.513910366,"data":"cpu_count 4\n"}
+,{"stream_name":"stdout","time":9.904843662,"data":"cmd ['/usr/bin/python3', '-m', 'tools.research.sp03_benchmark', 'classical', '--jobs', '/kaggle/working/jobs.json', '--cache', '/kaggle/input/notebooks/mehrdadsheikhabbasi/fpga-fault-sp03-cache/sp03_cache', '--out', '/kaggle/working/sp03_classical', '--workers', '4']\n"}
+,{"stream_name":"stdout","time":1058.516461245,"data":"[classical] LR_spec_random_s42_noiseaug bal=0.9945099145275337 1033s (t=1048s)\n"}
+,{"stream_name":"stdout","time":1072.207934099,"data":"[classical] LR_spec_amp_random_s42_noiseaug bal=0.9980330538416182 1047s (t=1062s)\n"}
+,{"stream_name":"stdout","time":1299.094649741,"data":"[classical] HGB_spec_random_s42_noiseaug bal=0.9989247867831061 1273s (t=1289s)\n"}
+,{"stream_name":"stdout","time":1333.340472707,"data":"[classical] HGB_amp_random_s42 bal=0.966058278897447 275s (t=1323s)\n"}
+,{"stream_name":"stdout","time":1347.048892839,"data":"[classical] HGB_amp_random_s1 bal=0.9659908491998274 275s (t=1337s)\n"}
+,{"stream_name":"stdout","time":1539.866638179,"data":"[classical] HGB_amp_random_s2 bal=0.966665581430979 241s (t=1529s)\n"}
+,{"stream_name":"stdout","time":1640.374868639,"data":"[classical] HGB_spec_random_s42 bal=0.9997311227024341 307s (t=1630s)\n"}
+,{"stream_name":"stdout","time":1655.103901932,"data":"[classical] HGB_spec_random_s1 bal=0.9997119714844167 308s (t=1645s)\n"}
+,{"stream_name":"stdout","time":1726.549803622,"data":"[classical] HGB_spec_amp_random_s42_noiseaug bal=0.9998361642315603 1701s (t=1716s)\n"}
+,{"stream_name":"stdout","time":1849.98424846,"data":"[classical] HGB_spec_random_s2 bal=0.9997014151009096 310s (t=1840s)\n"}
+,{"stream_name":"stdout","time":1858.182394299,"data":"[classical] LR_amp_random_s42 bal=0.8493869404942639 8s (t=1848s)\n"}
+,{"stream_name":"stdout","time":1880.341678838,"data":"[classical] LR_spec_random_s42 bal=0.9972712067820846 22s (t=1870s)\n"}
+,{"stream_name":"stdout","time":1907.703113422,"data":"[classical] LR_spec_amp_random_s42 bal=0.999343188666193 27s (t=1897s)\n"}
+,{"stream_name":"stdout","time":1923.318737221,"data":"[classical] LR_spec_sev_mid_s42 bal=0.9967582046128917 16s (t=1913s)\n"}
+,{"stream_name":"stdout","time":1932.468365284,"data":"[classical] LR_spec_sev_max_nmid_s42 bal=0.980103458928812 9s (t=1922s)\n"}
+,{"stream_name":"stdout","time":1949.397801242,"data":"[classical] LR_spec_speed_mid_s42 bal=0.9957852086438151 17s (t=1939s)\n"}
+,{"stream_name":"stdout","time":1960.853561047,"data":"[classical] LR_spec_amp_sev_mid_s42 bal=0.9987441426937997 11s (t=1950s)\n"}
+,{"stream_name":"stdout","time":1968.030382821,"data":"[classical] LR_spec_amp_sev_max_nmid_s42 bal=0.984343950083851 7s (t=1958s)\n"}
+,{"stream_name":"stdout","time":1980.982543299,"data":"[classical] LR_spec_amp_speed_mid_s42 bal=0.9988736161379603 13s (t=1971s)\n"}
+,{"stream_name":"stdout","time":2147.300919551,"data":"[classical] HGB_spec_sev_mid_s42 bal=0.9976709973905173 166s (t=2137s)\n"}
+,{"stream_name":"stdout","time":2314.626415519,"data":"[classical] HGB_spec_sev_max_nmid_s42 bal=0.994409253138248 167s (t=2304s)\n"}
+,{"stream_name":"stdout","time":2505.706217338,"data":"[classical] HGB_spec_speed_mid_s42 bal=0.996499095167128 191s (t=2495s)\n"}
+,{"stream_name":"stdout","time":2530.61347696,"data":"[classical] HGB_spec_amp_random_s1 bal=0.9998863636363636 875s (t=2520s)\n"}
+,{"stream_name":"stdout","time":2533.781228642,"data":"[classical] HGB_spec_amp_random_s42 bal=0.9996814456035767 893s (t=2523s)\n"}
+,{"stream_name":"stdout","time":2587.793498111,"data":"[classical] HGB_spec_amp_random_s2 bal=0.9998863636363636 861s (t=2577s)\n"}
+,{"stream_name":"stdout","time":2596.229966861,"data":"[classical] LR_spec_random_s42_frac0.5_ss42 bal=0.9964953561198007 8s (t=2586s)\n"}
+,{"stream_name":"stdout","time":2602.055738984,"data":"[classical] LR_spec_amp_random_s42_frac0.5_ss42 bal=0.9993553467879346 6s (t=2592s)\n"}
+,{"stream_name":"stdout","time":2678.282346664,"data":"[classical] HGB_spec_amp_sev_mid_s42 bal=0.998607574514054 173s (t=2668s)\n"}
+,{"stream_name":"stdout","time":2680.881986501,"data":"[classical] HGB_spec_amp_sev_max_nmid_s42 bal=0.9901241943009098 150s (t=2670s)\n"}
+,{"stream_name":"stdout","time":2684.509692676,"data":"[classical] LR_spec_random_s42_frac0.25_ss42 bal=0.9971350822457763 4s (t=2674s)\n"}
+,{"stream_name":"stdout","time":2688.333260264,"data":"[classical] LR_spec_random_s1_frac0.25_ss1 bal=0.9772554215357188 4s (t=2678s)\n"}
+,{"stream_name":"stdout","time":2693.392151714,"data":"[classical] LR_spec_random_s2_frac0.25_ss2 bal=0.9930135602230361 5s (t=2683s)\n"}
+,{"stream_name":"stdout","time":2696.509753215,"data":"[classical] LR_spec_amp_random_s42_frac0.25_ss42 bal=0.998964209275225 3s (t=2686s)\n"}
+,{"stream_name":"stdout","time":2699.369535848,"data":"[classical] LR_spec_amp_random_s1_frac0.25_ss1 bal=0.9710508795632129 3s (t=2689s)\n"}
+,{"stream_name":"stdout","time":2702.855263214,"data":"[classical] LR_spec_amp_random_s2_frac0.25_ss2 bal=0.995721049161757 3s (t=2692s)\n"}
+,{"stream_name":"stdout","time":2724.723912825,"data":"[classical] HGB_spec_random_s42_frac0.5_ss42 bal=0.9987905599584013 123s (t=2714s)\n"}
+,{"stream_name":"stdout","time":2728.538641067,"data":"[classical] HGB_spec_amp_speed_mid_s42 bal=0.9947556285927188 195s (t=2718s)\n"}
+,{"stream_name":"stdout","time":2775.442420087,"data":"[classical] HGB_spec_random_s42_frac0.25_ss42 bal=0.9972936137071652 73s (t=2765s)\n"}
+,{"stream_name":"stdout","time":2795.722411277,"data":"[classical] HGB_spec_random_s1_frac0.25_ss1 bal=0.9413338823349164 71s (t=2785s)\n"}
+,{"stream_name":"stdout","time":2799.48677206,"data":"[classical] HGB_spec_random_s2_frac0.25_ss2 bal=0.9887421305904147 71s (t=2789s)\n"}
+,{"stream_name":"stdout","time":2799.907316914,"data":"[classical] HGB_spec_amp_random_s42_frac0.5_ss42 bal=0.9996408218077821 122s (t=2789s)\n"}
+,{"stream_name":"stdout","time":2801.100165186,"data":"[classical] LR_spec_random_s42_frac0.1_ss42 bal=0.9876206178531136 1s (t=2791s)\n"}
+,{"stream_name":"stdout","time":2802.402053505,"data":"[classical] LR_spec_random_s1_frac0.1_ss1 bal=0.959584012331063 1s (t=2792s)\n"}
+,{"stream_name":"stdout","time":2803.674499556,"data":"[classical] LR_spec_random_s2_frac0.1_ss2 bal=0.9519541380559077 1s (t=2793s)\n"}
+,{"stream_name":"stdout","time":2804.757290594,"data":"[classical] LR_spec_amp_random_s42_frac0.1_ss42 bal=0.9849588306846618 1s (t=2794s)\n"}
+,{"stream_name":"stdout","time":2805.840037661,"data":"[classical] LR_spec_amp_random_s1_frac0.1_ss1 bal=0.9597629369379408 1s (t=2795s)\n"}
+,{"stream_name":"stdout","time":2807.057769204,"data":"[classical] LR_spec_amp_random_s2_frac0.1_ss2 bal=0.9457881944928062 1s (t=2797s)\n"}
+,{"stream_name":"stdout","time":2843.098515589,"data":"[classical] HGB_spec_amp_random_s42_frac0.25_ss42 bal=0.9862461987733935 68s (t=2833s)\n"}
+,{"stream_name":"stdout","time":2846.734514761,"data":"[classical] HGB_spec_random_s42_frac0.1_ss42 bal=0.9361099465622982 40s (t=2836s)\n"}
+,{"stream_name":"stdout","time":2848.92682415,"data":"[classical] HGB_spec_amp_random_s1_frac0.25_ss1 bal=0.906914007549062 53s (t=2838s)\n"}
+,{"stream_name":"stdout","time":2862.638254677,"data":"[classical] HGB_spec_random_s1_frac0.1_ss1 bal=0.8907413958800507 20s (t=2852s)\n"}
+,{"stream_name":"stdout","time":2869.151612027,"data":"[classical] HGB_spec_amp_random_s2_frac0.25_ss2 bal=0.9817781151487295 70s (t=2859s)\n"}
+,{"stream_name":"stdout","time":2881.075877242,"data":"[classical] HGB_spec_random_s2_frac0.1_ss2 bal=0.8299475140558333 34s (t=2871s)\n"}
+,{"stream_name":"stdout","time":2881.7428432,"data":"[classical] LR_spec_random_s42_frac0.05_ss42 bal=0.9843018394454737 1s (t=2871s)\n"}
+,{"stream_name":"stdout","time":2882.088133066,"data":"[classical] HGB_spec_amp_random_s42_frac0.1_ss42 bal=0.8933116460297784 33s (t=2872s)\n"}
+,{"stream_name":"stdout","time":2882.397725233,"data":"[classical] LR_spec_random_s1_frac0.05_ss1 bal=0.9557035054853732 1s (t=2872s)\n"}
+,{"stream_name":"stdout","time":2882.766734786,"data":"[classical] LR_spec_random_s2_frac0.05_ss2 bal=0.8873329317380949 1s (t=2872s)\n"}
+,{"stream_name":"stdout","time":2883.061517323,"data":"[classical] LR_spec_amp_random_s42_frac0.05_ss42 bal=0.9831950093086526 1s (t=2873s)\n"}
+,{"stream_name":"stdout","time":2883.47101349,"data":"[classical] LR_spec_amp_random_s1_frac0.05_ss1 bal=0.9606267729385165 1s (t=2873s)\n"}
+,{"stream_name":"stdout","time":2883.741841424,"data":"[classical] LR_spec_amp_random_s2_frac0.05_ss2 bal=0.8932432123440626 1s (t=2873s)\n"}
+,{"stream_name":"stdout","time":2894.943047718,"data":"[classical] HGB_spec_amp_random_s1_frac0.1_ss1 bal=0.8188348573060156 32s (t=2884s)\n"}
+,{"stream_name":"stdout","time":2901.545516384,"data":"[classical] HGB_spec_amp_random_s2_frac0.1_ss2 bal=0.8230407085254259 32s (t=2891s)\n"}
+,{"stream_name":"stdout","time":2907.780228194,"data":"[classical] HGB_spec_random_s42_frac0.05_ss42 bal=0.9284171054036613 24s (t=2897s)\n"}
+,{"stream_name":"stdout","time":2909.373833288,"data":"[classical] HGB_spec_random_s1_frac0.05_ss1 bal=0.898748502722955 26s (t=2899s)\n"}
+,{"stream_name":"stdout","time":2915.975519679,"data":"[classical] HGB_spec_random_s2_frac0.05_ss2 bal=0.8066975001276748 21s (t=2905s)\n"}
+,{"stream_name":"stdout","time":2924.174693834,"data":"[classical] HGB_spec_amp_random_s42_frac0.05_ss42 bal=0.8861039342405208 23s (t=2914s)\n"}
+,{"stream_name":"stdout","time":2927.08531217,"data":"[classical] HGB_spec_amp_random_s1_frac0.05_ss1 bal=0.8086073466393674 19s (t=2917s)\n"}
+,{"stream_name":"stdout","time":2930.991913573,"data":"[classical] HGB_spec_amp_random_s2_frac0.05_ss2 bal=0.8223577528773254 22s (t=2921s)\n"}
+,{"stream_name":"stderr","time":2935.00117959,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2935.001227699,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2935.53436723,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2935.534449987,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2938.693173391,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2940.458165351,"data":"[NbConvertApp] Writing 663744 bytes to __results__.html\n"}
+]

@@ -1,0 +1,24 @@
+[
+ {
+  "id": "T3b_random_s42_noise_aug1",
+  "family": "T3b",
+  "seed": 42,
+  "split": "random",
+  "cost": 4,
+  "noise_aug": 1
+ },
+ {
+  "id": "T3b_random_s2",
+  "family": "T3b",
+  "seed": 2,
+  "split": "random",
+  "cost": 3
+ },
+ {
+  "id": "N2_random_s2",
+  "family": "N2",
+  "seed": 2,
+  "split": "random",
+  "cost": 0.5
+ }
+]

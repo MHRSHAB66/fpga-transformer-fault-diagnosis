@@ -1,0 +1,214 @@
+{
+ "job": {
+  "id": "LR_spec_random_s42",
+  "clf": "LR",
+  "feat": "spec",
+  "seed": 42,
+  "split": "random",
+  "cost": 2
+ },
+ "fit_seconds": 21.150225400924683,
+ "train_windows": 333060,
+ "train_files": 1365,
+ "model_stats": {
+  "coefficients": 548,
+  "scaler_constants": 272
+ },
+ "selection": {
+  "accuracy": 0.9978142076502732,
+  "balanced_accuracy": 0.9972712067820846,
+  "macro_f1": 0.9940494257783434,
+  "normal_recall": 0.9959016393442623,
+  "false_alarm_rate": 0.004098360655737705,
+  "fault_recall": 0.9991803278688525,
+  "missed_fault_rate": 0.000819672131147541,
+  "recall": [
+   0.9959016393442623,
+   0.9972677595628415,
+   0.9978688524590164,
+   0.9980465757622184
+  ],
+  "confusion": [
+   [
+    1215,
+    5,
+    0,
+    0
+   ],
+   [
+    15,
+    8030,
+    2,
+    5
+   ],
+   [
+    4,
+    7,
+    12174,
+    15
+   ],
+   [
+    19,
+    23,
+    9,
+    26057
+   ]
+  ]
+ },
+ "noise": {
+  "30": {
+   "accuracy": 0.9949978982765868,
+   "balanced_accuracy": 0.9950761406001178,
+   "macro_f1": 0.9908414270536863,
+   "normal_recall": 0.9918032786885246,
+   "false_alarm_rate": 0.00819672131147541,
+   "fault_recall": 0.9991587575496117,
+   "missed_fault_rate": 0.0008412424503882657,
+   "recall": [
+    0.9918032786885246,
+    0.9975161450571287,
+    0.9980327868852459,
+    0.9929523517695725
+   ]
+  },
+  "20": {
+   "accuracy": 0.9794031105506515,
+   "balanced_accuracy": 0.985302531210682,
+   "macro_f1": 0.9677479264029473,
+   "normal_recall": 0.989344262295082,
+   "false_alarm_rate": 0.010655737704918032,
+   "fault_recall": 0.9970880069025022,
+   "missed_fault_rate": 0.002911993097497843,
+   "recall": [
+    0.989344262295082,
+    0.9853452558370591,
+    0.9981967213114754,
+    0.9683238853991114
+   ]
+  },
+  "10": {
+   "accuracy": 0.6047078604455653,
+   "balanced_accuracy": 0.53646628689221,
+   "macro_f1": 0.33503091606672597,
+   "normal_recall": 1.0,
+   "false_alarm_rate": 0.0,
+   "fault_recall": 0.7062553925798102,
+   "missed_fault_rate": 0.2937446074201898,
+   "recall": [
+    1.0,
+    0.00037257824143070045,
+    0.16950819672131148,
+    0.9759843726060977
+   ]
+  },
+  "5": {
+   "accuracy": 0.4907313997477932,
+   "balanced_accuracy": 0.4618986517542516,
+   "macro_f1": 0.23867136748275528,
+   "normal_recall": 1.0,
+   "false_alarm_rate": 0.0,
+   "fault_recall": 0.5639775668679896,
+   "missed_fault_rate": 0.43602243313201033,
+   "recall": [
+    1.0,
+    0.0,
+    0.0,
+    0.8475946070170063
+   ]
+  },
+  "0": {
+   "accuracy": 0.32984447246742327,
+   "balanced_accuracy": 0.38566722843572854,
+   "macro_f1": 0.18281051658480554,
+   "normal_recall": 0.9877049180327869,
+   "false_alarm_rate": 0.012295081967213115,
+   "fault_recall": 0.39497411561691115,
+   "missed_fault_rate": 0.6050258843830889,
+   "recall": [
+    0.9877049180327869,
+    0.0,
+    0.0,
+    0.5549639957101271
+   ]
+  },
+  "-5": {
+   "accuracy": 0.2487599831862127,
+   "balanced_accuracy": 0.3200091925846484,
+   "macro_f1": 0.1428095692534171,
+   "normal_recall": 0.8672131147540983,
+   "false_alarm_rate": 0.13278688524590163,
+   "fault_recall": 0.35282571182053496,
+   "missed_fault_rate": 0.6471742881794651,
+   "recall": [
+    0.8672131147540983,
+    0.0,
+    0.0,
+    0.4128236555844952
+   ]
+  }
+ },
+ "gain": "invariant by construction: spectral features of z-scored tokens",
+ "combined": {
+  "snr10+global_x1.25": {
+   "accuracy": 0.6047078604455653,
+   "balanced_accuracy": 0.53646628689221,
+   "macro_f1": 0.33503091606672597,
+   "normal_recall": 1.0,
+   "false_alarm_rate": 0.0,
+   "fault_recall": 0.7062553925798102,
+   "missed_fault_rate": 0.2937446074201898,
+   "recall": [
+    1.0,
+    0.00037257824143070045,
+    0.16950819672131148,
+    0.9759843726060977
+   ]
+  },
+  "snr10+cal_mic_preamp_x0.5": {
+   "accuracy": 0.6047078604455653,
+   "balanced_accuracy": 0.53646628689221,
+   "macro_f1": 0.33503091606672597,
+   "normal_recall": 1.0,
+   "false_alarm_rate": 0.0,
+   "fault_recall": 0.7062553925798102,
+   "missed_fault_rate": 0.2937446074201898,
+   "recall": [
+    1.0,
+    0.00037257824143070045,
+    0.16950819672131148,
+    0.9759843726060977
+   ]
+  },
+  "snr5+global_x0.8": {
+   "accuracy": 0.4907313997477932,
+   "balanced_accuracy": 0.4618986517542516,
+   "macro_f1": 0.23867136748275528,
+   "normal_recall": 1.0,
+   "false_alarm_rate": 0.0,
+   "fault_recall": 0.5639775668679896,
+   "missed_fault_rate": 0.43602243313201033,
+   "recall": [
+    1.0,
+    0.0,
+    0.0,
+    0.8475946070170063
+   ]
+  },
+  "snr5+cal_b1_sensor_x1.2": {
+   "accuracy": 0.4907313997477932,
+   "balanced_accuracy": 0.4618986517542516,
+   "macro_f1": 0.23867136748275528,
+   "normal_recall": 1.0,
+   "false_alarm_rate": 0.0,
+   "fault_recall": 0.5639775668679896,
+   "missed_fault_rate": 0.43602243313201033,
+   "recall": [
+    1.0,
+    0.0,
+    0.0,
+    0.8475946070170063
+   ]
+  }
+ },
+ "total_seconds": 22.13484239578247
+}

@@ -1,0 +1,101 @@
+{
+ "job": {
+  "id": "N1_sev_mid_s42",
+  "family": "N1",
+  "seed": 42,
+  "split": "sev_mid",
+  "cost": 1
+ },
+ "params": 8948,
+ "best_epoch": 10,
+ "best_sel_macro_f1": 0.9979977148736767,
+ "epochs_run": 22,
+ "train_seconds": 466.5247948169708,
+ "train_windows": 213988,
+ "train_files": 877,
+ "device": "Tesla T4",
+ "amp_stats": null,
+ "selection": {
+  "accuracy": 0.9986954513969061,
+  "balanced_accuracy": 0.998778120330815,
+  "macro_f1": 0.9979977148736767,
+  "normal_recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "fault_recall": 0.9999065900705245,
+  "missed_fault_rate": 9.340992947550325e-05,
+  "recall": [
+   1.0,
+   0.9996001599360256,
+   0.9960515793682527,
+   0.9994607420189818
+  ],
+  "confusion": [
+   [
+    976,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    10000,
+    2,
+    0
+   ],
+   [
+    6,
+    0,
+    19929,
+    73
+   ],
+   [
+    0,
+    1,
+    29,
+    55602
+   ]
+  ]
+ },
+ "report": {
+  "accuracy": 0.9993377648940424,
+  "balanced_accuracy": 0.9994849394924891,
+  "macro_f1": 0.9994502813167745,
+  "normal_recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "fault_recall": 1.0,
+  "missed_fault_rate": 0.0,
+  "recall": [
+   1.0,
+   1.0,
+   0.9983711643547709,
+   0.9995685936151855
+  ],
+  "confusion": [
+   [
+    1952,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    8052,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    19001,
+    31
+   ],
+   [
+    0,
+    8,
+    14,
+    50974
+   ]
+  ]
+ },
+ "total_seconds": 467.582147359848
+}

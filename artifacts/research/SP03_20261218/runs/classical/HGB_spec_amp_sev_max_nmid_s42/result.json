@@ -1,0 +1,106 @@
+{
+ "job": {
+  "id": "HGB_spec_amp_sev_max_nmid_s42",
+  "clf": "HGB",
+  "feat": "spec_amp",
+  "seed": 42,
+  "split": "sev_max_nmid",
+  "cost": 2
+ },
+ "fit_seconds": 128.3777072429657,
+ "train_windows": 228628,
+ "train_files": 937,
+ "model_stats": {
+  "iterations": 86,
+  "trees": 344,
+  "total_nodes": 20984,
+  "total_leaves": 10664,
+  "max_depth": 12,
+  "mean_depth": 8.598837209302326,
+  "storage_bytes_estimate": 251808,
+  "comparisons_per_window_max": 2958
+ },
+ "selection": {
+  "accuracy": 0.9952370403190075,
+  "balanced_accuracy": 0.9901241943009098,
+  "macro_f1": 0.9895883959703091,
+  "normal_recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "fault_recall": 0.9995764612088296,
+  "missed_fault_rate": 0.00042353879117046193,
+  "recall": [
+   1.0,
+   0.9624501550731059,
+   0.9983211534663243,
+   0.999725468664209
+  ],
+  "confusion": [
+   [
+    976,
+    0,
+    0,
+    0
+   ],
+   [
+    33,
+    8689,
+    11,
+    295
+   ],
+   [
+    1,
+    13,
+    20218,
+    20
+   ],
+   [
+    0,
+    0,
+    14,
+    50982
+   ]
+  ]
+ },
+ "report": {
+  "accuracy": 0.9328151498021481,
+  "balanced_accuracy": 0.8513772949058309,
+  "macro_f1": 0.8399991716755341,
+  "normal_recall": 0.9994877049180327,
+  "false_alarm_rate": 0.0005122950819672131,
+  "fault_recall": 0.9882135798163004,
+  "missed_fault_rate": 0.01178642018369957,
+  "recall": [
+   0.9994877049180327,
+   0.41226946721311475,
+   0.9957419629550777,
+   0.9980100445370984
+  ],
+  "confusion": [
+   [
+    1951,
+    0,
+    0,
+    1
+   ],
+   [
+    783,
+    3219,
+    118,
+    3688
+   ],
+   [
+    0,
+    26,
+    18708,
+    54
+   ],
+   [
+    28,
+    1,
+    55,
+    42128
+   ]
+  ]
+ },
+ "total_seconds": 150.2505543231964
+}

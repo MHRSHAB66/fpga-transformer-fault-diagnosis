@@ -1,0 +1,20 @@
+/kaggle/working/sp03pkg/tools/research/sp03_benchmark.py:576: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  parts.append(torch.as_tensor(np.ascontiguousarray(a[i:i + 20000])).to(device))
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/kaggle/working/sp03pkg/tools/research/sp03_benchmark.py", line 922, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/sp03pkg/tools/research/sp03_benchmark.py", line 917, in main
+    {"cache": cmd_cache, "gpu": cmd_gpu, "worker": _worker, "classical": cmd_classical,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "jobs": cmd_jobs}[args.cmd](args)
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/kaggle/working/sp03pkg/tools/research/sp03_benchmark.py", line 583, in _worker
+    G["z"] = to_dev("z_train")
+             ~~~~~~^^^^^^^^^^^
+  File "/kaggle/working/sp03pkg/tools/research/sp03_benchmark.py", line 576, in to_dev
+    parts.append(torch.as_tensor(np.ascontiguousarray(a[i:i + 20000])).to(device))
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 314.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 130.81 MiB is free. Including non-PyTorch memory, this process has 5.91 GiB memory in use. Process 25 has 8.52 GiB memory in use. Of the allocated memory 5.66 GiB is allocated by PyTorch, and 151.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

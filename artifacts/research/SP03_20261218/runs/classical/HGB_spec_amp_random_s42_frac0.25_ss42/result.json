@@ -1,0 +1,68 @@
+{
+ "job": {
+  "id": "HGB_spec_amp_random_s42_frac0.25_ss42",
+  "clf": "HGB",
+  "feat": "spec_amp",
+  "seed": 42,
+  "split": "random",
+  "frac": 0.25,
+  "subset_seed": 42,
+  "robustness": false,
+  "cost": 0.35
+ },
+ "fit_seconds": 59.61967349052429,
+ "train_windows": 82960,
+ "train_files": 340,
+ "model_stats": {
+  "iterations": 100,
+  "trees": 400,
+  "total_nodes": 22984,
+  "total_leaves": 11692,
+  "max_depth": 15,
+  "mean_depth": 8.99,
+  "storage_bytes_estimate": 275808,
+  "comparisons_per_window_max": 3596
+ },
+ "selection": {
+  "accuracy": 0.9966792770071459,
+  "balanced_accuracy": 0.9862461987733935,
+  "macro_f1": 0.9901896700357662,
+  "normal_recall": 0.95,
+  "false_alarm_rate": 0.05,
+  "fault_recall": 0.9997627264883521,
+  "missed_fault_rate": 0.0002372735116479724,
+  "recall": [
+   0.95,
+   0.9991306507699951,
+   0.9986885245901639,
+   0.997165619733415
+  ],
+  "confusion": [
+   [
+    1159,
+    43,
+    17,
+    1
+   ],
+   [
+    0,
+    8045,
+    5,
+    2
+   ],
+   [
+    4,
+    0,
+    12184,
+    12
+   ],
+   [
+    7,
+    1,
+    66,
+    26034
+   ]
+  ]
+ },
+ "total_seconds": 67.64914178848267
+}

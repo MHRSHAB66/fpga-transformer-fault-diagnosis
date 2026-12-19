@@ -1,0 +1,34 @@
+{
+ "jobs": [
+  "T1_sev_mid_s42",
+  "T2_sev_mid_s42",
+  "T3b_sev_mid_s42",
+  "N1_sev_mid_s42",
+  "T1_sev_max_nmid_s42",
+  "T2_sev_max_nmid_s42",
+  "T3b_sev_max_nmid_s42",
+  "N1_sev_max_nmid_s42",
+  "T1_speed_mid_s42",
+  "T2_speed_mid_s42",
+  "T3b_speed_mid_s42",
+  "N1_speed_mid_s42"
+ ],
+ "done": [
+  "N1_sev_max_nmid_s42",
+  "N1_sev_mid_s42",
+  "N1_speed_mid_s42",
+  "T1_sev_max_nmid_s42",
+  "T1_sev_mid_s42",
+  "T1_speed_mid_s42",
+  "T2_sev_max_nmid_s42",
+  "T2_sev_mid_s42",
+  "T2_speed_mid_s42",
+  "T3b_sev_max_nmid_s42",
+  "T3b_sev_mid_s42",
+  "T3b_speed_mid_s42"
+ ],
+ "failed": [],
+ "wall_seconds": 6116.471607208252,
+ "gpus": 2,
+ "workers": 4
+}

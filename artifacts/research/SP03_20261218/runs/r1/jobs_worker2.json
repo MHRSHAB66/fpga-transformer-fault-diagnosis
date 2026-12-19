@@ -1,0 +1,16 @@
+[
+ {
+  "id": "T3a_random_s42",
+  "family": "T3a",
+  "seed": 42,
+  "split": "random",
+  "cost": 3
+ },
+ {
+  "id": "N2_random_s42",
+  "family": "N2",
+  "seed": 42,
+  "split": "random",
+  "cost": 0.5
+ }
+]

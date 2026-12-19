@@ -1,0 +1,20 @@
+{
+  "id": "mehrdadsheikhabbasi/fpga-fault-sp03-gpu-r2",
+  "title": "FPGA Fault SP03 GPU R2",
+  "code_file": "sp03-gpu-r2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "mehrdadsheikhabbasi/fpga-fault-src"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "mehrdadsheikhabbasi/fpga-fault-sp03-cache"
+  ],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

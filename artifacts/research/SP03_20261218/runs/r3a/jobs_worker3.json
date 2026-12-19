@@ -1,0 +1,23 @@
+[
+ {
+  "id": "T1_sev_max_nmid_s42",
+  "family": "T1",
+  "seed": 42,
+  "split": "sev_max_nmid",
+  "cost": 2.5
+ },
+ {
+  "id": "T2_speed_mid_s42",
+  "family": "T2",
+  "seed": 42,
+  "split": "speed_mid",
+  "cost": 2.5
+ },
+ {
+  "id": "N1_speed_mid_s42",
+  "family": "N1",
+  "seed": 42,
+  "split": "speed_mid",
+  "cost": 1
+ }
+]

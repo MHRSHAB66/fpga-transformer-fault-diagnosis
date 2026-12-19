@@ -1,0 +1,68 @@
+{
+ "job": {
+  "id": "HGB_spec_random_s42_frac0.05_ss42",
+  "clf": "HGB",
+  "feat": "spec",
+  "seed": 42,
+  "split": "random",
+  "frac": 0.05,
+  "subset_seed": 42,
+  "robustness": false,
+  "cost": 0.15000000000000002
+ },
+ "fit_seconds": 16.347073793411255,
+ "train_windows": 16592,
+ "train_files": 68,
+ "model_stats": {
+  "iterations": 100,
+  "trees": 400,
+  "total_nodes": 19264,
+  "total_leaves": 9832,
+  "max_depth": 16,
+  "mean_depth": 7.95,
+  "storage_bytes_estimate": 231168,
+  "comparisons_per_window_max": 3180
+ },
+ "selection": {
+  "accuracy": 0.9672551492223623,
+  "balanced_accuracy": 0.9284171054036613,
+  "macro_f1": 0.9340752283537876,
+  "normal_recall": 0.8008196721311476,
+  "false_alarm_rate": 0.19918032786885245,
+  "fault_recall": 0.996937014667817,
+  "missed_fault_rate": 0.0030629853321829164,
+  "recall": [
+   0.8008196721311476,
+   0.9751614505712867,
+   0.9631967213114754,
+   0.9744905776007354
+  ],
+  "confusion": [
+   [
+    977,
+    40,
+    200,
+    3
+   ],
+   [
+    32,
+    7852,
+    159,
+    9
+   ],
+   [
+    4,
+    4,
+    11751,
+    441
+   ],
+   [
+    106,
+    331,
+    229,
+    25442
+   ]
+  ]
+ },
+ "total_seconds": 24.30270481109619
+}

@@ -1,0 +1,62 @@
+{
+ "job": {
+  "id": "LR_spec_random_s2_frac0.1_ss2",
+  "clf": "LR",
+  "feat": "spec",
+  "seed": 2,
+  "split": "random",
+  "frac": 0.1,
+  "subset_seed": 2,
+  "robustness": false,
+  "cost": 0.2
+ },
+ "fit_seconds": 1.1294915676116943,
+ "train_windows": 33184,
+ "train_files": 136,
+ "model_stats": {
+  "coefficients": 548,
+  "scaler_constants": 272
+ },
+ "selection": {
+  "accuracy": 0.9886717108028583,
+  "balanced_accuracy": 0.9519541380559077,
+  "macro_f1": 0.96464329056558,
+  "normal_recall": 0.8319672131147541,
+  "false_alarm_rate": 0.1680327868852459,
+  "fault_recall": 0.9990509059534081,
+  "missed_fault_rate": 0.0009490940465918896,
+  "recall": [
+   0.8319672131147541,
+   0.9966467958271237,
+   0.9830327868852459,
+   0.9961697563965068
+  ],
+  "confusion": [
+   [
+    1015,
+    160,
+    1,
+    44
+   ],
+   [
+    1,
+    8025,
+    5,
+    21
+   ],
+   [
+    22,
+    12,
+    11993,
+    173
+   ],
+   [
+    21,
+    73,
+    6,
+    26008
+   ]
+  ]
+ },
+ "total_seconds": 1.267876386642456
+}

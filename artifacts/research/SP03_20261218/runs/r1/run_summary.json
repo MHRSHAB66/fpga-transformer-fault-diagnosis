@@ -1,0 +1,28 @@
+{
+ "jobs": [
+  "T1_random_s42",
+  "T2_random_s42",
+  "T3a_random_s42",
+  "T3b_random_s42",
+  "T3c_random_s42",
+  "N1_random_s42",
+  "N2_random_s42",
+  "SP02_A_control_eval",
+  "SP02_B_amplitude_eval"
+ ],
+ "done": [
+  "N1_random_s42",
+  "N2_random_s42",
+  "SP02_A_control_eval",
+  "SP02_B_amplitude_eval",
+  "T1_random_s42",
+  "T2_random_s42",
+  "T3a_random_s42",
+  "T3b_random_s42",
+  "T3c_random_s42"
+ ],
+ "failed": [],
+ "wall_seconds": 7912.576420307159,
+ "gpus": 2,
+ "workers": 4
+}

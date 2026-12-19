@@ -1,0 +1,19 @@
+{
+  "id": "mehrdadsheikhabbasi/fpga-fault-sp03-classical",
+  "title": "FPGA Fault SP03 Classical",
+  "code_file": "sp03-classical.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "mehrdadsheikhabbasi/fpga-fault-src"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "mehrdadsheikhabbasi/fpga-fault-sp03-cache"
+  ],
+  "model_sources": []
+}

@@ -1,0 +1,11 @@
+model,class,params,storage_bytes,mac_per_window,est_ms_at_210dsp_50pct,act_buffer_values,nonlinear,measured
+T1,MEASURED (FPGA),9492,11865,6357568,0.605,35072,exp(softmax)=262144;LayerNorm elems=16416;GELU=16400,post-route 31734 LUT / 30921 FF / 70.5 BRAM36 / 210 DSP (V1 system); core+DMA 14.95 ms/window on the board; worst case 16.56 ms over 100k
+T2,ANALYTIC,9620,12025,6357696,0.605,35080,exp(softmax)=262144;LayerNorm elems=16416;GELU=16400;log2 LUT (64 entries)=8,none (estimate: T1 + 128 MAC)
+T3b,ANALYTIC,9620,12025,6357696,0.605,35080,exp(softmax)=262144;LayerNorm elems=16416;GELU=16400;log2 LUT (64 entries)=8,none (estimate: T1 + 128 MAC)
+N1,ANALYTIC,8948,11185,884864,0.084,12288,ReLU=10240,none
+N2,ANALYTIC,10269,12837,10260,0.001,2053,ReLU=5,none
+LR-spec,ANALYTIC,820,1025,25272,0.002,4112,log10=136,none
+LR-spec_amp,ANALYTIC,868,1085,25304,0.002,4112,log10=136;log2 LUT=8,none
+HGB-spec,ANALYTIC,24400,292800,24728,0.002,4112,log10=136;log2 LUT=0,none
+HGB-spec_amp,ANALYTIC,24400,292800,24728,0.002,4112,log10=136;log2 LUT=8,none
+HGB-amp,ANALYTIC,24400,292800,0,0.000,8,log10=0;log2 LUT=8,none

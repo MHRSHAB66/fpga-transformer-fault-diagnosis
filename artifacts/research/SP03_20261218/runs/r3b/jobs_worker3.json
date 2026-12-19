@@ -1,0 +1,56 @@
+[
+ {
+  "id": "T1_random_s1_frac0.25_ss1",
+  "family": "T1",
+  "seed": 1,
+  "split": "random",
+  "cost": 0.85,
+  "frac": 0.25,
+  "subset_seed": 1
+ },
+ {
+  "id": "T2_random_s42_frac0.25_ss42",
+  "family": "T2",
+  "seed": 42,
+  "split": "random",
+  "cost": 0.85,
+  "frac": 0.25,
+  "subset_seed": 42
+ },
+ {
+  "id": "T1_random_s2_frac0.1_ss2",
+  "family": "T1",
+  "seed": 2,
+  "split": "random",
+  "cost": 0.4,
+  "frac": 0.1,
+  "subset_seed": 2
+ },
+ {
+  "id": "N1_random_s1_frac0.25_ss1",
+  "family": "N1",
+  "seed": 1,
+  "split": "random",
+  "cost": 0.3,
+  "frac": 0.25,
+  "subset_seed": 1
+ },
+ {
+  "id": "T1_random_s2_frac0.05_ss2",
+  "family": "T1",
+  "seed": 2,
+  "split": "random",
+  "cost": 0.25,
+  "frac": 0.05,
+  "subset_seed": 2
+ },
+ {
+  "id": "N1_random_s2_frac0.1_ss2",
+  "family": "N1",
+  "seed": 2,
+  "split": "random",
+  "cost": 0.15000000000000002,
+  "frac": 0.1,
+  "subset_seed": 2
+ }
+]

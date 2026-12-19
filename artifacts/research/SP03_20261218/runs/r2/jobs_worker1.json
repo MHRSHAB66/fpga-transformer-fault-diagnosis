@@ -1,0 +1,30 @@
+[
+ {
+  "id": "T1_random_s1",
+  "family": "T1",
+  "seed": 1,
+  "split": "random",
+  "cost": 3
+ },
+ {
+  "id": "T3b_random_s1",
+  "family": "T3b",
+  "seed": 1,
+  "split": "random",
+  "cost": 3
+ },
+ {
+  "id": "N1_random_s1",
+  "family": "N1",
+  "seed": 1,
+  "split": "random",
+  "cost": 1
+ },
+ {
+  "id": "N2_random_s1",
+  "family": "N2",
+  "seed": 1,
+  "split": "random",
+  "cost": 0.5
+ }
+]

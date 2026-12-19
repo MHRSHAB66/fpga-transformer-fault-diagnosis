@@ -1,0 +1,68 @@
+{
+ "job": {
+  "id": "HGB_spec_amp_random_s1_frac0.05_ss1",
+  "clf": "HGB",
+  "feat": "spec_amp",
+  "seed": 1,
+  "split": "random",
+  "frac": 0.05,
+  "subset_seed": 1,
+  "robustness": false,
+  "cost": 0.15000000000000002
+ },
+ "fit_seconds": 12.602716445922852,
+ "train_windows": 16592,
+ "train_files": 68,
+ "model_stats": {
+  "iterations": 100,
+  "trees": 400,
+  "total_nodes": 17242,
+  "total_leaves": 8821,
+  "max_depth": 15,
+  "mean_depth": 7.305,
+  "storage_bytes_estimate": 206904,
+  "comparisons_per_window_max": 2922
+ },
+ "selection": {
+  "accuracy": 0.9515552753257671,
+  "balanced_accuracy": 0.8086073466393674,
+  "macro_f1": 0.8408882733410381,
+  "normal_recall": 0.35737704918032787,
+  "false_alarm_rate": 0.6426229508196721,
+  "fault_recall": 0.9977998274374461,
+  "missed_fault_rate": 0.002200172562553926,
+  "recall": [
+   0.35737704918032787,
+   0.9755340288127173,
+   0.910327868852459,
+   0.9911904397119656
+  ],
+  "confusion": [
+   [
+    436,
+    231,
+    173,
+    380
+   ],
+   [
+    0,
+    7855,
+    15,
+    182
+   ],
+   [
+    5,
+    263,
+    11106,
+    826
+   ],
+   [
+    97,
+    7,
+    126,
+    25878
+   ]
+  ]
+ },
+ "total_seconds": 19.29888367652893
+}

@@ -1,0 +1,106 @@
+{
+ "job": {
+  "id": "HGB_spec_amp_sev_mid_s42",
+  "clf": "HGB",
+  "feat": "spec_amp",
+  "seed": 42,
+  "split": "sev_mid",
+  "cost": 2
+ },
+ "fit_seconds": 144.64592838287354,
+ "train_windows": 213988,
+ "train_files": 877,
+ "model_stats": {
+  "iterations": 100,
+  "trees": 400,
+  "total_nodes": 24400,
+  "total_leaves": 12400,
+  "max_depth": 13,
+  "mean_depth": 9.3525,
+  "storage_bytes_estimate": 292800,
+  "comparisons_per_window_max": 3741
+ },
+ "selection": {
+  "accuracy": 0.9987300854306165,
+  "balanced_accuracy": 0.998607574514054,
+  "macro_f1": 0.9986955971435412,
+  "normal_recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "fault_recall": 0.9999766475176312,
+  "missed_fault_rate": 2.3352482368875813e-05,
+  "recall": [
+   1.0,
+   0.9996001599360256,
+   0.9949020391843263,
+   0.9999280989358642
+  ],
+  "confusion": [
+   [
+    976,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    10000,
+    4,
+    0
+   ],
+   [
+    2,
+    5,
+    19906,
+    95
+   ],
+   [
+    0,
+    4,
+    0,
+    55628
+   ]
+  ]
+ },
+ "report": {
+  "accuracy": 0.999812574970012,
+  "balanced_accuracy": 0.9998194302821136,
+  "macro_f1": 0.9996621690765941,
+  "normal_recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "fault_recall": 0.9999615778688524,
+  "missed_fault_rate": 3.842213114754099e-05,
+  "recall": [
+   1.0,
+   1.0,
+   0.9993169398907104,
+   0.9999607812377441
+  ],
+  "confusion": [
+   [
+    1952,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    8052,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    19019,
+    10
+   ],
+   [
+    0,
+    2,
+    0,
+    50994
+   ]
+  ]
+ },
+ "total_seconds": 172.56053161621094
+}

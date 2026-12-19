@@ -1,0 +1,14 @@
+{
+ "SP02_A_control_eval_reproduces_SP02_val_accuracy_absdiff": 4.203446826389623e-06,
+ "SP02_A_control_eval_reproduces_SP02": true,
+ "SP02_B_amplitude_eval_reproduces_SP02_val_accuracy_absdiff": 0.0,
+ "SP02_B_amplitude_eval_reproduces_SP02": true,
+ "cache_has_no_test_split": true,
+ "cache_files_1365_195": true,
+ "no_debug_limit": true,
+ "all_selection_metrics_recomputed_equal": true,
+ "jobs_loaded": 120,
+ "failed_jobs": [],
+ "no_failed_jobs": true,
+ "ALL_BOOLEAN_CHECKS_PASS": true
+}
