@@ -1,0 +1,35 @@
+{
+  "tool": "native_server",
+  "opts": {
+    "idle_poll_ms": "0.25",
+    "busy_poll": "50",
+    "ack_probe": "1",
+    "mlock": "1",
+    "udp_port": "50900",
+    "udp_order": "0",
+    "udp_flows": "2",
+    "backend": "hw",
+    "ref": "",
+    "sim_ms": "16.1",
+    "lib": "",
+    "dma_timeout_ms": "100",
+    "start_guard_us": "200"
+  },
+  "bit": "/home/xilinx/deployments/seq256_vote_z7020_20261110/overlay/design_1_wrapper.bit",
+  "bit_sha256": "d721ebf8780e0dc8f929bba74da2d50ca8fb73292a82f8bf90e3bec7f60cfa22",
+  "processed": 10200,
+  "errors": 0,
+  "aborted": null,
+  "chunk_samples": 64,
+  "n_chunks": 16,
+  "has_vote": true,
+  "vote_k": 5,
+  "mlock_rc": 0,
+  "cpu_s": 164.863491837,
+  "wall_s": 208.78504942100335,
+  "flags_idle_never_low": 0,
+  "temp_c": {
+    "start": 59.05957031232,
+    "end": 58.690447997868006
+  }
+}

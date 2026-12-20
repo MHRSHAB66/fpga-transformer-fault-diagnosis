@@ -1,0 +1,104 @@
+           CPU0       CPU1       
+ 16:          1          0     GIC-0  27 Edge      gt
+ 17:          0          0     GIC-0  43 Level     ttc_clockevent
+ 18:     328531    1248042     GIC-0  29 Edge      twd
+ 19:          0          0     GIC-0  37 Level     arm-pmu
+ 20:          0          0     GIC-0  38 Level     arm-pmu
+ 21:       6482          0     GIC-0  39 Level     f8007100.adc
+ 23:         29          0     GIC-0  57 Level     cdns-i2c
+ 25:          0          0     GIC-0  35 Level     f800c000.ocmc
+ 26:        226          0     GIC-0  82 Level     xuartps
+ 27:          6          0     GIC-0  51 Level     e000d000.spi
+ 28:   12323969          0     GIC-0  54 Level     eth0
+ 29:     278145          0     GIC-0  56 Level     mmc0
+ 30:          0          0     GIC-0  45 Level     f8003000.dmac
+ 31:          0          0     GIC-0  46 Level     f8003000.dmac
+ 32:          0          0     GIC-0  47 Level     f8003000.dmac
+ 33:          0          0     GIC-0  48 Level     f8003000.dmac
+ 34:          0          0     GIC-0  49 Level     f8003000.dmac
+ 35:          0          0     GIC-0  72 Level     f8003000.dmac
+ 36:          0          0     GIC-0  73 Level     f8003000.dmac
+ 37:          0          0     GIC-0  74 Level     f8003000.dmac
+ 38:          0          0     GIC-0  75 Level     f8003000.dmac
+ 39:       4013          0     GIC-0  40 Level     f8007000.devcfg
+ 45:          0          0     GIC-0  53 Level     e0002000.usb
+ 46:          0          0     GIC-0  41 Edge      f8005000.watchdog
+ 47:          0          0     GIC-0  61 Level     fabric
+ 48:          0          0     GIC-0  62 Edge      SII902x_det
+IPI1:          0          0  Timer broadcast interrupts
+IPI2:     155446    1288025  Rescheduling interrupts
+IPI3:          4          2  Function call interrupts
+IPI4:          0          0  CPU stop interrupts
+IPI5:          0          0  IRQ work interrupts
+IPI6:          0          0  completion interrupts
+Err:          0
+NIC statistics:
+     tx_octets: 337570873
+     tx_frames: 4392140
+     tx_broadcast_frames: 2524
+     tx_multicast_frames: 66
+     tx_pause_frames: 0
+     tx_64_byte_frames: 4055036
+     tx_65_127_byte_frames: 5663
+     tx_128_255_byte_frames: 305229
+     tx_256_511_byte_frames: 5462
+     tx_512_1023_byte_frames: 717
+     tx_1024_1518_byte_frames: 20033
+     tx_greater_than_1518_byte_frames: 0
+     tx_underrun: 0
+     tx_single_collision_frames: 0
+     tx_multiple_collision_frames: 0
+     tx_excessive_collisions: 0
+     tx_late_collisions: 0
+     tx_deferred_frames: 0
+     tx_carrier_sense_errors: 0
+     rx_octets: 9402539339
+     rx_frames: 8353364
+     rx_broadcast_frames: 41
+     rx_multicast_frames: 4103
+     rx_pause_frames: 0
+     rx_64_byte_frames: 274572
+     rx_65_127_byte_frames: 10933
+     rx_128_255_byte_frames: 54203
+     rx_256_511_byte_frames: 7643
+     rx_512_1023_byte_frames: 3158859
+     rx_1024_1518_byte_frames: 4847154
+     rx_greater_than_1518_byte_frames: 0
+     rx_undersized_frames: 0
+     rx_oversize_frames: 0
+     rx_jabbers: 0
+     rx_frame_check_sequence_errors: 0
+     rx_length_field_frame_errors: 0
+     rx_symbol_errors: 0
+     rx_alignment_errors: 0
+     rx_resource_errors: 0
+     rx_overruns: 0
+     rx_ip_header_checksum_errors: 0
+     rx_tcp_checksum_errors: 0
+     rx_udp_checksum_errors: 0
+Ip: Forwarding DefaultTTL InReceives InHdrErrors InAddrErrors ForwDatagrams InUnknownProtos InDiscards InDelivers OutRequests OutDiscards OutNoRoutes ReasmTimeout ReasmReqds ReasmOKs ReasmFails FragOKs FragFails FragCreates
+Ip: 2 64 8394439 0 9 0 0 0 8394428 4415018 160 0 0 0 0 0 0 0 0
+Icmp: InMsgs InErrors InCsumErrors InDestUnreachs InTimeExcds InParmProbs InSrcQuenchs InRedirects InEchos InEchoReps InTimestamps InTimestampReps InAddrMasks InAddrMaskReps OutMsgs OutErrors OutDestUnreachs OutTimeExcds OutParmProbs OutSrcQuenchs OutRedirects OutEchos OutEchoReps OutTimestamps OutTimestampReps OutAddrMasks OutAddrMaskReps
+Icmp: 322 0 0 320 0 0 0 0 2 0 0 0 0 0 322 0 320 0 0 0 0 0 2 0 0 0 0
+IcmpMsg: InType3 InType8 OutType0 OutType3
+IcmpMsg: 320 2 2 320
+Tcp: RtoAlgorithm RtoMin RtoMax MaxConn ActiveOpens PassiveOpens AttemptFails EstabResets CurrEstab InSegs OutSegs RetransSegs InErrs OutRsts InCsumErrors
+Tcp: 1 200 120000 -1 62 614 61 0 1 8348263 4359059 0 0 61 0
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
+Udp: 44615 320 814 73344 814 0 0 3
+UdpLite: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
+UdpLite: 0 0 0 0 0 0 0 0
+TcpExt: SyncookiesSent SyncookiesRecv SyncookiesFailed EmbryonicRsts PruneCalled RcvPruned OfoPruned OutOfWindowIcmps LockDroppedIcmps ArpFilter TW TWRecycled TWKilled PAWSActive PAWSEstab DelayedACKs DelayedACKLocked DelayedACKLost ListenOverflows ListenDrops TCPHPHits TCPPureAcks TCPHPAcks TCPRenoRecovery TCPSackRecovery TCPSACKReneging TCPFACKReorder TCPSACKReorder TCPRenoReorder TCPTSReorder TCPFullUndo TCPPartialUndo TCPDSACKUndo TCPLossUndo TCPLostRetransmit TCPRenoFailures TCPSackFailures TCPLossFailures TCPFastRetrans TCPSlowStartRetrans TCPTimeouts TCPLossProbes TCPLossProbeRecovery TCPRenoRecoveryFail TCPSackRecoveryFail TCPRcvCollapsed TCPDSACKOldSent TCPDSACKOfoSent TCPDSACKRecv TCPDSACKOfoRecv TCPAbortOnData TCPAbortOnClose TCPAbortOnMemory TCPAbortOnTimeout TCPAbortOnLinger TCPAbortFailed TCPMemoryPressures TCPMemoryPressuresChrono TCPSACKDiscard TCPDSACKIgnoredOld TCPDSACKIgnoredNoUndo TCPSpuriousRTOs TCPMD5NotFound TCPMD5Unexpected TCPMD5Failure TCPSackShifted TCPSackMerged TCPSackShiftFallback TCPBacklogDrop PFMemallocDrop TCPMinTTLDrop TCPDeferAcceptDrop IPReversePathFilter TCPTimeWaitOverflow TCPReqQFullDoCookies TCPReqQFullDrop TCPRetransFail TCPRcvCoalesce TCPOFOQueue TCPOFODrop TCPOFOMerge TCPChallengeACK TCPSYNChallenge TCPFastOpenActive TCPFastOpenActiveFail TCPFastOpenPassive TCPFastOpenPassiveFail TCPFastOpenListenOverflow TCPFastOpenCookieReqd TCPFastOpenBlackhole TCPSpuriousRtxHostQueues BusyPollRxPackets TCPAutoCorking TCPFromZeroWindowAdv TCPToZeroWindowAdv TCPWantZeroWindowAdv TCPSynRetrans TCPOrigDataSent TCPHystartTrainDetect TCPHystartTrainCwnd TCPHystartDelayDetect TCPHystartDelayCwnd TCPACKSkippedSynRecv TCPACKSkippedPAWS TCPACKSkippedSeq TCPACKSkippedFinWait2 TCPACKSkippedTimeWait TCPACKSkippedChallenge TCPWinProbe TCPKeepAlive TCPMTUPFail TCPMTUPSuccess
+TcpExt: 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1766 1 567 0 0 8226680 5839 189191 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 567 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3313280 0 0 0 0 0 0 0 0 0 0 0 0 0 0 106 1 1 28 0 306559 5 86 0 0 0 0 0 0 0 0 0 0 0 0
+IpExt: InNoRoutes InTruncatedPkts InMcastPkts OutMcastPkts InBcastPkts OutBcastPkts InOctets OutOctets InMcastOctets OutMcastOctets InBcastOctets OutBcastOctets InCsumErrors InNoECTPkts InECT1Pkts InECT0Pkts InCEPkts
+IpExt: 0 0 2097 48 119 93 9254608017 235278664 155375 6313 23292 17737 0 8394440 0 0 0
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+    link/ether 00:0a:35:01:01:00 brd ff:ff:ff:ff:ff:ff
+    RX: bytes  packets  errors  dropped overrun mcast   
+    662244287  8353366  0       0       0       4103    
+    TX: bytes  packets  errors  dropped carrier collsns 
+    295680534  4392144  0       0       0       0       
+100
+ 04:46:57 up  4:30,  1 user,  load average: 1.06, 0.94, 0.72
+6600140
+66058

@@ -1,0 +1,199 @@
+{
+ "run": "artifacts/experiments/end_to_end_rt_optimization/physical\\20261220_185358_s4_final_c64_100k",
+ "misses_recount": 47,
+ "downlink_spikes_gt2ms": 192,
+ "spike_gap_windows_pctl": [
+  1.0,
+  5.0,
+  34.0,
+  114.0,
+  928.0
+ ],
+ "frac_consecutive_spikes": 0.07853403141361257,
+ "poisson_expect_consecutive": 0.00192,
+ "rayleigh_top_periods_s": [
+  [
+   27.96,
+   3.89
+  ],
+  [
+   27.97,
+   3.89
+  ],
+  [
+   27.95,
+   3.87
+  ],
+  [
+   27.98,
+   3.87
+  ],
+  [
+   27.94,
+   3.84
+  ]
+ ],
+ "spikes_per_100s": [
+  37,
+  49,
+  13,
+  3,
+  0,
+  0,
+  2,
+  10,
+  1,
+  0,
+  0,
+  0,
+  0,
+  9,
+  0,
+  2,
+  0,
+  1,
+  0,
+  0,
+  65
+ ],
+ "prev_window_spike_rate_given_spike": 0.078125,
+ "base_rate": 0.00192,
+ "tx_phase_vs_chunk_grid_spikes_hist": [
+  8,
+  40,
+  99,
+  33,
+  3,
+  0,
+  2,
+  7
+ ],
+ "tx_phase_vs_chunk_grid_normal_hist": [
+  66,
+  215,
+  966,
+  498,
+  55,
+  25,
+  31,
+  141
+ ],
+ "board_stalls_gt17ms": [
+  5690,
+  7850,
+  20856,
+  23015,
+  29518,
+  31676,
+  32743,
+  54411,
+  54413,
+  56570,
+  56572,
+  63073,
+  72802,
+  85783,
+  94470,
+  98789
+ ],
+ "board_stall_ms": [
+  22.73,
+  18.84,
+  18.89,
+  18.8,
+  18.92,
+  22.75,
+  22.68,
+  22.85,
+  18.06,
+  22.69,
+  17.25,
+  22.83,
+  17.84,
+  19.14,
+  17.78,
+  18.87
+ ],
+ "board_stall_components": [
+  {
+   "seq": 5690,
+   "mm2s": 0.46,
+   "class_vote": 7.35
+  },
+  {
+   "seq": 7850,
+   "mm2s": 5.19,
+   "class_vote": 0.4
+  },
+  {
+   "seq": 20856,
+   "mm2s": 5.22,
+   "class_vote": 0.4
+  },
+  {
+   "seq": 23015,
+   "mm2s": 5.18,
+   "class_vote": 0.4
+  },
+  {
+   "seq": 29518,
+   "mm2s": 5.31,
+   "class_vote": 0.41
+  },
+  {
+   "seq": 31676,
+   "mm2s": 0.46,
+   "class_vote": 7.36
+  },
+  {
+   "seq": 32743,
+   "mm2s": 0.46,
+   "class_vote": 7.26
+  },
+  {
+   "seq": 54411,
+   "mm2s": 0.46,
+   "class_vote": 7.44
+  },
+  {
+   "seq": 54413,
+   "mm2s": 0.47,
+   "class_vote": 0.37
+  },
+  {
+   "seq": 56570,
+   "mm2s": 0.46,
+   "class_vote": 7.32
+  },
+  {
+   "seq": 56572,
+   "mm2s": 0.45,
+   "class_vote": 0.36
+  },
+  {
+   "seq": 63073,
+   "mm2s": 0.45,
+   "class_vote": 7.42
+  },
+  {
+   "seq": 72802,
+   "mm2s": 0.46,
+   "class_vote": 1.85
+  },
+  {
+   "seq": 85783,
+   "mm2s": 5.81,
+   "class_vote": 0.55
+  },
+  {
+   "seq": 94470,
+   "mm2s": 0.46,
+   "class_vote": 1.82
+  },
+  {
+   "seq": 98789,
+   "mm2s": 5.21,
+   "class_vote": 0.4
+  }
+ ]
+}

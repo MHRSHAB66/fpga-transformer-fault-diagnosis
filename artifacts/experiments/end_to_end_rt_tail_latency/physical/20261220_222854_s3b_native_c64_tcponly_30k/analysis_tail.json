@@ -1,0 +1,429 @@
+{
+ "phase1_analysis": {
+  "dir": "artifacts\\experiments\\end_to_end_rt_tail_latency\\physical\\20261220_222854_s3b_native_c64_tcponly_30k",
+  "meta": {
+   "bit_sha256": "d721ebf8780e0dc8f929bba74da2d50ca8fb73292a82f8bf90e3bec7f60cfa22",
+   "n_unique": "4096",
+   "n_total": "30200",
+   "chunk_samples": "64",
+   "fmt": "i32",
+   "nudge_us": "300",
+   "spin_us": "1000",
+   "other_spin_us": "200",
+   "prio": "mmcss",
+   "mmcss_tx": "1",
+   "mmcss_rx": "1",
+   "end_seen": "1",
+   "end_processed": "30200",
+   "end_errors": "0",
+   "cpu_s": "57.343750",
+   "timer_high_res": "1",
+   "udp_received": "0",
+   "udp_dupes": "0",
+   "udp_bad": "0",
+   "error": ""
+  },
+  "server": {
+   "tool": "native_server",
+   "opts": {
+    "idle_poll_ms": "0.25",
+    "busy_poll": "50",
+    "ack_probe": "1",
+    "mlock": "1",
+    "udp_port": "0",
+    "udp_order": "0",
+    "udp_flows": "1",
+    "backend": "hw",
+    "ref": "",
+    "sim_ms": "16.1",
+    "lib": "",
+    "dma_timeout_ms": "100",
+    "start_guard_us": "200"
+   },
+   "bit": "/home/xilinx/deployments/seq256_vote_z7020_20261110/overlay/design_1_wrapper.bit",
+   "bit_sha256": "d721ebf8780e0dc8f929bba74da2d50ca8fb73292a82f8bf90e3bec7f60cfa22",
+   "processed": 30200,
+   "errors": 0,
+   "aborted": null,
+   "chunk_samples": 64,
+   "n_chunks": 16,
+   "has_vote": true,
+   "vote_k": 5,
+   "mlock_rc": 0,
+   "cpu_s": 486.892649892,
+   "wall_s": 619.5036796070017,
+   "flags_idle_never_low": 0,
+   "temp_c": {
+    "start": 58.690447997868006,
+    "end": 58.813488769352
+   }
+  },
+  "n_total": 30200,
+  "warmup": 200,
+  "received": 30200,
+  "sequence": {
+   "expected": 30200,
+   "received": 30200,
+   "missing": 0,
+   "duplicates": 0,
+   "unexpected": 0,
+   "out_of_order": 0
+  },
+  "outputs": {
+   "checked": 30200,
+   "class_equal_ref": 30200,
+   "logits_equal_ref": 30200,
+   "vote_equal_ref": 30200,
+   "all_equal": true
+  },
+  "aborted": null,
+  "protocol_errors": 0,
+  "D_window_ready_to_result": {
+   "latency_ms": {
+    "n": 30000,
+    "min": 15.403600060380995,
+    "mean": 15.538588252814952,
+    "median": 15.49920003162697,
+    "std": 0.23256037798875662,
+    "max": 24.781899992376566,
+    "p95": 15.640805003931746,
+    "p99": 16.583223019842986,
+    "p99.9": 18.55320030328585,
+    "p99.99": 21.13213259426329
+   },
+   "deadline": {
+    "class": "DEMONSTRATED_DEADLINE_VIOLATIONS",
+    "integrity_ok": true,
+    "deadline_ms": 20.48,
+    "misses": 5,
+    "miss_ratio": 0.00016666666666666666,
+    "max_lateness_ms": 4.3018999923765655,
+    "max_consecutive_misses": 1,
+    "margin_ms": -4.3018999923765655
+   },
+   "confidence": {
+    "n": 30000,
+    "misses": 5,
+    "confidence": 0.95,
+    "rho_lag1": 0.1980669919600023,
+    "n_effective": 20080.671951275253,
+    "upper_iid": 0.0003504022984574054,
+    "upper_ar1_adjusted": 0.0004105210812040183,
+    "rule_of_three_iid": null
+   }
+  },
+  "first_sample_to_result_ms": {
+   "n": 30000,
+   "min": 35.88360006688163,
+   "mean": 36.018588259315585,
+   "median": 35.9792000381276,
+   "std": 0.23256037798875662,
+   "max": 45.2618999988772,
+   "p95": 36.12080501043238,
+   "p99": 37.063223026343614,
+   "p99.9": 39.03320030978648,
+   "p99.99": 41.61213260076392
+  },
+  "stages_ms": {
+   "pc_release_lateness_last_chunk": {
+    "n": 30000,
+    "min": 0.0,
+    "mean": 0.0011551629460882396,
+    "median": 0.000200001522898674,
+    "std": 0.009487309632797189,
+    "max": 0.5294000147841871,
+    "p95": 0.000600004568696022,
+    "p99": 0.02670302870683324,
+    "p99.9": 0.12660217453959313,
+    "p99.99": 0.29280521763126266
+   },
+   "pc_last_send_call": {
+    "n": 30000,
+    "min": 0.006599992047995329,
+    "mean": 0.023556373353737097,
+    "median": 0.0171000137925148,
+    "std": 0.014145177404372999,
+    "max": 0.31670002499595284,
+    "p95": 0.054500007536262274,
+    "p99": 0.06509997183457017,
+    "p99.9": 0.10590129147749894,
+    "p99.99": 0.2129033113130461
+   },
+   "board_last_chunk_receive": {
+    "n": 30000,
+    "min": 0.03995699808001518,
+    "mean": 0.07036764642301326,
+    "median": 0.07105500117177144,
+    "std": 0.013626157670735628,
+    "max": 1.8500549995223992,
+    "p95": 0.07557974877272498,
+    "p99": 0.09546006003802175,
+    "p99.9": 0.11069185355518459,
+    "p99.99": 0.21960245327239303
+   },
+   "board_window_wait": {
+    "n": 30000,
+    "min": 0.002477998350514099,
+    "mean": 0.002729399209905144,
+    "median": 0.0026759989850688726,
+    "std": 0.00046180386906573707,
+    "max": 0.028229998861206695,
+    "p95": 0.0029610018827952445,
+    "p99": 0.0036300307328929146,
+    "p99.9": 0.005805008091556409,
+    "p99.99": 0.026196003372388026
+   },
+   "board_mm2s": {
+    "n": 30000,
+    "min": 0.08433900075033307,
+    "mean": 0.08496090735995192,
+    "median": 0.08479499956592917,
+    "std": 0.0009919466206941008,
+    "max": 0.12814200090360828,
+    "p95": 0.08564699965063483,
+    "p99": 0.08654403151012957,
+    "p99.9": 0.10005031048786014,
+    "p99.99": 0.12200104762741715
+   },
+   "board_fpga_s2mm": {
+    "n": 30000,
+    "min": 14.920663001248613,
+    "mean": 14.961385379646405,
+    "median": 14.961338998546125,
+    "std": 0.0017043727773155873,
+    "max": 15.008808000857243,
+    "p95": 14.962950001063291,
+    "p99": 14.96488215703721,
+    "p99.9": 14.979507011223177,
+    "p99.99": 15.00436802721815
+   },
+   "board_class_vote_read": {
+    "n": 30000,
+    "min": 0.0025619992811698467,
+    "mean": 0.002771420633022596,
+    "median": 0.0026579982659313828,
+    "std": 0.0005317064195381336,
+    "max": 0.051680999604286626,
+    "p95": 0.0033420001273043454,
+    "p99": 0.004824029929295643,
+    "p99.9": 0.005472021337482228,
+    "p99.99": 0.021309734477090087
+   },
+   "board_last_rx_to_tx": {
+    "n": 30000,
+    "min": 15.050876998429885,
+    "mean": 15.052975492151381,
+    "median": 15.052817998366663,
+    "std": 0.0018309158652315958,
+    "max": 15.105902999493992,
+    "p95": 15.05444400027045,
+    "p99": 15.05991327285301,
+    "p99.9": 15.074208413807357,
+    "p99.99": 15.09944736408469
+   },
+   "board_first_rx_to_last_rx": {
+    "n": 30000,
+    "min": 4.084775999217527,
+    "mean": 19.130280079518464,
+    "median": 19.182565998562495,
+    "std": 0.20620942894779623,
+    "max": 22.093661998951575,
+    "p95": 19.285972097532067,
+    "p99": 19.312998519781104,
+    "p99.9": 19.422306722884972,
+    "p99.99": 21.03704743917317
+   },
+   "network_and_stacks": {
+    "n": 30000,
+    "min": 0.2764189812296536,
+    "mean": 0.41408995129446946,
+    "median": 0.37396650259324815,
+    "std": 0.23242784195849375,
+    "max": 9.656577989517245,
+    "p95": 0.5164602729564649,
+    "p99": 1.4557009636337168,
+    "p99.9": 3.4288276358784087,
+    "p99.99": 6.0077800580506935
+   }
+  },
+  "throughput_results_per_s": 48.82811812536666,
+  "required_windows_per_s": 48.828125,
+  "queue_occupancy_pc_max": 2,
+  "stale_over_2P": 0,
+  "wire_payload_bytes_total": 995875200,
+  "pc_cpu_s": 57.34375,
+  "board_cpu_s": 486.892649892
+ },
+ "board_result_rtt_ms": {
+  "n": 29999,
+  "min": 0.1919189999171067,
+  "mean": 1.068864435006702,
+  "median": 0.6198240007506683,
+  "std": 0.6889432261708406,
+  "max": 9.618032996513648,
+  "p95": 1.9785230993875302,
+  "p99": 2.2508255999855464,
+  "p99.9": 4.221438263528472,
+  "p99.99": 7.938883830606797
+ },
+ "board_result_rtt_observed": 29999,
+ "miss_attribution": {
+  "counts": {
+   "result_before_pc_tcp": 5
+  },
+  "misses": [
+   {
+    "seq": 21509,
+    "D_ms": 24.445999995805323,
+    "D_udp_ms": NaN,
+    "pc_release_ms": 0.000100000761449337,
+    "board_last_chunk_rx_ms": 0.06779099931009114,
+    "board_last_rx_to_tx_ms": 15.052572001877706,
+    "board_queue_wait_ms": 0.002616001438582316,
+    "board_processing_ms": 15.049956000439124,
+    "network_ms": 9.325536993856076,
+    "uplink_excess_ms": 0.01999327214434743,
+    "downlink_excess_ms": 9.039937665802427,
+    "board_result_rtt_ms": 9.618032996513648,
+    "cause": "result_before_pc_tcp",
+    "evidence": "STRONGLY SUPPORTED (board RTT excess)"
+   },
+   {
+    "seq": 23528,
+    "D_ms": 20.69070003926754,
+    "D_udp_ms": NaN,
+    "pc_release_ms": 0.00020005973055958748,
+    "board_last_chunk_rx_ms": 0.06780900002922863,
+    "board_last_rx_to_tx_ms": 15.052618000481743,
+    "board_queue_wait_ms": 0.0028079994081053883,
+    "board_processing_ms": 15.049810001073638,
+    "network_ms": 5.570072979026008,
+    "uplink_excess_ms": 0.027669465634971857,
+    "downlink_excess_ms": 5.2773540682392195,
+    "board_result_rtt_ms": 5.499210001289612,
+    "cause": "result_before_pc_tcp",
+    "evidence": "STRONGLY SUPPORTED (board RTT excess)"
+   },
+   {
+    "seq": 23603,
+    "D_ms": 21.13210002426058,
+    "D_udp_ms": NaN,
+    "pc_release_ms": 0.001700012944638729,
+    "board_last_chunk_rx_ms": 0.07108800127753057,
+    "board_last_rx_to_tx_ms": 15.051563997985795,
+    "board_queue_wait_ms": 0.0026999987312592566,
+    "board_processing_ms": 15.048863999254536,
+    "network_ms": 6.007748012052616,
+    "uplink_excess_ms": 0.09460152359679341,
+    "downlink_excess_ms": 5.648117776145227,
+    "board_result_rtt_ms": 6.680966998828808,
+    "cause": "result_before_pc_tcp",
+    "evidence": "STRONGLY SUPPORTED (board RTT excess)"
+   },
+   {
+    "seq": 23626,
+    "D_ms": 21.457800059579313,
+    "D_udp_ms": NaN,
+    "pc_release_ms": 0.00010005896911025047,
+    "board_last_chunk_rx_ms": 0.07682100113015622,
+    "board_last_rx_to_tx_ms": 15.052670998557005,
+    "board_queue_wait_ms": 0.0027179994503967464,
+    "board_processing_ms": 15.049952999106608,
+    "network_ms": 6.328208000923041,
+    "uplink_excess_ms": 0.046715361531823874,
+    "downlink_excess_ms": 6.0164702899055555,
+    "board_result_rtt_ms": 6.839662000857061,
+    "cause": "result_before_pc_tcp",
+    "evidence": "STRONGLY SUPPORTED (board RTT excess)"
+   },
+   {
+    "seq": 24019,
+    "D_ms": 24.781899992376566,
+    "D_udp_ms": NaN,
+    "pc_release_ms": 0.000300002284348011,
+    "board_last_chunk_rx_ms": 0.07100999937392771,
+    "board_last_rx_to_tx_ms": 15.054012001201045,
+    "board_queue_wait_ms": 0.0027749993023462594,
+    "board_processing_ms": 15.051237001898699,
+    "network_ms": 9.656577989517245,
+    "uplink_excess_ms": 0.030097831040620804,
+    "downlink_excess_ms": 9.361566133447923,
+    "board_result_rtt_ms": 9.33763499779161,
+    "cause": "result_before_pc_tcp",
+    "evidence": "STRONGLY SUPPORTED (board RTT excess)"
+   }
+  ],
+  "board_median_ms": 15.052817998366663,
+  "board_rtt_median_ms": 0.6198240007506683,
+  "board_rtt_p99_ms": 2.2508255999855464,
+  "clock_rate_difference_ppm": [
+   -5.139316996975829,
+   5.125855501692528
+  ]
+ },
+ "headline": {
+  "dir": "20261220_222854_s3b_native_c64_tcponly_30k",
+  "received": 30200,
+  "sequence": {
+   "expected": 30200,
+   "received": 30200,
+   "missing": 0,
+   "duplicates": 0,
+   "unexpected": 0,
+   "out_of_order": 0
+  },
+  "outputs": {
+   "checked": 30200,
+   "class_equal_ref": 30200,
+   "logits_equal_ref": 30200,
+   "vote_equal_ref": 30200,
+   "all_equal": true
+  },
+  "aborted": null,
+  "D_latency_ms": {
+   "n": 30000,
+   "min": 15.403600060380995,
+   "mean": 15.538588252814952,
+   "median": 15.49920003162697,
+   "std": 0.23256037798875662,
+   "max": 24.781899992376566,
+   "p95": 15.640805003931746,
+   "p99": 16.583223019842986,
+   "p99.9": 18.55320030328585,
+   "p99.99": 21.13213259426329
+  },
+  "D_deadline": {
+   "class": "DEMONSTRATED_DEADLINE_VIOLATIONS",
+   "integrity_ok": true,
+   "deadline_ms": 20.48,
+   "misses": 5,
+   "miss_ratio": 0.00016666666666666666,
+   "max_lateness_ms": 4.3018999923765655,
+   "max_consecutive_misses": 1,
+   "margin_ms": -4.3018999923765655
+  },
+  "udp": null,
+  "D_udp_misses": null,
+  "D_first_misses": null,
+  "miss_causes": {
+   "result_before_pc_tcp": 5
+  },
+  "board_rtt_ms": {
+   "n": 29999,
+   "min": 0.1919189999171067,
+   "mean": 1.068864435006702,
+   "median": 0.6198240007506683,
+   "std": 0.6889432261708406,
+   "max": 9.618032996513648,
+   "p95": 1.9785230993875302,
+   "p99": 2.2508255999855464,
+   "p99.9": 4.221438263528472,
+   "p99.99": 7.938883830606797
+  },
+  "server_cpu_s": 486.892649892,
+  "temp_c": {
+   "start": 58.690447997868006,
+   "end": 58.813488769352
+  }
+ }
+}

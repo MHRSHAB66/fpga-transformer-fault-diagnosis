@@ -1,0 +1,4 @@
+# raw per-window logs stay local (hashed in evidence_manifest.json)
+*.bin
+*.npy
+*.npz

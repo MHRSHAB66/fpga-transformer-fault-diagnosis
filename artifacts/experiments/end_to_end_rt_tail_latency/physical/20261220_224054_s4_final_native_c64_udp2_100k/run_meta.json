@@ -1,0 +1,38 @@
+{
+ "git_head": "0094041dae7a4eb11eceeea1a5cb39676341195f",
+ "kind": "tail_roundtrip",
+ "server": "native",
+ "deployment": "/home/xilinx/deployments/seq256_vote_z7020_20261110",
+ "bit_sha256_board": "d721ebf8780e0dc8f929bba74da2d50ca8fb73292a82f8bf90e3bec7f60cfa22",
+ "hwh_sha256_board": "a7b16cc5af69d6a407c4c0ed9424b46717c96f90360e0984af340f24f268eec8",
+ "board_dir": "/home/xilinx/e2etail_s4_final_native_c64_udp2_100k_20261220_224054",
+ "board_command": "python3.6 -u /home/xilinx/e2etail_s4_final_native_c64_udp2_100k_20261220_224054/native_server.py /home/xilinx/deployments/seq256_vote_z7020_20261110/overlay/design_1_wrapper.bit 50806 1 50 /home/xilinx/e2etail_s4_final_native_c64_udp2_100k_20261220_224054/out 5 busy_poll=50 mlock=1 ack_probe=1 idle_poll_ms=0.25 udp_port=50900 udp_flows=2",
+ "client_command": [
+  "G:\\aut\\project\\fpga_fault_diagnosis\\tools\\end_to_end_rt_tail_latency\\pc_native\\rt_client.exe",
+  "192.168.2.99",
+  "50806",
+  "G:\\aut\\project\\fpga_fault_diagnosis\\tmp\\e2e_opt\\windows_4096.i32",
+  "4096",
+  "100200",
+  "64",
+  "i32",
+  "300",
+  "1000/200",
+  "mmcss",
+  "G:\\aut\\project\\fpga_fault_diagnosis\\artifacts\\experiments\\end_to_end_rt_tail_latency\\physical\\20261220_224054_s4_final_native_c64_udp2_100k\\client"
+ ],
+ "client_rc": 0,
+ "temp_start_c": 58.4443664549,
+ "pc_start_unix": 1797793886.6223454,
+ "pc_end_unix": 1797795980.5304563,
+ "net": {
+  "board_tcp_retrans_segs": 0,
+  "board_tcp_in_errs": 0,
+  "pc_tcp_segments_retransmitted_systemwide": null
+ },
+ "n_unique": 4096,
+ "udp_port": 50900,
+ "udp_flows": 2,
+ "pc_load": 0,
+ "gui": false
+}
