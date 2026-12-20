@@ -1,0 +1,33 @@
+{
+  "tool": "rt_stage_runner",
+  "bit": "/home/xilinx/deployments/seq256_vote_noiseaug_z7020_20261111/overlay/design_1_wrapper.bit",
+  "bit_sha256": "35a989a95a237b06bcfb95125993e607f16ade291072678733ff2675a846f649",
+  "hwh_sha256": "28bf13313b8a1b6db63664306407735ce7b974495d61e126823f3abb89f6ab77",
+  "n_unique": 4096,
+  "n_total": 30200,
+  "executed": 30200,
+  "warmup": 200,
+  "aborted": null,
+  "sched": "SCHED_FIFO prio 50, cpu [1]",
+  "class_source": "fpga_register",
+  "has_vote": true,
+  "vote_k": 5,
+  "mlock": false,
+  "mlock_rc": null,
+  "gc_disabled": false,
+  "preload_s": 10.896,
+  "period_ms": 20.48,
+  "boundary": "release -> vote register read (vote overlays) or class read",
+  "acceptance_windows": 30000,
+  "deadline_misses": 0,
+  "response_ms_max": 16.757,
+  "involuntary_ctx_switches": 2,
+  "voluntary_ctx_switches": 33137,
+  "minor_faults": 228,
+  "major_faults": 0,
+  "temp_c": {
+    "start": 58.936529540836005,
+    "max": 59.551733398256005,
+    "end": 59.05957031232
+  }
+}

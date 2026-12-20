@@ -1,0 +1,25 @@
+{
+ "git_head": "f9720eb8bf02b4d8a24940119917940c0839f9ab",
+ "kind": "pc_board_pc_roundtrip",
+ "deployment": "/home/xilinx/deployments/seq256_vote_z7020_20261110",
+ "bit_sha256_board": "d721ebf8780e0dc8f929bba74da2d50ca8fb73292a82f8bf90e3bec7f60cfa22",
+ "hwh_sha256_board": "a7b16cc5af69d6a407c4c0ed9424b46717c96f90360e0984af340f24f268eec8",
+ "bit_sha256_server_reported": "d721ebf8780e0dc8f929bba74da2d50ca8fb73292a82f8bf90e3bec7f60cfa22",
+ "board_dir": "/home/xilinx/e2ert_smoke_rt600_20261220_122538",
+ "board_command": "python3.6 -u /home/xilinx/e2ert_smoke_rt600_20261220_122538/e2e_rt_server.py /home/xilinx/deployments/seq256_vote_z7020_20261110/overlay/design_1_wrapper.bit 50601 1 50 0 40 /home/xilinx/e2ert_smoke_rt600_20261220_122538/out 5 -1 0.0",
+ "client_args": [
+  "--n-total",
+  "600",
+  "--warmup",
+  "100",
+  "--n-unique",
+  "256"
+ ],
+ "temp_start_c": 55.122265624831996,
+ "pc_start_unix": 1797756947.6182702,
+ "pc_end_unix": 1797756980.1162367,
+ "board_stall": [
+  -1,
+  0.0
+ ]
+}

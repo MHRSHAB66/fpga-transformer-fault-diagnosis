@@ -1,0 +1,12 @@
+{
+ "git_head": "f9720eb8bf02b4d8a24940119917940c0839f9ab",
+ "kind": "board_stage",
+ "deployment": "/home/xilinx/deployments/seq256_vote_noiseaug_z7020_20261111",
+ "bit_sha256_board": "35a989a95a237b06bcfb95125993e607f16ade291072678733ff2675a846f649",
+ "hwh_sha256_board": "28bf13313b8a1b6db63664306407735ce7b974495d61e126823f3abb89f6ab77",
+ "board_dir": "/home/xilinx/e2ert_v4_stage30k_20261220_130305",
+ "command": "python3.6 -u /home/xilinx/e2ert_v4_stage30k_20261220_130305/rt_stage_runner.py /home/xilinx/deployments/seq256_vote_noiseaug_z7020_20261111/overlay/design_1_wrapper.bit /home/xilinx/raw_testset_20261109/fpga_testset_raw.i32.gz 4096 30200 200 1 50 /home/xilinx/e2ert_v4_stage30k_20261220_130305/out 5 0 0",
+ "temp_start_c": 57.706121825996,
+ "pc_start_unix": 1797759194.9625797,
+ "pc_end_unix": 1797759866.8636878
+}

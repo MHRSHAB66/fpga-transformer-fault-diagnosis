@@ -1,0 +1,112 @@
+== RT maxrate 10k Sun Dec 20 13:25:21 IST 2026
+Exception in thread Thread-15 (receiver):
+Traceback (most recent call last):
+  File "C:\Users\mine_pc\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "C:\Users\mine_pc\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\pc_client.py", line 122, in receiver
+    tag = recv_exact(self.sock, 1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\pc_client.py", line 69, in recv_exact
+    c = sock.recv(n - len(b))
+        ^^^^^^^^^^^^^^^^^^^^^
+ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine
+loading 4096 windows ...
+server ready, bit_sha256=d721ebf8780e0dc8f929bba74da2d50ca8fb73292a82f8bf90e3bec7f60cfa22
+== RT gui 10k Sun Dec 20 14:19:08 IST 2026
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 186, in <module>
+    main()
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 182, in main
+    cmd_roundtrip(a, client_args)
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 125, in cmd_roundtrip
+    dep, bit_sha, hwh_sha, t = preflight(a.name)
+                               ^^^^^^^^^^^^^^^^^
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 54, in preflight
+    busy = ssh("pgrep -af 'fpga_|rt_stage_runner|e2e_rt_server' | grep -v pgrep || true").stdout.strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 41, in ssh
+    raise RuntimeError("ssh failed (%d): %s\n%s" % (r.returncode, cmd, r.stderr))
+RuntimeError: ssh failed (255): pgrep -af 'fpga_|rt_stage_runner|e2e_rt_server' | grep -v pgrep || true
+ssh: connect to host 192.168.2.99 port 22: Connection timed out
+
+== RT pc load 10k Sun Dec 20 14:19:19 IST 2026
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 186, in <module>
+    main()
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 182, in main
+    cmd_roundtrip(a, client_args)
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 125, in cmd_roundtrip
+    dep, bit_sha, hwh_sha, t = preflight(a.name)
+                               ^^^^^^^^^^^^^^^^^
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 54, in preflight
+    busy = ssh("pgrep -af 'fpga_|rt_stage_runner|e2e_rt_server' | grep -v pgrep || true").stdout.strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 41, in ssh
+    raise RuntimeError("ssh failed (%d): %s\n%s" % (r.returncode, cmd, r.stderr))
+RuntimeError: ssh failed (255): pgrep -af 'fpga_|rt_stage_runner|e2e_rt_server' | grep -v pgrep || true
+ssh: connect to host 192.168.2.99 port 22: Connection timed out
+
+== RT recovery 10k Sun Dec 20 14:19:29 IST 2026
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 186, in <module>
+    main()
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 182, in main
+    cmd_roundtrip(a, client_args)
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 125, in cmd_roundtrip
+    dep, bit_sha, hwh_sha, t = preflight(a.name)
+                               ^^^^^^^^^^^^^^^^^
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 54, in preflight
+    busy = ssh("pgrep -af 'fpga_|rt_stage_runner|e2e_rt_server' | grep -v pgrep || true").stdout.strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 41, in ssh
+    raise RuntimeError("ssh failed (%d): %s\n%s" % (r.returncode, cmd, r.stderr))
+RuntimeError: ssh failed (255): pgrep -af 'fpga_|rt_stage_runner|e2e_rt_server' | grep -v pgrep || true
+ssh: connect to host 192.168.2.99 port 22: Connection timed out
+
+== RT quickack 10k Sun Dec 20 14:19:40 IST 2026
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 186, in <module>
+    main()
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 182, in main
+    cmd_roundtrip(a, client_args)
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 125, in cmd_roundtrip
+    dep, bit_sha, hwh_sha, t = preflight(a.name)
+                               ^^^^^^^^^^^^^^^^^
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 54, in preflight
+    busy = ssh("pgrep -af 'fpga_|rt_stage_runner|e2e_rt_server' | grep -v pgrep || true").stdout.strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 41, in ssh
+    raise RuntimeError("ssh failed (%d): %s\n%s" % (r.returncode, cmd, r.stderr))
+RuntimeError: ssh failed (255): pgrep -af 'fpga_|rt_stage_runner|e2e_rt_server' | grep -v pgrep || true
+ssh: connect to host 192.168.2.99 port 22: Connection timed out
+
+== V3 stage mlock+gcoff 30k Sun Dec 20 14:19:51 IST 2026
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 186, in <module>
+    main()
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 180, in main
+    cmd_stage(a)
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 105, in cmd_stage
+    dep, bit_sha, hwh_sha, t = preflight(a.name)
+                               ^^^^^^^^^^^^^^^^^
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 54, in preflight
+    busy = ssh("pgrep -af 'fpga_|rt_stage_runner|e2e_rt_server' | grep -v pgrep || true").stdout.strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\aut\project\fpga_fault_diagnosis\tools\end_to_end_rt\run_board.py", line 41, in ssh
+    raise RuntimeError("ssh failed (%d): %s\n%s" % (r.returncode, cmd, r.stderr))
+RuntimeError: ssh failed (255): pgrep -af 'fpga_|rt_stage_runner|e2e_rt_server' | grep -v pgrep || true
+ssh: connect to host 192.168.2.99 port 22: Connection timed out
+
+== DONE Sun Dec 20 14:20:01 IST 2026

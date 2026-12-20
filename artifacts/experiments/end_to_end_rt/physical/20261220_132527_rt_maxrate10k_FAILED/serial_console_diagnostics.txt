@@ -1,0 +1,18 @@
+Read-only diagnostics over the board serial console (COM6, 115200), PC time ~14:20 2026-12-20.
+Only "uptime; ip -s link show eth0; dmesg | tail -25; pgrep" were executed. Nothing was changed.
+
+ 21:26:04 up  2:09,  1 user,  load average: 0.04, 0.15, 0.18
+2: eth0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 1000
+    RX: bytes  packets  errors  dropped overrun mcast
+    1382731124 955070   0       0       0       124
+    TX: bytes  packets  errors  dropped carrier collsns
+    44291911   505689   0       0       0       0
+[   17.441077] macb e000b000.ethernet eth0: link up (100/Full)
+[  919.502578] fpga_manager fpga0: writing design_1_wrapper.bin to Xilinx Zynq FPGA Manager   (v3 stage100k)
+[ 1012.794832] fpga_manager ... (smoke/round-trip ordering per campaign)
+[ 3175.349879] fpga_manager ... 
+[ 3854.213865] fpga_manager ... 
+[ 4509.830178] fpga_manager ...   (rt_maxrate10k overlay load)
+[ 4606.259954] macb e000b000.ethernet eth0: wait for end of transfer timed out
+[ 4677.711653] macb e000b000.ethernet eth0: link down
+no_proc   (no research process left on the board)

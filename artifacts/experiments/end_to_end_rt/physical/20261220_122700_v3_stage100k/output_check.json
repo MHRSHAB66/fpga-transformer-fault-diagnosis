@@ -1,0 +1,9 @@
+{
+ "run_dir": "artifacts/experiments/end_to_end_rt/physical/20261220_122700_v3_stage100k",
+ "reference": "artifacts/results/onchip_preprocess_20261109/csim_raw_argmax/csim_logits.txt",
+ "checked": 100200,
+ "class_equal_ref": 100200,
+ "logits_equal_ref": 100200,
+ "vote_equal_ref": 100200,
+ "all_equal": true
+}

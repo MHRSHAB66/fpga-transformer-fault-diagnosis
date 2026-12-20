@@ -1,0 +1,9 @@
+{
+ "run_dir": "artifacts/experiments/end_to_end_rt/physical/20261220_130305_v4_stage30k",
+ "reference": "artifacts/results/noiseaug_int10_20261111/csim_raw_argmax/csim_logits.txt",
+ "checked": 30200,
+ "class_equal_ref": 30200,
+ "logits_equal_ref": 30200,
+ "vote_equal_ref": 30200,
+ "all_equal": true
+}
