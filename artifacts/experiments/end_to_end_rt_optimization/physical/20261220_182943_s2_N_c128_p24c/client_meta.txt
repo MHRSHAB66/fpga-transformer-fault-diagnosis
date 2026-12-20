@@ -1,0 +1,17 @@
+bit_sha256=d721ebf8780e0dc8f929bba74da2d50ca8fb73292a82f8bf90e3bec7f60cfa22
+n_unique=4096
+n_total=3200
+chunk_samples=128
+fmt=p24
+nudge_us=300
+spin_us=1000
+other_spin_us=200
+prio=mmcss
+mmcss_tx=1
+mmcss_rx=1
+end_seen=1
+end_processed=3200
+end_errors=0
+cpu_s=4.546875
+timer_high_res=1
+error=

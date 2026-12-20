@@ -1,0 +1,7 @@
+{
+ "received": 3000,
+ "shown": 3000,
+ "skipped": 0,
+ "tick_ms": 1,
+ "policy": "latest-result"
+}

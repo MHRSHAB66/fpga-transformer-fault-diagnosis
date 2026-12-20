@@ -1,0 +1,36 @@
+{
+  "tool": "opt_server",
+  "opts": {
+    "unpack": "numpy",
+    "busy_poll": "0",
+    "quickack": "0",
+    "rcvbuf": "0",
+    "fastreg": "0",
+    "mlock": "0",
+    "gcoff": "0",
+    "backend": "sim",
+    "ref": "G:\\aut\\project\\fpga_fault_diagnosis\\artifacts\\results\\onchip_preprocess_20261109\\csim_raw_argmax\\csim_logits.txt",
+    "sim_ms": "16.1"
+  },
+  "bit": "none",
+  "bit_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "processed": 3000,
+  "errors": 0,
+  "aborted": null,
+  "fmt": "i32",
+  "chunk_samples": 1024,
+  "n_chunks": 1,
+  "has_vote": true,
+  "vote_k": 5,
+  "mlock_rc": null,
+  "cpu_s": 41.203125,
+  "involuntary_ctx_switches": 0,
+  "voluntary_ctx_switches": 0,
+  "minor_faults": 0,
+  "major_faults": 0,
+  "temp_c": {
+    "start": null,
+    "max": null,
+    "end": null
+  }
+}

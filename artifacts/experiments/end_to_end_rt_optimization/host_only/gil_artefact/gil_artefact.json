@@ -1,0 +1,23 @@
+{
+ "label": "HOST-ONLY PC + SIMULATED board; demonstrates a PC measurement artefact",
+ "original_client": {
+  "switchinterval_fix": false,
+  "sim_board_ms": 19.0,
+  "n": 1500,
+  "latency_median_ms": 20.568950014421716,
+  "latency_p99_ms": 21.143011049134657,
+  "misses_20_48": 949,
+  "results_stamped_during_next_send": 803,
+  "sim_server_hdr_to_tx_median_ms": 19.185899989679456
+ },
+ "with_switchinterval_fix": {
+  "switchinterval_fix": true,
+  "sim_board_ms": 19.0,
+  "n": 1500,
+  "latency_median_ms": 19.86799997393973,
+  "latency_p99_ms": 40.45641104632522,
+  "misses_20_48": 582,
+  "results_stamped_during_next_send": 92,
+  "sim_server_hdr_to_tx_median_ms": 19.21960001345724
+ }
+}

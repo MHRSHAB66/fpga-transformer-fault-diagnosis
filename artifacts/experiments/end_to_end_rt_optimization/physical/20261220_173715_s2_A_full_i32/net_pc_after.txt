@@ -1,0 +1,48 @@
+
+TCP Statistics for IPv4
+
+  Active Opens                        = 228282
+  Passive Opens                       = 78369
+  Failed Connection Attempts          = 68992
+  Reset Connections                   = 9712
+  Current Connections                 = 57
+  Segments Received                   = 32348776
+  Segments Sent                       = 30658166
+  Segments Retransmitted              = 229626
+
+Active Connections
+
+  Proto  Local Address          Foreign Address        State
+  TCP    10.10.15.38:1186       172.64.150.28:https    ESTABLISHED
+  TCP    10.10.15.38:7199       104.18.32.47:https     ESTABLISHED
+  TCP    10.10.15.38:8264       48.210.190.78:https    ESTABLISHED
+  TCP    10.10.15.38:11636      104.18.39.21:https     ESTABLISHED
+  TCP    10.10.15.38:12667      pm-in-f18:https        ESTABLISHED
+  TCP    10.10.15.38:12668      188.114.96.0:https     TIME_WAIT
+  TCP    10.10.15.38:12675      bx-in-f113:https       TIME_WAIT
+  TCP    10.10.15.38:12907      104.18.39.21:https     ESTABLISHED
+  TCP    10.10.15.38:13643      172.64.148.235:https   ESTABLISHED
+  TCP    10.10.15.38:15034      lcfraw-in-f95:https    ESTABLISHED
+  TCP    10.10.15.38:20665      pm-in-f18:https        TIME_WAIT
+  TCP    10.10.15.38:20979      a2-19-248-218:https    ESTABLISHED
+  TCP    10.10.15.38:20983      52.123.252.32:https    ESTABLISHED
+  TCP    10.10.15.38:20990      141.163.201.96:https   ESTABLISHED
+  TCP    10.10.15.38:24168      160.79.104.10:https    ESTABLISHED
+  TCP    10.10.15.38:24185      104.18.39.21:https     ESTABLISHED
+  TCP    10.10.15.38:27430      172.64.148.235:https   ESTABLISHED
+  TCP    10.10.15.38:30409      172.64.155.209:https   ESTABLISHED
+  TCP    10.10.15.38:30412      172.64.155.209:https   TIME_WAIT
+  TCP    10.10.15.38:30789      104.18.32.47:https     ESTABLISHED
+  TCP    10.10.15.38:34794      2.189.68.108:https     ESTABLISHED
+  TCP    10.10.15.38:35428      wn-in-f188:5228        ESTABLISHED
+  TCP    10.10.15.38:35890      93:https               ESTABLISHED
+  TCP    10.10.15.38:36501      172.64.155.209:https   ESTABLISHED
+  TCP    10.10.15.38:40598      104.18.39.21:https     ESTABLISHED
+  TCP    10.10.15.38:47211      172.64.155.209:https   ESTABLISHED
+  TCP    10.10.15.38:47418      37.32.7.233:https      ESTABLISHED
+  TCP    10.10.15.38:48736      wn-in-f188:5228        ESTABLISHED
+  TCP    10.10.15.38:49666      172.64.148.235:https   ESTABLISHED
+  TCP    10.10.15.38:60780      172.64.148.235:https   ESTABLISHED
+  TCP    10.121.86.184:16857    relay-259383c1:https   ESTABLISHED
+  TCP    10.121.86.184:22051    185.143.234.235:https  ESTABLISHED
+  TCP    10.121.86.184:38068    87.248.144.81:2083     ESTABLISHED

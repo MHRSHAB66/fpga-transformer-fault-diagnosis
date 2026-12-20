@@ -1,0 +1,39 @@
+{
+  "tool": "opt_server",
+  "opts": {
+    "unpack": "numpy",
+    "busy_poll": "50",
+    "idle_poll_ms": "0",
+    "tx_nudge_us": "0",
+    "ack_probe": "0",
+    "quickack": "0",
+    "rcvbuf": "0",
+    "fastreg": "1",
+    "mlock": "0",
+    "gcoff": "0",
+    "backend": "hw",
+    "ref": "",
+    "sim_ms": "16.1"
+  },
+  "bit": "/home/xilinx/deployments/seq256_vote_z7020_20261110/overlay/design_1_wrapper.bit",
+  "bit_sha256": "d721ebf8780e0dc8f929bba74da2d50ca8fb73292a82f8bf90e3bec7f60cfa22",
+  "processed": 3200,
+  "errors": 0,
+  "aborted": null,
+  "fmt": "i32",
+  "chunk_samples": 256,
+  "n_chunks": 4,
+  "has_vote": true,
+  "vote_k": 5,
+  "mlock_rc": null,
+  "cpu_s": 53.441786775,
+  "involuntary_ctx_switches": 0,
+  "voluntary_ctx_switches": 4802,
+  "minor_faults": 201,
+  "major_faults": 0,
+  "temp_c": {
+    "start": 58.4443664549,
+    "max": 58.4443664549,
+    "end": 58.4443664549
+  }
+}

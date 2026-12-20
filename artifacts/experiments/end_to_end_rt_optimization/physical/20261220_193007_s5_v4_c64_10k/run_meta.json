@@ -1,0 +1,33 @@
+{
+ "git_head": "0c545cf72fe5a34cafeaf5d3b73b2fa63245d937",
+ "kind": "opt_roundtrip",
+ "deployment": "/home/xilinx/deployments/seq256_vote_noiseaug_z7020_20261111",
+ "bit_sha256_board": "35a989a95a237b06bcfb95125993e607f16ade291072678733ff2675a846f649",
+ "hwh_sha256_board": "28bf13313b8a1b6db63664306407735ce7b974495d61e126823f3abb89f6ab77",
+ "board_dir": "/home/xilinx/e2eopt_s5_v4_c64_10k_20261220_193007",
+ "board_command": "python3.6 -u /home/xilinx/e2eopt_s5_v4_c64_10k_20261220_193007/opt_server.py /home/xilinx/deployments/seq256_vote_noiseaug_z7020_20261111/overlay/design_1_wrapper.bit 50750 1 50 /home/xilinx/e2eopt_s5_v4_c64_10k_20261220_193007/out 5 busy_poll=50 fastreg=1 gcoff=1 mlock=1",
+ "client_command": [
+  "G:\\aut\\project\\fpga_fault_diagnosis\\tools\\end_to_end_rt_optimization\\pc_native\\rt_client.exe",
+  "192.168.2.99",
+  "50750",
+  "G:\\aut\\project\\fpga_fault_diagnosis\\tmp\\e2e_opt\\windows_4096.i32",
+  "4096",
+  "10200",
+  "64",
+  "i32",
+  "300.0",
+  "1000/200",
+  "mmcss",
+  "G:\\aut\\project\\fpga_fault_diagnosis\\artifacts\\experiments\\end_to_end_rt_optimization\\physical\\20261220_193007_s5_v4_c64_10k\\client"
+ ],
+ "client_rc": 0,
+ "temp_start_c": 58.567407226384,
+ "pc_start_unix": 1797782435.6650183,
+ "pc_end_unix": 1797782681.962836,
+ "net": {
+  "board_tcp_retrans_segs": 0,
+  "board_tcp_in_errs": 0,
+  "pc_tcp_segments_retransmitted_systemwide": null
+ },
+ "n_unique": 4096
+}
