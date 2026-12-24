@@ -1,0 +1,34 @@
+{
+ "total": 210,
+ "by_module": {
+  "attention head (df_head x4)": 160,
+  "attention wrapper (df_attn)": 6,
+  "finish_token (FFN+LN+residual)": 27,
+  "layernorm (outside finish)": 4,
+  "transformer_core (projections, classifier, misc)": 13
+ },
+ "by_operator": {
+  "mac_muladd_10s_10s_20s_21_4_1": 32,
+  "mac_muladd_10s_10s_21s_21_4_1": 16,
+  "mac_muladd_10s_10s_21s_22_4_1": 8,
+  "mac_muladd_10s_10s_22s_23_4_1": 8,
+  "mac_muladd_10s_10s_27s_27_4_1": 64,
+  "mul_23s_32ns_53_2_1": 16,
+  "mul_33s_33ns_64_2_1": 16,
+  "mac_muladd_10s_10s_24ns_24_4_1": 2,
+  "mul_24s_32ns_55_2_1": 4,
+  "mul_24s_33ns_56_2_1": 4,
+  "mul_33ns_29s_62_2_1": 8,
+  "mac_muladd_10s_10s_22s_22_4_1": 4,
+  "mac_muladd_10s_10s_23ns_23_4_1": 3,
+  "mac_muladd_10s_10s_23s_23_4_1": 5,
+  "mul_10s_39ns_49_2_1": 3,
+  "mul_10s_41ns_51_2_1": 4,
+  "mul_25s_32ns_56_2_1": 2,
+  "mul_32ns_29s_61_2_1": 4,
+  "mac_muladd_10s_10s_22ns_22_4_1": 1,
+  "mul_18s_35ns_52_2_1": 2,
+  "mul_23s_33ns_54_2_1": 2,
+  "mul_24s_31ns_54_2_1": 2
+ }
+}
