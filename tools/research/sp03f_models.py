@@ -9,11 +9,13 @@ Transformer variants use `FlexTransformer`, which keeps the module names of
 src.models.transformer_baseline.TransformerBaseline. With the default options it is the same
 network: a TransformerBaseline state_dict loads into it and gives identical logits (checked in
 tests/test_sp03f_models.py). Options:
-  mixer  attn (global multi-head self-attention) | none (sub-layer removed: x -> LN(x + 0))
+  mixer  attn (global multi-head self-attention) | relbias (global attention with a learned
+         relative-position bias; used with pe=none) | none (sub-layer removed: x -> LN(x + 0))
          | tokmlp (token-wise MLP d -> 2d -> d in place of attention; 4d^2 weights, the same
          as attention's Q, K, V and output projections) | local<w> (attention restricted to
          |i - j| <= w tokens)
   pe     sin (fixed sinusoidal, as deployed) | none | learned
+  amp    0 | 8: 8 standardized ln(sigma) values concatenated to the pooled vector (SP02 head)
   embed  linear (per-token Linear(8, d), as deployed) | conv<k> (Conv1d(8, d, k), same
          length) | stem (Conv k7 s2 -> GELU -> Conv k5 s2: L/4 tokens, CNN front-end)
 
@@ -84,6 +86,31 @@ class TokenMLP(nn.Module):
         return self.net(x)
 
 
+class RelBiasAttention(nn.Module):
+    """Multi-head self-attention with a learned per-head bias on the clipped relative distance
+    i - j (distances beyond max_dist share the edge bucket). With pe=none the block needs no
+    absolute position and is shift-equivariant up to the window edges. Same weights as
+    nn.MultiheadAttention plus h (2 max_dist + 1) biases."""
+
+    def __init__(self, d, h, dropout, max_dist=64):
+        super().__init__()
+        self.num_heads, self.max_dist, self.p = h, max_dist, dropout
+        self.qkv = nn.Linear(d, 3 * d)
+        self.out_proj = nn.Linear(d, d)
+        self.rel_bias = nn.Parameter(torch.zeros(h, 2 * max_dist + 1))
+
+    def forward(self, x):
+        B, L, d = x.shape
+        q, k, v = self.qkv(x).view(B, L, 3, self.num_heads, d // self.num_heads).permute(
+            2, 0, 3, 1, 4)
+        i = torch.arange(L, device=x.device)
+        rel = (i[None, :] - i[:, None]).clamp(-self.max_dist, self.max_dist) + self.max_dist
+        bias = self.rel_bias[:, rel].unsqueeze(0).to(q.dtype)                # [1, h, L, L]
+        o = nn.functional.scaled_dot_product_attention(
+            q, k, v, attn_mask=bias, dropout_p=self.p if self.training else 0.0)
+        return self.out_proj(o.transpose(1, 2).reshape(B, L, d))
+
+
 class Block(nn.Module):
     """Post-norm block with the same names as TransformerEncoderBlock."""
 
@@ -93,6 +120,8 @@ class Block(nn.Module):
         self.window = int(mixer[5:]) if mixer.startswith("local") else None
         if mixer == "attn" or self.window is not None:
             self.self_attention = nn.MultiheadAttention(d, h, dropout=dropout, batch_first=True)
+        elif mixer == "relbias":
+            self.rel_attention = RelBiasAttention(d, h, dropout)
         elif mixer == "tokmlp":
             self.token_mlp = TokenMLP(d)
         elif mixer != "none":
@@ -116,6 +145,8 @@ class Block(nn.Module):
             a = torch.zeros_like(x)
         elif self.mixer == "tokmlp":
             a = self.token_mlp(x)
+        elif self.mixer == "relbias":
+            a = self.rel_attention(x)
         else:
             mask = self._local_mask(x.size(1), x.device) if self.window is not None else None
             a, _ = self.self_attention(x, x, x, attn_mask=mask, need_weights=False)
@@ -144,9 +175,20 @@ class StemEmbed(nn.Module):
         return self.net(x.transpose(1, 2)).transpose(1, 2)
 
 
+def amp_linear(fc, n_amp):
+    """Linear(in + n_amp, out): the pooled columns copy fc and the amplitude columns start at
+    zero, so the amplitude-aware model equals the plain one at initialization (as in SP02)."""
+    new = nn.Linear(fc.in_features + n_amp, fc.out_features)
+    with torch.no_grad():
+        new.weight.zero_()
+        new.weight[:, :fc.in_features].copy_(fc.weight)
+        new.bias.copy_(fc.bias)
+    return new
+
+
 class FlexTransformer(nn.Module):
     def __init__(self, d=32, h=4, ff=64, L=1, dropout=0.1, max_len=8192, mixer="attn",
-                 pe="sin", embed="linear"):
+                 pe="sin", embed="linear", amp=0):
         super().__init__()
         if embed == "linear":
             self.input_projection = nn.Linear(NCH, d)
@@ -161,6 +203,9 @@ class FlexTransformer(nn.Module):
         self.encoder_layers = nn.ModuleList([Block(d, h, ff, dropout, mixer) for _ in range(L)])
         self.classifier = nn.Sequential(nn.LayerNorm(d), nn.Linear(d, d // 2), nn.GELU(),
                                         nn.Dropout(dropout), nn.Linear(d // 2, NCLS))
+        self.n_amp = amp
+        if amp:
+            self.classifier[1] = amp_linear(self.classifier[1], amp)
 
     def pooled(self, x):
         x = self.positional_encoding(self.input_projection(x))
@@ -168,8 +213,12 @@ class FlexTransformer(nn.Module):
             x = layer(x)
         return x.mean(dim=1)
 
-    def forward(self, x):
-        return self.classifier(self.pooled(x))
+    def forward(self, x, amp=None):
+        h = self.pooled(x)
+        if not self.n_amp:
+            return self.classifier(h)
+        ln, fc1, act, drop, fc2 = self.classifier
+        return fc2(drop(act(fc1(torch.cat([ln(h), amp], dim=-1)))))
 
 
 # =========================================================================== CNN family
@@ -181,18 +230,22 @@ def _blk(ci, co, k, s, dil=1):
 class CNN(nn.Module):
     """N1 when w=(16, 32, 32): conv k7 s1, k5 s2, k5 s2 (BN + ReLU) -> GAP -> Linear."""
 
-    def __init__(self, w=(16, 32, 32), dropout=0.1):
+    def __init__(self, w=(16, 32, 32), dropout=0.1, amp=0):
         super().__init__()
         self.f = nn.Sequential(*_blk(NCH, w[0], 7, 1), *_blk(w[0], w[1], 5, 2),
                                *_blk(w[1], w[2], 5, 2))
         self.drop = nn.Dropout(dropout)
         self.head = nn.Linear(w[2], NCLS)
+        self.n_amp = amp
+        if amp:
+            self.head = amp_linear(self.head, amp)
 
     def features(self, x):
         return self.f(x.transpose(1, 2))       # [B, C, L/4]
 
-    def forward(self, x):
-        return self.head(self.drop(self.features(x).mean(dim=2)))
+    def forward(self, x, amp=None):
+        h = self.drop(self.features(x).mean(dim=2))
+        return self.head(torch.cat([h, amp], dim=-1) if self.n_amp else h)
 
 
 class DilatedCNN(nn.Module):
@@ -256,8 +309,8 @@ def parse(spec):
             if "=" in item:
                 last, v = item.split("=", 1)
                 kw[last] = v
-            else:
-                kw[last] += "," + item
+            elif last is not None:
+                kw[last] += "," + item        # a leading bare name (CNN:N1,amp=8) is kept in rest
     return kind, rest, kw
 
 
@@ -277,7 +330,8 @@ def build(spec, max_len=8192):
     if kind == "T":
         return FlexTransformer(max_len=max_len, **kw)
     if kind == "CNN":
-        return CNN() if rest == "N1" else CNN(tuple(int(v) for v in str(kw["w"]).split(",")))
+        w = (16, 32, 32) if rest.startswith("N1") else tuple(int(v) for v in str(kw["w"]).split(","))
+        return CNN(w, amp=int(kw.get("amp", 0)))
     if kind == "DCNN":
         return DilatedCNN(**kw)
     if kind == "CNNATT":
@@ -303,11 +357,13 @@ def cost(spec, L=256, model=None):
 
     def on(mod, inp, out):
         x = inp[0] if inp else None
-        if isinstance(mod, nn.Linear):
+        if isinstance(mod, nn.Linear) and getattr(mod, "_in_attention", False):
+            pass                                  # counted in the attention entry
+        elif isinstance(mod, nn.Linear):
             acc["mac"] += x.numel() // x.shape[-1] * mod.in_features * mod.out_features
         elif isinstance(mod, nn.Conv1d):
             acc["mac"] += out.numel() * (mod.in_channels // mod.groups) * mod.kernel_size[0]
-        elif isinstance(mod, nn.MultiheadAttention):
+        elif isinstance(mod, (nn.MultiheadAttention, RelBiasAttention)):
             Lq, d = x.shape[1], x.shape[2]
             blk = getattr(mod, "_window", None)
             keys = Lq if blk is None else min(Lq, 2 * blk + 1)
@@ -324,13 +380,16 @@ def cost(spec, L=256, model=None):
         track(out[0] if isinstance(out, tuple) else out)
 
     for mod in m.modules():
+        if isinstance(mod, RelBiasAttention):
+            mod.qkv._in_attention = mod.out_proj._in_attention = True
         if isinstance(mod, Block) and mod.window is not None:
             mod.self_attention._window = mod.window
-        if isinstance(mod, (nn.Linear, nn.Conv1d, nn.MultiheadAttention, nn.LayerNorm, nn.GELU,
-                            nn.ReLU)):
+        if isinstance(mod, (nn.Linear, nn.Conv1d, nn.MultiheadAttention, RelBiasAttention,
+                            nn.LayerNorm, nn.GELU, nn.ReLU)):
             hooks.append(mod.register_forward_hook(on))
+    n_amp = getattr(m, "n_amp", 0)
     with torch.no_grad():
-        m(torch.zeros(1, L, NCH))
+        m(torch.zeros(1, L, NCH), torch.zeros(1, n_amp)) if n_amp else m(torch.zeros(1, L, NCH))
     for h in hooks:
         h.remove()
     params = sum(p.numel() for p in m.parameters() if p.requires_grad)
