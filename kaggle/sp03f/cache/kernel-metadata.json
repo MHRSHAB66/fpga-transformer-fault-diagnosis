@@ -1,0 +1,18 @@
+{
+  "id": "mehrdadsheikhabbasi/fpga-fault-sp03f-cache",
+  "title": "FPGA Fault SP03F Cache",
+  "code_file": "sp03f-cache.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "mehrdadsheikhabbasi/fpga-fault-src",
+    "vuxuancu/mafaulda-full"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

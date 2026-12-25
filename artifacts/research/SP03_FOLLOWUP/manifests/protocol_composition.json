@@ -1,0 +1,205 @@
+{
+ "random_p2": {
+  "train": {
+   "files": 1162,
+   "per_class": [
+    29,
+    199,
+    297,
+    637
+   ]
+  },
+  "select": {
+   "files": 203,
+   "per_class": [
+    5,
+    34,
+    52,
+    112
+   ]
+  },
+  "report": {
+   "files": 195,
+   "per_class": [
+    5,
+    33,
+    50,
+    107
+   ]
+  }
+ },
+ "speed_mid": {
+  "train": {
+   "files": 1082,
+   "per_class": [
+    27,
+    179,
+    282,
+    594
+   ]
+  },
+  "select": {
+   "files": 155,
+   "per_class": [
+    4,
+    28,
+    35,
+    88
+   ]
+  },
+  "report": {
+   "files": 323,
+   "per_class": [
+    8,
+    59,
+    82,
+    174
+   ]
+  }
+ },
+ "sev_mid": {
+  "train": {
+   "files": 877,
+   "per_class": [
+    27,
+    192,
+    239,
+    419
+   ]
+  },
+  "select": {
+   "files": 355,
+   "per_class": [
+    4,
+    41,
+    82,
+    228
+   ]
+  },
+  "report": {
+   "files": 328,
+   "per_class": [
+    8,
+    33,
+    78,
+    209
+   ]
+  }
+ },
+ "sev_max_nmid": {
+  "train": {
+   "files": 937,
+   "per_class": [
+    27,
+    197,
+    239,
+    474
+   ]
+  },
+  "select": {
+   "files": 333,
+   "per_class": [
+    4,
+    37,
+    83,
+    209
+   ]
+  },
+  "report": {
+   "files": 290,
+   "per_class": [
+    8,
+    32,
+    77,
+    173
+   ]
+  }
+ },
+ "bear35": {
+  "train": {
+   "files": 1071,
+   "per_class": [
+    33,
+    225,
+    339,
+    474
+   ]
+  },
+  "select": {
+   "files": 316,
+   "per_class": [
+    6,
+    41,
+    60,
+    209
+   ]
+  },
+  "report": {
+   "files": 173,
+   "per_class": [
+    0,
+    0,
+    0,
+    173
+   ]
+  }
+ },
+ "imb35": {
+  "train": {
+   "files": 1297,
+   "per_class": [
+    33,
+    197,
+    339,
+    728
+   ]
+  },
+  "select": {
+   "files": 231,
+   "per_class": [
+    6,
+    37,
+    60,
+    128
+   ]
+  },
+  "report": {
+   "files": 32,
+   "per_class": [
+    0,
+    32,
+    0,
+    0
+   ]
+  }
+ },
+ "random_sp03": {
+  "train": {
+   "files": 1365,
+   "per_class": [
+    34,
+    233,
+    349,
+    749
+   ]
+  },
+  "select": {
+   "files": 195,
+   "per_class": [
+    5,
+    33,
+    50,
+    107
+   ]
+  },
+  "report": {
+   "files": 195,
+   "per_class": [
+    5,
+    33,
+    50,
+    107
+   ]
+  }
+ }
+}
