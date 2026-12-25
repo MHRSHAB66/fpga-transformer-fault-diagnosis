@@ -1,0 +1,1047 @@
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
+| Date         : Fri Dec 25 22:19:21 2026
+| Host         : mhrshab running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -delay_type min_max -report_unconstrained -check_timing_verbose -file D:/sp04_dsp/wt/tmp/vc3m120/post_route_timing_summary.rpt
+| Design       : design_1_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (108)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (27)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (108)
+--------------------------
+ There are 27 register/latch pins with no clock driven by root clock pin: design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/ap_CS_fsm_reg[23]/Q (HIGH)
+
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[0]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[10]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[11]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[12]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[13]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[14]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[15]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[16]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[17]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[18]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[19]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[1]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[20]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[21]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[22]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[23]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[24]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[2]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[3]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[4]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[5]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[6]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[7]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[8]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[9]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_rhs_reg[0]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_rhs_reg[4]/G
+
+ There are 27 register/latch pins with no clock driven by root clock pin: design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/ap_CS_fsm_reg[24]/Q (HIGH)
+
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[0]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[10]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[11]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[12]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[13]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[14]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[15]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[16]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[17]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[18]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[19]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[1]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[20]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[21]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[22]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[23]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[24]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[2]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[3]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[4]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[5]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[6]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[7]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[8]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[9]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_rhs_reg[0]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_rhs_reg[4]/G
+
+ There are 27 register/latch pins with no clock driven by root clock pin: design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/ap_CS_fsm_reg[26]/Q (HIGH)
+
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[0]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[10]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[11]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[12]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[13]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[14]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[15]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[16]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[17]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[18]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[19]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[1]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[20]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[21]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[22]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[23]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[24]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[2]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[3]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[4]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[5]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[6]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[7]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[8]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[9]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_rhs_reg[0]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_rhs_reg[4]/G
+
+ There are 27 register/latch pins with no clock driven by root clock pin: design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/ap_CS_fsm_reg[27]/Q (HIGH)
+
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[0]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[10]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[11]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[12]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[13]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[14]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[15]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[16]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[17]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[18]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[19]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[1]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[20]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[21]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[22]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[23]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[24]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[2]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[3]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[4]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[5]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[6]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[7]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[8]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[9]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_rhs_reg[0]/G
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_rhs_reg[4]/G
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (27)
+-------------------------------------------------
+ There are 27 pins that are not constrained for maximum delay. (HIGH)
+
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[0]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[10]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[11]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[12]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[13]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[14]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[15]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[16]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[17]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[18]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[19]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[1]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[20]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[21]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[22]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[23]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[24]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[2]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[3]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[4]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[5]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[6]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[7]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[8]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[9]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_rhs_reg[0]/D
+design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_rhs_reg[4]/D
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+     -2.700     -130.447                    248                74760        0.005        0.000                      0                74760        3.750        0.000                       0                 32008  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock       Waveform(ns)       Period(ns)      Frequency(MHz)
+-----       ------------       ----------      --------------
+clk_fpga_0  {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk_fpga_0         -2.700     -130.447                    248                74664        0.005        0.000                      0                74664        3.750        0.000                       0                 32008  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group         From Clock         To Clock               WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------         ----------         --------               -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+**async_default**  clk_fpga_0         clk_fpga_0               6.377        0.000                      0                   96        0.440        0.000                      0                   96  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)                      clk_fpga_0    
+(none)        clk_fpga_0    clk_fpga_0    
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)        clk_fpga_0                  
+(none)                      clk_fpga_0    
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_fpga_0
+  To Clock:  clk_fpga_0
+
+Setup :          248  Failing Endpoints,  Worst Slack       -2.700ns,  Total Violation     -130.447ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.005ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        3.750ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -2.700ns  (required time - arrival time)
+  Source:                 design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p[11]__1_i_79_psbram_2_replica/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[25]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        12.467ns  (logic 6.310ns (50.613%)  route 6.157ns (49.387%))
+  Logic Levels:           20  (CARRY4=14 LUT2=1 LUT6=5)
+  Clock Path Skew:        -0.141ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.748ns = ( 12.748 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.119ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       1.825     3.119    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/ap_clk
+    SLICE_X5Y19          FDRE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p[11]__1_i_79_psbram_2_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X5Y19          FDRE (Prop_fdre_C_Q)         0.456     3.575 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p[11]__1_i_79_psbram_2_replica/Q
+                         net (fo=35, routed)          0.931     4.506    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/DOBDO[3]_alias_repN
+    SLICE_X6Y18          LUT6 (Prop_lut6_I2_O)        0.124     4.630 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p[15]_i_34/O
+                         net (fo=2, routed)           0.869     5.500    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/ln_gm_cls_ln_q40_U/transformer_top_transformer_core_ln_gm_cls_ln_q40_rom_U/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[15]_i_29[0]
+    SLICE_X6Y19          LUT6 (Prop_lut6_I0_O)        0.124     5.624 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/ln_gm_cls_ln_q40_U/transformer_top_transformer_core_ln_gm_cls_ln_q40_rom_U/p[15]_i_38/O
+                         net (fo=1, routed)           0.000     5.624    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522_n_1627
+    SLICE_X6Y19          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     6.000 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[15]_i_29/CO[3]
+                         net (fo=1, routed)           0.000     6.000    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[15]_i_29_n_11
+    SLICE_X6Y20          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.117 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[16]_i_92/CO[3]
+                         net (fo=1, routed)           0.000     6.117    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[16]_i_92_n_11
+    SLICE_X6Y21          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.234 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[16]_i_88/CO[3]
+                         net (fo=1, routed)           0.000     6.234    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[16]_i_88_n_11
+    SLICE_X6Y22          CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     6.453 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[16]_i_85/O[0]
+                         net (fo=3, routed)           1.438     7.891    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[16]_i_85_n_18
+    SLICE_X12Y20         LUT6 (Prop_lut6_I1_O)        0.295     8.186 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p[16]_i_50/O
+                         net (fo=1, routed)           0.000     8.186    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p[16]_i_50_n_11
+    SLICE_X12Y20         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     8.719 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[16]_i_15/CO[3]
+                         net (fo=1, routed)           0.000     8.719    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[16]_i_15_n_11
+    SLICE_X12Y21         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     9.034 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[11]__1_i_30/O[3]
+                         net (fo=3, routed)           0.836     9.870    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[11]__1_i_30_n_15
+    SLICE_X14Y22         LUT6 (Prop_lut6_I3_O)        0.307    10.177 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p[11]__1_i_11_comp/O
+                         net (fo=2, routed)           0.725    10.902    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p[11]__1_i_11_n_11
+    SLICE_X15Y19         LUT6 (Prop_lut6_I0_O)        0.124    11.026 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p[11]__1_i_15/O
+                         net (fo=1, routed)           0.000    11.026    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p[11]__1_i_15_n_11
+    SLICE_X15Y19         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.576 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[11]__1_i_7/CO[3]
+                         net (fo=1, routed)           0.000    11.576    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[11]__1_i_7_n_11
+    SLICE_X15Y20         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    11.910 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[15]__1_i_7/O[1]
+                         net (fo=1, routed)           0.779    12.689    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[15]__1_i_7_n_17
+    SLICE_X14Y17         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.836    13.525 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[15]__1_i_2/CO[3]
+                         net (fo=1, routed)           0.000    13.525    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[15]__1_i_2_n_11
+    SLICE_X14Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.642 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[19]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    13.642    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[19]_i_2_n_11
+    SLICE_X14Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.759 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[23]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    13.759    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[23]_i_2_n_11
+    SLICE_X14Y20         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219    13.978 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[27]_i_2/O[0]
+                         net (fo=2, routed)           0.578    14.556    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/PCIN[40]
+    SLICE_X13Y18         LUT2 (Prop_lut2_I0_O)        0.295    14.851 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p[23]_i_3/O
+                         net (fo=1, routed)           0.000    14.851    design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p[23]_i_3_n_11
+    SLICE_X13Y18         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    15.252 r  design_1_i/transformer_top_0/inst/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    15.252    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[27]_0[0]
+    SLICE_X13Y19         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    15.586 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[27]_i_1/O[1]
+                         net (fo=1, routed)           0.000    15.586    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/P0_out[25]
+    SLICE_X13Y19         FDRE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[25]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       1.569    12.748    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/ap_clk
+    SLICE_X13Y19         FDRE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[25]/C
+                         clock pessimism              0.230    12.978    
+                         clock uncertainty           -0.154    12.824    
+    SLICE_X13Y19         FDRE (Setup_fdre_C_D)        0.062    12.886    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_layernorm_fu_2777/mul_33ns_29s_62_2_1_U395/transformer_top_mul_33ns_29s_62_2_1_Multiplier_7_U/p_reg[25]
+  -------------------------------------------------------------------
+                         required time                         12.886    
+                         arrival time                         -15.586    
+  -------------------------------------------------------------------
+                         slack                                 -2.700    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.005ns  (arrival time - required time)
+  Source:                 design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_dataflow_parent_loop_proc_fu_2603/dataflow_in_loop_VITIS_LOOP_522_4_U0/finish_token_U0/mul_10s_41ns_51_2_1_U409/transformer_top_mul_10s_41ns_51_2_1_Multiplier_9_U/p_reg[14]__0/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_dataflow_parent_loop_proc_fu_2603/dataflow_in_loop_VITIS_LOOP_522_4_U0/finish_token_U0/mul_ln278_3_reg_1283_reg[31]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.341ns  (logic 0.141ns (41.377%)  route 0.200ns (58.623%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.260ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.272ns
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.039ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       0.637     0.973    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_dataflow_parent_loop_proc_fu_2603/dataflow_in_loop_VITIS_LOOP_522_4_U0/finish_token_U0/mul_10s_41ns_51_2_1_U409/transformer_top_mul_10s_41ns_51_2_1_Multiplier_9_U/ap_clk
+    SLICE_X48Y144        FDRE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_dataflow_parent_loop_proc_fu_2603/dataflow_in_loop_VITIS_LOOP_522_4_U0/finish_token_U0/mul_10s_41ns_51_2_1_U409/transformer_top_mul_10s_41ns_51_2_1_Multiplier_9_U/p_reg[14]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X48Y144        FDRE (Prop_fdre_C_Q)         0.141     1.114 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_dataflow_parent_loop_proc_fu_2603/dataflow_in_loop_VITIS_LOOP_522_4_U0/finish_token_U0/mul_10s_41ns_51_2_1_U409/transformer_top_mul_10s_41ns_51_2_1_Multiplier_9_U/p_reg[14]__0/Q
+                         net (fo=1, routed)           0.200     1.314    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_dataflow_parent_loop_proc_fu_2603/dataflow_in_loop_VITIS_LOOP_522_4_U0/finish_token_U0/transformer_top_mul_10s_41ns_51_2_1_Multiplier_9_U/p_reg_5[31]
+    SLICE_X53Y143        FDRE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_dataflow_parent_loop_proc_fu_2603/dataflow_in_loop_VITIS_LOOP_522_4_U0/finish_token_U0/mul_ln278_3_reg_1283_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       0.906     1.272    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_dataflow_parent_loop_proc_fu_2603/dataflow_in_loop_VITIS_LOOP_522_4_U0/finish_token_U0/ap_clk
+    SLICE_X53Y143        FDRE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_dataflow_parent_loop_proc_fu_2603/dataflow_in_loop_VITIS_LOOP_522_4_U0/finish_token_U0/mul_ln278_3_reg_1283_reg[31]/C
+                         clock pessimism             -0.039     1.233    
+    SLICE_X53Y143        FDRE (Hold_fdre_C_D)         0.075     1.308    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_dataflow_parent_loop_proc_fu_2603/dataflow_in_loop_VITIS_LOOP_522_4_U0/finish_token_U0/mul_ln278_3_reg_1283_reg[31]
+  -------------------------------------------------------------------
+                         required time                         -1.308    
+                         arrival time                           1.314    
+  -------------------------------------------------------------------
+                         slack                                  0.005    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_fpga_0
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0] }
+
+Check Type        Corner  Lib Pin      Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period        n/a     DSP48E1/CLK  n/a            3.884         10.000      6.116      DSP48_X4Y9     design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_dataflow_parent_loop_proc_fu_2603/dataflow_in_loop_VITIS_LOOP_522_4_U0/df_attn_U0/grp_df_head_all_fu_739/df_head_1_U0/mac_muladd_10s_10s_20s_21_4_1_U87/transformer_top_mac_muladd_10s_10s_20s_21_4_1_DSP48_0_U/m_reg_reg/CLK
+Low Pulse Width   Slow    RAMD32/CLK   n/a            1.250         5.000       3.750      SLICE_X42Y36   design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_dataflow_parent_loop_proc_fu_2603/dataflow_in_loop_VITIS_LOOP_522_4_U0/df_attn_U0/q2_V_U/transformer_top_df_attn_q0_V_ram_U/ram_reg_0_7_0_0/DP/CLK
+High Pulse Width  Slow    RAMS32/CLK   n/a            1.250         5.000       3.750      SLICE_X58Y127  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_dataflow_parent_loop_proc_fu_2603/dataflow_in_loop_VITIS_LOOP_522_4_U0/finish_token_U0/res_V_U/transformer_top_finish_token_res_V_ram_U/ram_reg_0_31_4_4/SP/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  clk_fpga_0
+  To Clock:  clk_fpga_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        6.377ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.440ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             6.377ns  (required time - arrival time)
+  Source:                 design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.rst_wr_reg2_inst/arststages_ff_reg[1]/C
+                            (rising edge-triggered cell FDPE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/empty_fwft_fb_o_i_reg/PRE
+                            (recovery check against rising-edge clock clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        2.951ns  (logic 0.718ns (24.331%)  route 2.233ns (75.669%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.157ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.675ns = ( 12.675 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.947ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       1.653     2.947    design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.rst_wr_reg2_inst/dest_clk
+    SLICE_X35Y51         FDPE                                         r  design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.rst_wr_reg2_inst/arststages_ff_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X35Y51         FDPE (Prop_fdpe_C_Q)         0.419     3.366 f  design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.rst_wr_reg2_inst/arststages_ff_reg[1]/Q
+                         net (fo=2, routed)           0.838     4.204    design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/rst_wr_reg2
+    SLICE_X33Y52         LUT3 (Prop_lut3_I2_O)        0.299     4.503 f  design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/gpregsm1.curr_fwft_state[1]_i_2/O
+                         net (fo=33, routed)          1.395     5.898    design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_reg_0
+    SLICE_X36Y48         FDPE                                         f  design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/empty_fwft_fb_o_i_reg/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       1.496    12.675    design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/clk
+    SLICE_X36Y48         FDPE                                         r  design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/empty_fwft_fb_o_i_reg/C
+                         clock pessimism              0.115    12.790    
+                         clock uncertainty           -0.154    12.636    
+    SLICE_X36Y48         FDPE (Recov_fdpe_C_PRE)     -0.361    12.275    design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/empty_fwft_fb_o_i_reg
+  -------------------------------------------------------------------
+                         required time                         12.275    
+                         arrival time                          -5.898    
+  -------------------------------------------------------------------
+                         slack                                  6.377    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.440ns  (arrival time - required time)
+  Source:                 design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.gcc_rst.sckt_wr_rst_cc_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_reg/CLR
+                            (removal check against rising-edge clock clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.621ns  (logic 0.226ns (36.408%)  route 0.395ns (63.592%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.272ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.197ns
+    Source Clock Delay      (SCD):    0.895ns
+    Clock Pessimism Removal (CPR):    0.030ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       0.559     0.895    design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/clk
+    SLICE_X33Y52         FDRE                                         r  design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.gcc_rst.sckt_wr_rst_cc_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X33Y52         FDRE (Prop_fdre_C_Q)         0.128     1.023 f  design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.gcc_rst.sckt_wr_rst_cc_reg[1]/Q
+                         net (fo=1, routed)           0.086     1.108    design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/sckt_wr_rst_cc[1]
+    SLICE_X33Y52         LUT3 (Prop_lut3_I0_O)        0.098     1.206 f  design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/gpregsm1.curr_fwft_state[1]_i_2/O
+                         net (fo=33, routed)          0.309     1.515    design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_reg_0
+    SLICE_X33Y49         FDCE                                         f  design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_reg/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       0.831     1.197    design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/clk
+    SLICE_X33Y49         FDCE                                         r  design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_reg/C
+                         clock pessimism             -0.030     1.167    
+    SLICE_X33Y49         FDCE (Remov_fdce_C_CLR)     -0.092     1.075    design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_reg
+  -------------------------------------------------------------------
+                         required time                         -1.075    
+                         arrival time                           1.515    
+  -------------------------------------------------------------------
+                         slack                                  0.440    
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  clk_fpga_0
+
+Max Delay             1 Endpoint
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 design_1_i/processing_system7_0/inst/PS7_i/FCLKRESETN[0]
+                            (internal pin)
+  Destination:            design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        2.639ns  (logic 0.124ns (4.700%)  route 2.515ns (95.300%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    PS7_X0Y0             PS7                          0.000     0.000 f  design_1_i/processing_system7_0/inst/PS7_i/FCLKRESETN[0]
+                         net (fo=1, routed)           2.209     2.209    design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/ext_reset_in
+    SLICE_X50Y112        LUT1 (Prop_lut1_I0_O)        0.124     2.333 r  design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to_i_1/O
+                         net (fo=1, routed)           0.306     2.639    design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/exr_d1
+    SLICE_X50Y113        FDRE                                         r  design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     1.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     1.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       1.635     2.814    design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/slowest_sync_clk
+    SLICE_X50Y113        FDRE                                         r  design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 design_1_i/processing_system7_0/inst/PS7_i/FCLKRESETN[0]
+                            (internal pin)
+  Destination:            design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        1.055ns  (logic 0.045ns (4.267%)  route 1.010ns (95.733%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    PS7_X0Y0             PS7                          0.000     0.000 f  design_1_i/processing_system7_0/inst/PS7_i/FCLKRESETN[0]
+                         net (fo=1, routed)           0.898     0.898    design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/ext_reset_in
+    SLICE_X50Y112        LUT1 (Prop_lut1_I0_O)        0.045     0.943 r  design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to_i_1/O
+                         net (fo=1, routed)           0.112     1.055    design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/exr_d1
+    SLICE_X50Y113        FDRE                                         r  design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       0.901     1.267    design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/slowest_sync_clk
+    SLICE_X50Y113        FDRE                                         r  design_1_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  clk_fpga_0
+  To Clock:  clk_fpga_0
+
+Max Delay             8 Endpoints
+Min Delay             8 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 design_1_i/rst_ps7_0_100M/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.rst_wr_reg2_inst/arststages_ff_reg[0]/PRE
+                            (recovery check against rising-edge clock clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        6.770ns  (logic 0.636ns (9.395%)  route 6.134ns (90.605%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Path Skew:        -0.534ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.658ns
+    Source Clock Delay      (SCD):    3.192ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       1.898     3.192    design_1_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X54Y113        FDRE                                         r  design_1_i/rst_ps7_0_100M/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y113        FDRE (Prop_fdre_C_Q)         0.518     3.710 r  design_1_i/rst_ps7_0_100M/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=133, routed)         4.982     8.692    design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/aresetn
+    SLICE_X33Y52         LUT1 (Prop_lut1_I0_O)        0.118     8.810 f  design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/S_AXI_AREADY_I_i_1/O
+                         net (fo=190, routed)         1.151     9.962    design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.rst_wr_reg2_inst/src_arst
+    SLICE_X42Y55         FDPE                                         f  design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.rst_wr_reg2_inst/arststages_ff_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     1.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     1.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       1.479     2.658    design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.rst_wr_reg2_inst/dest_clk
+    SLICE_X42Y55         FDPE                                         r  design_1_i/axi_mem_interconnect/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.rst_wr_reg2_inst/arststages_ff_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 design_1_i/rst_ps7_0_100M/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/axi_dma_0/U0/I_RST_MODULE/REG_HRD_RST_OUT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.565ns  (logic 0.164ns (29.043%)  route 0.401ns (70.957%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.280ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.270ns
+    Source Clock Delay      (SCD):    0.990ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       0.654     0.990    design_1_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X54Y113        FDRE                                         r  design_1_i/rst_ps7_0_100M/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y113        FDRE (Prop_fdre_C_Q)         0.164     1.154 r  design_1_i/rst_ps7_0_100M/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=133, routed)         0.401     1.555    design_1_i/axi_dma_0/U0/I_RST_MODULE/REG_HRD_RST_OUT/axi_resetn
+    SLICE_X50Y111        FDRE                                         r  design_1_i/axi_dma_0/U0/I_RST_MODULE/REG_HRD_RST_OUT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       0.904     1.270    design_1_i/axi_dma_0/U0/I_RST_MODULE/REG_HRD_RST_OUT/s_axi_lite_aclk
+    SLICE_X50Y111        FDRE                                         r  design_1_i/axi_dma_0/U0/I_RST_MODULE/REG_HRD_RST_OUT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  clk_fpga_0
+  To Clock:  
+
+Max Delay            27 Endpoints
+Min Delay            27 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/ap_CS_fsm_reg[27]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[14]/D
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        3.247ns  (logic 0.580ns (17.863%)  route 2.667ns (82.137%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       1.664     2.958    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/ap_clk
+    SLICE_X39Y36         FDRE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/ap_CS_fsm_reg[27]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X39Y36         FDRE (Prop_fdre_C_Q)         0.456     3.414 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/ap_CS_fsm_reg[27]/Q
+                         net (fo=37, routed)          1.647     5.061    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_linear_fixed_lut_32_16_s_fu_2789/grp_mul_s64_shift_add_fu_5936_lhs_reg[0][5]
+    SLICE_X29Y34         LUT4 (Prop_lut4_I1_O)        0.124     5.185 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_linear_fixed_lut_32_16_s_fu_2789/grp_mul_s64_shift_add_fu_5936_lhs_reg[14]_i_1/O
+                         net (fo=1, routed)           1.020     6.205    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_linear_fixed_lut_32_16_s_fu_2789_n_109
+    SLICE_X32Y34         LDCE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_linear_fixed_lut_32_16_s_fu_2789/add_ln534_reg_566_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[0]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.272ns  (logic 0.186ns (68.463%)  route 0.086ns (31.537%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       0.583     0.919    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_linear_fixed_lut_32_16_s_fu_2789/ap_clk
+    SLICE_X28Y31         FDRE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_linear_fixed_lut_32_16_s_fu_2789/add_ln534_reg_566_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y31         FDRE (Prop_fdre_C_Q)         0.141     1.059 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_linear_fixed_lut_32_16_s_fu_2789/add_ln534_reg_566_reg[0]/Q
+                         net (fo=1, routed)           0.086     1.145    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_linear_fixed_lut_32_16_s_fu_2789/grp_linear_fixed_lut_32_16_s_fu_2789_grp_mul_s64_shift_add_fu_5936_p_din1[0]
+    SLICE_X29Y31         LUT4 (Prop_lut4_I0_O)        0.045     1.190 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_linear_fixed_lut_32_16_s_fu_2789/grp_mul_s64_shift_add_fu_5936_lhs_reg[0]_i_1/O
+                         net (fo=1, routed)           0.000     1.190    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_linear_fixed_lut_32_16_s_fu_2789_n_123
+    SLICE_X29Y31         LDCE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  clk_fpga_0
+
+Max Delay            38 Endpoints
+Min Delay            38 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[0]/G
+                            (positive level-sensitive latch)
+  Destination:            design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[23]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        4.602ns  (logic 2.286ns (49.671%)  route 2.316ns (50.329%))
+  Logic Levels:           9  (CARRY4=6 LDCE=1 LUT1=1 LUT5=1)
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y31         LDCE                         0.000     0.000 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[0]/G
+    SLICE_X29Y31         LDCE (EnToQ_ldce_G_Q)        0.559     0.559 f  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[0]/Q
+                         net (fo=2, routed)           0.800     1.359    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/negative_reg_188_reg[0]_0[0]
+    SLICE_X31Y31         LUT1 (Prop_lut1_I0_O)        0.124     1.483 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81[4]_i_3/O
+                         net (fo=1, routed)           0.562     2.046    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81[4]_i_3_n_11
+    SLICE_X32Y30         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     2.641 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[4]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     2.641    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[4]_i_2_n_11
+    SLICE_X32Y31         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     2.758 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[8]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     2.758    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[8]_i_2_n_11
+    SLICE_X32Y32         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     2.875 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[12]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     2.875    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[12]_i_2_n_11
+    SLICE_X32Y33         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     2.992 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[16]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     2.992    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[16]_i_2_n_11
+    SLICE_X32Y34         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     3.109 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[20]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     3.109    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[20]_i_2_n_11
+    SLICE_X32Y35         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     3.348 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[23]_i_2/O[2]
+                         net (fo=1, routed)           0.954     4.301    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/sub_ln158_fu_102_p2[23]
+    SLICE_X33Y37         LUT5 (Prop_lut5_I2_O)        0.301     4.602 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81[23]_i_1/O
+                         net (fo=1, routed)           0.000     4.602    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81[23]_i_1_n_11
+    SLICE_X33Y37         FDRE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[23]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     1.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     1.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       1.491     2.670    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/ap_clk
+    SLICE_X33Y37         FDRE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[23]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[23]/G
+                            (positive level-sensitive latch)
+  Destination:            design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[23]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.345ns  (logic 0.223ns (64.728%)  route 0.122ns (35.272%))
+  Logic Levels:           2  (LDCE=1 LUT5=1)
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y35         LDCE                         0.000     0.000 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[23]/G
+    SLICE_X32Y35         LDCE (EnToQ_ldce_G_Q)        0.178     0.178 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936_lhs_reg[23]/Q
+                         net (fo=2, routed)           0.122     0.300    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/negative_reg_188_reg[0]_0[23]
+    SLICE_X33Y37         LUT5 (Prop_lut5_I4_O)        0.045     0.345 r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81[23]_i_1/O
+                         net (fo=1, routed)           0.000     0.345    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81[23]_i_1_n_11
+    SLICE_X33Y37         FDRE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[23]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32022, routed)       0.826     1.192    design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/ap_clk
+    SLICE_X33Y37         FDRE                                         r  design_1_i/transformer_top_0/inst/grp_transformer_core_fu_522/grp_mul_s64_shift_add_fu_5936/a_1_reg_81_reg[23]/C
+
+
+
+
+
