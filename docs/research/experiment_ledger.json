@@ -441,6 +441,24 @@
    "outcome": "Validation (test split never loaded), balanced accuracy. Clean, 3 seeds: CNN 99.99+-0.01, GBDT-spec 99.97, GBDT-spec_amp 99.98, LR-spec_amp 99.93 (1 run), T2 99.76+-0.09, T3b 99.34+-0.15, T1 98.15+-0.39 (paired vs T1: CNN +1.98 pp [0.97, 3.51]); 60-epoch budget does not help T1. Noise, matched noise-augmented training, 0 dB: GBDT-spec_amp 96.9, CNN 96.4, LR-spec_amp 94.0, T3b 92.9, T1 85.4; clean-trained amplitude-aware Transformers degrade most gracefully (T3a 90.5 at 0 dB); clean LR misses faults under noise (fault recall 37-40 % at 0 dB). Gain: T1/CNN/spectral-only invariant by construction; T2 GRS 0.961 worst 68.7; T3b (per-channel gain aug, chosen by pre-declared GRS rule) GRS 0.992 worst 94.3 at -0.4 pp clean; LR-spec_amp GRS 0.999 worst 98.5. Unseen severity/speed (1 seed): T1 worst on sev_max_nmid 77.7 and speed_mid 96.0; sev_mid T1 93.0 / T3b 92.2 vs others >99; on sev_max_nmid T2/T3b best accuracy/macro-F1 but balanced accuracy tied 91-92.6 with CNN/LR/GBDT-spec; GBDT-spec_amp 85.1 (imbalance recall 41 %). Data efficiency at 5 % files: LR 94.6, CNN 90.7, GBDT 87.8, T2 82.0, T1 73.6. Hardware (analytic except T1 measured): T1 6.36 M MAC + exp/LN/GELU, 14.95 ms on board; CNN 0.88 M MAC ReLU only; FFT+LR ~25 k mult + 136 log; GBDT 400 trees / 24,400 nodes ~293 KB. Conclusion: on MAFAULDA the Transformer is not necessary; a small CNN is the stronger accuracy/cost candidate (estimate). 126/126 jobs, all sanity checks PASS (SP02 checkpoints reproduced).",
    "limitations": "Multi-seed only for E1 and E5 (5-25 %); E4, E7, noise-aug and T3a/T3c single seed. Validation used for neural checkpoint selection and reporting. 5 Normal validation files. No architecture search for any family (Transformer kept deployed configuration; CNN designed once). Synthetic white noise and multiplicative gain only; one rig. Hardware for non-T1 models analytic. GPU timings with shared GPUs. Test split not evaluated (protocol draft awaits approval).",
    "next_action": "Owner approval of the frozen final-test protocol (final_test_protocol_DRAFT.json -> status frozen) then one locked test run; quantized CNN on the Z-7020 with measured resources/latency; multi-seed E4 and noise-aug; equal-budget architecture search; second dataset or lab data."
+  },
+  {
+   "id": "SP03F",
+   "hypothesis": "The SP03 CNN-over-Transformer result is correct and the comparison is fair; self-attention gives a measurable advantage under some conditions.",
+   "status": "interim: Phase A audit complete (local, no training); Phases B-G pending approval",
+   "depends_on": [
+    "SP01",
+    "SP02",
+    "SP03"
+   ],
+   "command": "python -m tools.research.sp03f_audit all; python -m tools.research.sp03f_audit hashes; python -m tools.research.sp03f_reeval",
+   "outputs": [
+    "artifacts/research/SP03_FOLLOWUP/",
+    "docs/reports/sp03_followup_attention_audit.md",
+    "docs/reports/sp03_followup_attention_audit_summary.md"
+   ],
+   "outcome": "No leakage or evaluation error: recording-disjoint splits, 1,951 unique raw SHA-256, 150/150 metrics recompute, 5 checkpoints reproduce 100% of stored predictions from independently rebuilt tokens, controls at chance. Protocol issues: 195/195 validation recordings have a same-setup training sibling (median 1.0 Hz); recording-level vote 100% for T1 and CNN; T1 underfits (train acc 98.4%); selection on reported set; 5 Normal val recordings; bearing 35 g holdout confounded with imbalance mass.",
+   "detail_ledger": "artifacts/research/SP03_FOLLOWUP/experiment_ledger.json"
   }
  ],
  "conditional_branches": {

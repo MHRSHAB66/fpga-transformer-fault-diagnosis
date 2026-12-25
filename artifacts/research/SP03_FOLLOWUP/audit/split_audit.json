@@ -1,0 +1,91 @@
+{
+ "checks": {
+  "recording_disjoint": true,
+  "no_duplicate_paths": true,
+  "label_matches_folder": true,
+  "cache_meta": {
+   "classical": {
+    "split_matches": true,
+    "labels_match": true,
+    "test_files_absent": true,
+    "all_244_windows": true
+   },
+   "r1": {
+    "split_matches": true,
+    "labels_match": true,
+    "test_files_absent": true,
+    "all_244_windows": true
+   },
+   "r2": {
+    "split_matches": true,
+    "labels_match": true,
+    "test_files_absent": true,
+    "all_244_windows": true
+   },
+   "r2b": {
+    "split_matches": true,
+    "labels_match": true,
+    "test_files_absent": true,
+    "all_244_windows": true
+   },
+   "r2c": {
+    "split_matches": true,
+    "labels_match": true,
+    "test_files_absent": true,
+    "all_244_windows": true
+   },
+   "r3a": {
+    "split_matches": true,
+    "labels_match": true,
+    "test_files_absent": true,
+    "all_244_windows": true
+   },
+   "r3b": {
+    "split_matches": true,
+    "labels_match": true,
+    "test_files_absent": true,
+    "all_244_windows": true
+   }
+  },
+  "cache_meta_all_ok": true
+ },
+ "composition": {
+  "train": {
+   "bearing_fault": 749,
+   "misalignment": 349,
+   "normal": 34,
+   "imbalance": 233
+  },
+  "val": {
+   "imbalance": 33,
+   "bearing_fault": 107,
+   "normal": 5,
+   "misalignment": 50
+  },
+  "test": {
+   "bearing_fault": 215,
+   "imbalance": 67,
+   "misalignment": 99,
+   "normal": 10
+  }
+ },
+ "setups_per_split": {
+  "train": 42,
+  "val": 41,
+  "test": 42
+ },
+ "condition_overlap": {
+  "val_recordings": 195,
+  "val_with_same_setup_in_train": 195,
+  "setups_total": 42,
+  "nearest_speed_gap_hz": {
+   "median": 1.0239999999999938,
+   "p90": 1.6383999999999972,
+   "max": 2.662399999999998
+  }
+ },
+ "notes": [
+  "The split is stratified by the 4-class label only (sklearn train_test_split, seed 42), not by fault setup or speed.",
+  "A 'setup' is the folder path without the file name, e.g. imbalance/20g or underhang/outer_race/35g; recordings of one setup differ only in rotation speed."
+ ]
+}

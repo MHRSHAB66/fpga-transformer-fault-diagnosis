@@ -1,0 +1,132 @@
+{
+ "N1": {
+  "n": 3,
+  "train_acc_last_mean": 0.999292419784223,
+  "best_epoch": [
+   32,
+   23,
+   35
+  ],
+  "stop": [
+   "patience",
+   "patience",
+   "patience"
+  ],
+  "selection_optimism_f1_mean": 0.0006932965755772255
+ },
+ "N1+noise": {
+  "n": 1,
+  "train_acc_last_mean": 0.998255569567045,
+  "best_epoch": [
+   33
+  ],
+  "stop": [
+   "patience"
+  ],
+  "selection_optimism_f1_mean": 0.002655743024253976
+ },
+ "N2": {
+  "n": 3,
+  "train_acc_last_mean": 0.647218719349867,
+  "best_epoch": [
+   18,
+   3,
+   4
+  ],
+  "stop": [
+   "patience",
+   "patience",
+   "patience"
+  ],
+  "selection_optimism_f1_mean": 0.01349987618692424
+ },
+ "T1": {
+  "n": 3,
+  "train_acc_last_mean": 0.9838437518765387,
+  "best_epoch": [
+   38,
+   29,
+   36
+  ],
+  "stop": [
+   "patience",
+   "patience",
+   "patience"
+  ],
+  "selection_optimism_f1_mean": 0.01366757392662806
+ },
+ "T1+noise": {
+  "n": 1,
+  "train_acc_last_mean": 0.9752356932684801,
+  "best_epoch": [
+   17
+  ],
+  "stop": [
+   "patience"
+  ],
+  "selection_optimism_f1_mean": 0.01956879483072782
+ },
+ "T2": {
+  "n": 3,
+  "train_acc_last_mean": 0.9957565203466844,
+  "best_epoch": [
+   57,
+   22,
+   15
+  ],
+  "stop": [
+   "budget",
+   "patience",
+   "patience"
+  ],
+  "selection_optimism_f1_mean": 0.002084213661814327
+ },
+ "T3a": {
+  "n": 1,
+  "train_acc_last_mean": 0.9960817870653936,
+  "best_epoch": [
+   34
+  ],
+  "stop": [
+   "patience"
+  ],
+  "selection_optimism_f1_mean": 0.002909496799783362
+ },
+ "T3b": {
+  "n": 3,
+  "train_acc_last_mean": 0.9891440981604916,
+  "best_epoch": [
+   20,
+   48,
+   33
+  ],
+  "stop": [
+   "patience",
+   "budget",
+   "patience"
+  ],
+  "selection_optimism_f1_mean": 0.011756128294061955
+ },
+ "T3b+noise": {
+  "n": 1,
+  "train_acc_last_mean": 0.9830571068275986,
+  "best_epoch": [
+   17
+  ],
+  "stop": [
+   "patience"
+  ],
+  "selection_optimism_f1_mean": 0.014986829059470463
+ },
+ "T3c": {
+  "n": 1,
+  "train_acc_last_mean": 0.9957034768510178,
+  "best_epoch": [
+   26
+  ],
+  "stop": [
+   "patience"
+  ],
+  "selection_optimism_f1_mean": 0.0033366055368990732
+ }
+}
