@@ -122,3 +122,21 @@ or a bibliographic record was seen; those entries carry no methodological claims
 ### Other MaFaulDa results seen (search snippets only; protocols unknown)
 - Souza et al. 2021 PdM-CNN (FFT + 1D-CNN) 99.58% (as quoted in T4PdM).
 - Marins et al. 2017 SBM + RF 98.5%; Nath 2021 GRU 98.3% (as quoted in T4PdM).
+
+### Souza, Nascimento, Miranda, Silva, Lepikson (2021) "Deep learning for diagnosis and classification of faults in industrial rotating machinery", Computers & Industrial Engineering 153, 107060 — record level
+- PdM-CNN: FFT + 1D-CNN; MaFaulDa and CWRU; 99.58% on MaFaulDa (as quoted by T4PdM). One sensor
+  set. Split protocol not verified (full text not read); DOI to verify.
+
+### Nie, Nguyen, Sinthong, Kalagnanam (2023) "A time series is worth 64 words: long-term forecasting with Transformers" (PatchTST), ICLR 2023 — abstract level
+- arXiv:2211.14730. Patching sub-series into tokens keeps local semantics and cuts attention cost
+  quadratically; channel independence. Supports the stem / patch-tokenization arm (H1) of our
+  study: Transformers in time series work best when tokens already carry local structure.
+
+### Limited-data evidence (search level; not read in full)
+- FaultFormer (arXiv:2312.02380): Transformers without pretraining do poorly in low-data settings,
+  attributed to missing inductive bias; self-supervised pretraining narrows the gap.
+- arXiv:2509.11053 (advanced CNN under limited data): a Siamese ViT overfits to near-random
+  validation accuracy at about 20 samples per class.
+- No Transformer-on-FPGA machinery fault-diagnosis implementation was found. BearingPGA-Net
+  (arXiv:2307.16363, CNN) and a 1D depthwise-separable CNN (Sensors 2024, PMC11644920) are the
+  FPGA deployments found.

@@ -1,0 +1,152 @@
+{
+ "job": {
+  "id": "S2_T6_random_p2_s0",
+  "model": "T:d=32,h=4,ff=64,L=1,embed=conv7",
+  "protocol": "random_p2",
+  "seed": 0,
+  "cost": 3
+ },
+ "recipe": {
+  "opt": "adamw",
+  "lr": 0.001,
+  "wd": 0.05,
+  "batch": 128,
+  "sched": "cosine",
+  "warmup": 2,
+  "epochs": 40,
+  "epoch_windows": 65536,
+  "patience": null,
+  "clip": 1.0
+ },
+ "params": 11028,
+ "L": 256,
+ "best_epoch": 30,
+ "best_sel_macro_f1": 0.9915664448266521,
+ "epochs_run": 40,
+ "train_files": 1162,
+ "select_files": 203,
+ "report_files": 195,
+ "train_windows": 283528,
+ "device": "Tesla T4",
+ "torch": "2.11.0+cu130",
+ "sel": {
+  "accuracy": 0.9942461439069692,
+  "balanced_accuracy": 0.9952498870765204,
+  "macro_f1": 0.9918985923556177,
+  "recall": [
+   1.0,
+   0.9898746383799422,
+   0.9971626733921816,
+   0.9939622365339579
+  ],
+  "precision": [
+   0.976,
+   0.9859526954016088,
+   0.9955149893776064,
+   0.9970268683012773
+  ],
+  "normal_recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "fault_recall": 0.9993790362642822,
+  "missed_fault_rate": 0.0006209637357178341,
+  "classes_present": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "confusion": [
+   [
+    1220,
+    0,
+    0,
+    0
+   ],
+   [
+    20,
+    8212,
+    2,
+    62
+   ],
+   [
+    3,
+    14,
+    12652,
+    19
+   ],
+   [
+    7,
+    103,
+    55,
+    27163
+   ]
+  ],
+  "windows": 49532,
+  "recordings": 203,
+  "worst_recording_acc": 0.7540983606557377,
+  "recordings_below_90pct": 4,
+  "vote_balanced_accuracy": 1.0,
+  "vote_errors": 0
+ },
+ "report": {
+  "accuracy": 0.9983396385035729,
+  "balanced_accuracy": 0.9971503509895957,
+  "macro_f1": 0.9967128456984823,
+  "recall": [
+   0.9918032786885246,
+   0.9992548435171386,
+   0.9999180327868853,
+   0.9976252489658343
+  ],
+  "precision": [
+   0.9918032786885246,
+   0.9967789890981169,
+   0.9965689077689731,
+   0.9999616078627097
+  ],
+  "normal_recall": 0.9918032786885246,
+  "false_alarm_rate": 0.00819672131147541,
+  "fault_recall": 0.9997842968075927,
+  "missed_fault_rate": 0.00021570319240724764,
+  "classes_present": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "confusion": [
+   [
+    1210,
+    5,
+    4,
+    1
+   ],
+   [
+    5,
+    8046,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    12199,
+    0
+   ],
+   [
+    4,
+    21,
+    37,
+    26046
+   ]
+  ],
+  "windows": 47580,
+  "recordings": 195,
+  "worst_recording_acc": 0.9016393442622951,
+  "recordings_below_90pct": 0,
+  "vote_balanced_accuracy": 1.0,
+  "vote_errors": 0
+ },
+ "train_seconds": 242.32242465019226,
+ "total_seconds": 242.32242679595947
+}

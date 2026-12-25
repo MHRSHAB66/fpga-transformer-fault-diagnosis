@@ -3,33 +3,70 @@
  "registered": "2026-12-25, before any S1-S9 result existed",
  "approved_by_owner": "2026-12-25 (corrected protocol and S1-S9 budget)",
  "amendment_rule": "Any change after a result is seen is recorded below under 'amendments' with date and reason; results obtained before an amendment stay reported.",
-
  "data": {
   "pool": "the 1,560 original train+validation recordings; the 391 original test recordings are never loaded",
   "input": "all 8 channels; per-window per-channel z-score (population std, std < 1e-8 -> divide by 1, as src normalize_windows_array); mean aggregation by factor (default 4); windows aligned at multiples of the stride from sample 0",
-  "default_window": 1024, "default_factor": 4,
-  "train_stride": "min(W, 1024)", "eval_stride": "W (non-overlapping)",
+  "default_window": 1024,
+  "default_factor": 4,
+  "train_stride": "min(W, 1024)",
+  "eval_stride": "W (non-overlapping)",
   "cache": "file-normalized float16 signal ((x - file mean) / file std); the per-window z-score is invariant to that affine map, so tokens equal the project pipeline up to float16 rounding (parity measured in S1 and reported)"
  },
-
  "protocols": {
-  "random_p2": {"role": "secondary (interpolation benchmark)", "train": "original train minus selection carve", "select": "15% of the original training recordings of every fault setup (at least 1), seed 20261225", "report": "original validation (195 recordings)"},
-  "speed_mid": {"role": "primary", "rule": "tools/research/sp03_benchmark.gen_assign: report 37-47 Hz, select 22-27 Hz, all classes"},
-  "sev_mid": {"role": "primary", "rule": "gen_assign: report = middle severity level per fault type, select = adjacent level; Normal 37-47 Hz report, 22-27 Hz select"},
-  "sev_max_nmid": {"role": "primary", "rule": "gen_assign: report = highest level (imbalance 35 g, h-mis 2.0 mm, v-mis 1.90 mm, bearing 35 g), select = next level; Normal 37-47 Hz report, 22-27 Hz select"},
-  "bear35": {"role": "confound variant A", "report": "all bearing recordings with 35 g added mass", "select": "bearing 20 g + 15% carve of every non-bearing setup", "train": "the rest, imbalance 35 g INCLUDED", "metric": "bearing recall on the report set and where the errors go"},
-  "imb35": {"role": "confound variant B", "report": "imbalance 35 g recordings", "select": "imbalance 30 g + 15% carve of every non-imbalance setup", "train": "the rest, bearing 35 g INCLUDED", "metric": "imbalance recall on the report set and where the errors go"},
-  "random_sp03": {"role": "reproduction only", "note": "SP03 protocol (select = report = original validation); used only for harness parity"}
+  "random_p2": {
+   "role": "secondary (interpolation benchmark)",
+   "train": "original train minus selection carve",
+   "select": "15% of the original training recordings of every fault setup (at least 1), seed 20261225",
+   "report": "original validation (195 recordings)"
+  },
+  "speed_mid": {
+   "role": "primary",
+   "rule": "tools/research/sp03_benchmark.gen_assign: report 37-47 Hz, select 22-27 Hz, all classes"
+  },
+  "sev_mid": {
+   "role": "primary",
+   "rule": "gen_assign: report = middle severity level per fault type, select = adjacent level; Normal 37-47 Hz report, 22-27 Hz select"
+  },
+  "sev_max_nmid": {
+   "role": "primary",
+   "rule": "gen_assign: report = highest level (imbalance 35 g, h-mis 2.0 mm, v-mis 1.90 mm, bearing 35 g), select = next level; Normal 37-47 Hz report, 22-27 Hz select"
+  },
+  "bear35": {
+   "role": "confound variant A",
+   "report": "all bearing recordings with 35 g added mass",
+   "select": "bearing 20 g + 15% carve of every non-bearing setup",
+   "train": "the rest, imbalance 35 g INCLUDED",
+   "metric": "bearing recall on the report set and where the errors go"
+  },
+  "imb35": {
+   "role": "confound variant B",
+   "report": "imbalance 35 g recordings",
+   "select": "imbalance 30 g + 15% carve of every non-imbalance setup",
+   "train": "the rest, bearing 35 g INCLUDED",
+   "metric": "imbalance recall on the report set and where the errors go"
+  },
+  "random_sp03": {
+   "role": "reproduction only",
+   "note": "SP03 protocol (select = report = original validation); used only for harness parity"
+  }
  },
-
  "metrics": {
   "primary": "window-level balanced accuracy on the report set (held-out class recall for bear35 / imb35)",
   "generalization_score": "GEN = mean primary metric over speed_mid, sev_mid, sev_max_nmid",
-  "secondary": ["macro-F1", "accuracy", "per-class precision/recall", "Normal recall", "false-alarm rate (Normal windows called a fault)", "fault recall", "missed-fault rate", "per-recording accuracy, worst recording", "per-recording majority-vote balanced accuracy"],
+  "secondary": [
+   "macro-F1",
+   "accuracy",
+   "per-class precision/recall",
+   "Normal recall",
+   "false-alarm rate (Normal windows called a fault)",
+   "fault recall",
+   "missed-fault rate",
+   "per-recording accuracy, worst recording",
+   "per-recording majority-vote balanced accuracy"
+  ],
   "uncertainty": "mean +- sd over 3 seeds; pairwise differences with a 95% CI from a class-stratified recording bootstrap (2,000 resamples) applied jointly to all seeds' predictions (seed-mean of the difference)",
   "decision_rule": "a model difference is called 'measured' only if the 95% CI of the paired difference excludes 0, and 'meaningful' if additionally |difference| >= 1 pp"
  },
-
  "selection": {
   "checkpoint": "epoch with the highest selection-set macro-F1 (first maximum), evaluated every epoch on a deterministic subsample of at most 40,000 selection windows",
   "never": "report sets are never used for checkpoint, hyperparameter, architecture or window choices",
@@ -38,28 +75,37 @@
   "window_length": "D1 confirmation length W* per model = highest mean selection-set macro-F1 over the D1 protocols",
   "no_family_elimination": "every family (Transformer, CNN, hybrid, MLP) is carried to the robustness, generalization and data-efficiency stages regardless of the random_p2 result"
  },
-
  "recipes": {
   "R0": "SP03: Adam lr 1e-3 constant, batch 64, full-pass epochs, max 60, patience 12, no weight decay, no clipping",
   "R1": "AdamW lr 1e-3, weight decay 0.05, batch 128, linear warm-up 2 epochs then cosine to 1% of the peak, 40 epochs of 65,536 training windows, gradient clipping 1.0, mixed precision, no early stopping",
   "R1_long": "R1 with 120 epochs",
   "S3_grid": "per family, 6 configurations lr {5e-4, 1e-3, 2e-3} x weight decay {0.01, 0.1} at 40 epochs, then the best configuration at 120 epochs: 7 configurations for every family (equal budget)",
-  "families_tuned": ["T1 architecture (deployed)", "best Transformer from S2", "best CNN from S2", "best hybrid from S2", "M1 token-wise MLP"],
+  "families_tuned": [
+   "T1 architecture (deployed)",
+   "best Transformer from S2",
+   "best CNN from S2",
+   "best hybrid from S2",
+   "M1 token-wise MLP"
+  ],
   "dropout": 0.1,
   "class_weights": "n / (4 n_k) on the training windows (as SP03)"
  },
-
  "models": {
-  "T1": "T:d=32,h=4,ff=64,L=1", "T2": "T:d=32,h=4,ff=64,L=2", "T3": "T:d=64,h=4,ff=128,L=1",
-  "T4": "T:d=32,h=4,ff=64,L=4", "T6": "T:d=32,h=4,ff=64,L=1,embed=conv7",
+  "T1": "T:d=32,h=4,ff=64,L=1",
+  "T2": "T:d=32,h=4,ff=64,L=2",
+  "T3": "T:d=64,h=4,ff=128,L=1",
+  "T4": "T:d=32,h=4,ff=64,L=4",
+  "T6": "T:d=32,h=4,ff=64,L=1,embed=conv7",
   "T5": "T:d=32,h=4,ff=64,L=1,amp=8 + per-channel gain augmentation (SP03 T3b); different input information",
-  "H1": "T:d=32,h=4,ff=64,L=1,embed=stem", "H2": "CNNATT:N1",
-  "C1": "CNN:N1", "C2": "CNN:w=32,64,64", "C3": "DCNN:c=32,n=6",
+  "H1": "T:d=32,h=4,ff=64,L=1,embed=stem",
+  "H2": "CNNATT:N1",
+  "C1": "CNN:N1",
+  "C2": "CNN:w=32,64,64",
+  "C3": "DCNN:c=32,n=6",
   "C1amp": "CNN:N1,amp=8 + per-channel gain augmentation; different input information",
   "M1": "TOKMLP:d=32",
   "M2": "reused SP03 GBDT-spec / LR-spec_amp results (classical, not retrained)"
  },
-
  "stages": {
   "S1": "A4 exact re-run of SP03 T1/N1 seed 42 with the original code; harness parity (R0, random_sp03, T1/N1); B0 R0 under random_p2 (T1, N1); A3b random-label training (recording- and window-level) for T1/N1; A1e near-duplicate window search",
   "S2": "screening: T1, T2, T3, T4, T6, H1, H2, C1, C2, C3, M1 with R1, seed 0, on random_p2, speed_mid, sev_mid, sev_max_nmid",
@@ -71,13 +117,29 @@
   "S8": "data efficiency on random_p2: fractions 0.05, 0.10, 0.25, 0.50 (1.0 from S7) of the training recordings, nested and class-stratified, 3 subset seeds, for T1, best Transformer, best hybrid, best CNN, M1; same optimizer-step budget as full data",
   "S9": "software post-training quantization (per-channel weights, per-tensor activations at every Linear/Conv input; nonlinearities in float) at 8 and 10 bits for the S7 seed-0 checkpoints of T1, best Transformer, best hybrid, best CNN"
  },
-
  "robustness_suite": {
   "noise": "white Gaussian at 30/20/10/5/0/-5 dB (SP03 V4 definition, added to the z-scored window then re-normalized); pink (1/f) and impulsive (Bernoulli p=0.001, unit power) at 10 and 0 dB; realizations fixed per scenario and batch, identical for every model",
   "sensor": "single-channel dropout (8 cases), radial b1+b2 dropout, clipping at 50% and 25% of the per-window peak, common and per-channel gain and the 4 SP03 calibration scenarios (amplitude models only; others are gain-invariant by construction); offset is removed by the z-score for every model (stated, not simulated)",
   "position": "natural start offsets of W/8, W/4, W/2 samples (in-distribution windows) and circular shifts of the same amounts (out of distribution); prediction consistency with the unshifted window"
  },
-
- "budget": {"approved_gpu_session_hours": "35-45 (owner, 2026-12-25)", "report_after_each_stage": true},
- "amendments": []
+ "budget": {
+  "approved_gpu_session_hours": "35-45 (owner, 2026-12-25)",
+  "report_after_each_stage": true
+ },
+ "amendments": [
+  {
+   "id": "A1",
+   "date": "2026-12-25",
+   "after": "S2 (seen: T1 under R1 reaches train-probe 0.953 vs 0.969 under R0; R1's 40 x 65,536 windows is ~5x fewer samples than R0's ~50 full passes)",
+   "change": "R0 is added as an eighth candidate configuration for every tuned family (6-point grid at 40 epochs + best at 120 epochs + R0). Budgets stay equal across families; the S3 rule now compares 8 configurations.",
+   "reason": "prevent the tuned recipe from being worse than the original SP03 recipe for any family; no report-set number is used"
+  },
+  {
+   "id": "A2",
+   "date": "2026-12-25",
+   "after": "S2",
+   "change": "D1/D2: T-local8 is dropped (its dense-mask attention costs as much as global attention and does not fit memory at L=2048). D1 uses the best CNN, the best hybrid, the other hybrid (H1, stem + global attention, as the long-window Transformer) for W=256-8192, and the best Transformer (T6) for W<=2048; D2 uses best CNN, best hybrid and best Transformer at factors 1/2/8 plus the pre-registered low-pass decimation jobs.",
+   "reason": "computational feasibility; the long-context Transformer question is kept through H1"
+  }
+ ]
 }

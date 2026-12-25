@@ -1,0 +1,14 @@
+{
+ "jobs": [
+  "T1_random_s42",
+  "N1_random_s42"
+ ],
+ "done": [
+  "N1_random_s42",
+  "T1_random_s42"
+ ],
+ "failed": [],
+ "wall_seconds": 2306.128826856613,
+ "gpus": 2,
+ "workers": 2
+}

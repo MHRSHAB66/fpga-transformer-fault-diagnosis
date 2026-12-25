@@ -62,9 +62,13 @@ def s3(sel):
                 for p in ("random_p2", "sev_max_nmid"):
                     jobs.append(J(f"S3_{tag}-{m}_lr{lr}_wd{wd}_{p}_s0", MODELS[m], p, 0, COST[m],
                                   recipe=recipe(lr, wd), family_tag=tag))
-    for m in ("T1", "T2", "T3"):                    # underfitting: original SP03 recipe and long R1
+        for p in ("random_p2", "sev_max_nmid"):     # amendment A1: R0 is a candidate for every family
+            jobs.append(J(f"S3_{tag}-{m}_R0_{p}_s0", MODELS[m], p, 0, COST[m] * 4, recipe="R0",
+                          family_tag=tag))
+    for m in ("T1", "T2", "T3"):                    # underfitting diagnostics (not candidates)
         for p in ("random_p2", "sev_max_nmid"):
-            jobs.append(J(f"S3u_{m}_R0_{p}_s0", MODELS[m], p, 0, COST[m] * 2, recipe="R0"))
+            if m != "T1":
+                jobs.append(J(f"S3u_{m}_R0_{p}_s0", MODELS[m], p, 0, COST[m] * 4, recipe="R0"))
             jobs.append(J(f"S3u_{m}_R1long_{p}_s0", MODELS[m], p, 0, COST[m] * 3,
                           recipe={"base": "R1", "epochs": 120}))
     return jobs
@@ -85,22 +89,18 @@ def s5_screen(sel):
     """D1 window length and D2 aggregation, seed 0, recipe R1 (pre-registered)."""
     jobs = []
     cb, hb, tb = sel["best"]["cnn"], sel["best"]["hybrid"], sel["best"]["transformer"]
-    loc = "T:d=32,h=4,ff=64,L=1,mixer=local8"
+    long_t = "H1" if hb != "H1" else "H2"            # amendment A2: stem Transformer for long windows
     for W in (256, 512, 1024, 2048, 4096, 8192):
         for p in ("speed_mid", "sev_max_nmid"):
-            jobs.append(J(f"D1_{cb}_W{W}_{p}_s0", MODELS[cb], p, 0, COST[cb] * W / 1024, window=W))
-            jobs.append(J(f"D1_{hb}_W{W}_{p}_s0", MODELS[hb], p, 0, COST[hb] * W / 1024, window=W))
-            jobs.append(J(f"D1_Tlocal8_W{W}_{p}_s0", loc, p, 0, 1.5 * W / 1024, window=W))
+            for m in (cb, hb, long_t):
+                jobs.append(J(f"D1_{m}_W{W}_{p}_s0", MODELS[m], p, 0, COST[m] * W / 1024 * 2, window=W))
             if W <= 2048:
-                jobs.append(J(f"D1_{tb}_W{W}_{p}_s0", MODELS[tb], p, 0, COST[tb] * (W / 1024) ** 2, window=W))
+                jobs.append(J(f"D1_{tb}_W{W}_{p}_s0", MODELS[tb], p, 0, COST[tb] * (W / 1024) ** 2 * 2, window=W))
     for f in (1, 2, 8):                              # factor 4 = the D1 W=1024 jobs
         for p in ("speed_mid", "sev_max_nmid"):
-            jobs.append(J(f"D2_{cb}_f{f}_{p}_s0", MODELS[cb], p, 0, COST[cb] * 4 / f, factor=f))
-            jobs.append(J(f"D2_Tlocal8_f{f}_{p}_s0", loc, p, 0, 6 / f, factor=f))
-            if f >= 2:
-                jobs.append(J(f"D2_{tb}_f{f}_{p}_s0", MODELS[tb], p, 0, COST[tb] * (4 / f) ** 2, factor=f))
-            if hb == "H1" or f >= 2:
-                jobs.append(J(f"D2_{hb}_f{f}_{p}_s0", MODELS[hb], p, 0, COST[hb] * 4 / f, factor=f))
+            for m in (cb, hb):
+                jobs.append(J(f"D2_{m}_f{f}_{p}_s0", MODELS[m], p, 0, COST[m] * 4 / f * 2, factor=f))
+            jobs.append(J(f"D2_{tb}_f{f}_{p}_s0", MODELS[tb], p, 0, COST[tb] * (4 / f) ** 2 * 2, factor=f))
     for f in (4, 8):
         for p in ("speed_mid", "sev_max_nmid"):
             for m in (cb, tb):
@@ -165,11 +165,13 @@ def s6_s8(sel):
 
 def jobset(name):
     sel = json.loads(SEL.read_text()) if SEL.exists() else {}
-    fn = {"s1": s1, "s2": s2, "s12": lambda: s1() + s2()}
+    fn = {"s1": s1, "s2": s2, "s12": lambda: s1() + s2(), "s35": lambda: s3(sel) + s5_screen(sel)}
     if name in fn:
         jobs = fn[name]()
     else:
         jobs = {"s3": s3, "s3long": s3_long, "s5": s5_screen, "s7": s7, "s4": s4, "s68": s6_s8}[name](sel)
     ids = [j["id"] for j in jobs]
     assert len(ids) == len(set(ids)), "duplicate job ids"
-    return sorted(jobs, key=lambda j: -j.get("cost", 1.0))
+    # within a round, earlier stages first (they unblock later choices), heavy jobs first inside
+    order = {"S1": 0, "S2": 1, "S3": 2, "S3u": 3, "D1": 4, "D2": 5}
+    return sorted(jobs, key=lambda j: (order.get(j["id"].split("_")[0], 9), -j.get("cost", 1.0)))

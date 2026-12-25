@@ -1,0 +1,75 @@
+{
+ "log": [
+  {
+   "stage": "s2",
+   "rule": "max mean selection macro-F1 over 4 protocols; ties within 0.2 pp -> fewer MACs",
+   "best": {
+    "transformer": "T6",
+    "cnn": "C1",
+    "hybrid": "H2"
+   }
+  }
+ ],
+ "best": {
+  "transformer": "T6",
+  "cnn": "C1",
+  "hybrid": "H2"
+ },
+ "s2_table": {
+  "C1": {
+   "mean_sel_macro_f1": 0.9982639816998702,
+   "n": 4,
+   "mac": 884864
+  },
+  "C2": {
+   "mean_sel_macro_f1": 0.9985522571395375,
+   "n": 4,
+   "mac": 3080448
+  },
+  "C3": {
+   "mean_sel_macro_f1": 0.9988766241299072,
+   "n": 4,
+   "mac": 5177472
+  },
+  "H1": {
+   "mean_sel_macro_f1": 0.9927009094812597,
+   "n": 4,
+   "mac": 1344064
+  },
+  "H2": {
+   "mean_sel_macro_f1": 0.9975692698365954,
+   "n": 4,
+   "mac": 1409152
+  },
+  "M1": {
+   "mean_sel_macro_f1": 0.8480301088137956,
+   "n": 4,
+   "mac": 1114688
+  },
+  "T1": {
+   "mean_sel_macro_f1": 0.8390333826681531,
+   "n": 4,
+   "mac": 6357568
+  },
+  "T2": {
+   "mean_sel_macro_f1": 0.8679107440096265,
+   "n": 4,
+   "mac": 12649024
+  },
+  "T3": {
+   "mean_sel_macro_f1": 0.9059892029634025,
+   "n": 4,
+   "mac": 16910464
+  },
+  "T4": {
+   "mean_sel_macro_f1": 0.861898675085325,
+   "n": 4,
+   "mac": 25231936
+  },
+  "T6": {
+   "mean_sel_macro_f1": 0.9711000950966664,
+   "n": 4,
+   "mac": 6750784
+  }
+ }
+}

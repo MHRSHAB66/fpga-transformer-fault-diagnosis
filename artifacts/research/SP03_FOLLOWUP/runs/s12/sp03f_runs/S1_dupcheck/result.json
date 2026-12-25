@@ -1,0 +1,106 @@
+{
+ "job": {
+  "id": "S1_dupcheck",
+  "kind": "dupcheck",
+  "seed": 0,
+  "cost": 0.5
+ },
+ "val_windows": 47580,
+ "train_windows": 333060,
+ "val_to_train_max_cos_percentiles": {
+  "50": 0.6416015625,
+  "90": 0.78955078125,
+  "99": 0.8760791015624996,
+  "99.9": 0.9169921875,
+  "100": 0.95166015625
+ },
+ "val_same_recording_max_cos_percentiles": {
+  "50": 0.616060346364975,
+  "90": 0.7923617839813232,
+  "99": 0.8876015686988831,
+  "99.9": 0.9341829193234451,
+  "100": 0.9508865475654602
+ },
+ "val_other_recording_max_cos_percentiles": {
+  "50": 0.5853099226951599,
+  "90": 0.7373148024082183,
+  "99": 0.8137608605623246,
+  "99.9": 0.8560152794718745,
+  "100": 0.8839961886405945
+ },
+ "val_windows_cos_gt_0.99": 0,
+ "val_windows_cos_gt_0.95": 2,
+ "top10": [
+  {
+   "val_file": "overhang/cage_fault/35g/40.96.csv",
+   "val_start": 151552,
+   "train_file": "overhang/cage_fault/35g/41.3696.csv",
+   "train_start": 69632,
+   "cos": 0.95166015625
+  },
+  {
+   "val_file": "overhang/cage_fault/35g/40.96.csv",
+   "val_start": 63488,
+   "train_file": "overhang/cage_fault/35g/41.3696.csv",
+   "train_start": 150528,
+   "cos": 0.9501953125
+  },
+  {
+   "val_file": "overhang/cage_fault/35g/40.96.csv",
+   "val_start": 103424,
+   "train_file": "overhang/cage_fault/35g/41.3696.csv",
+   "train_start": 186368,
+   "cos": 0.94970703125
+  },
+  {
+   "val_file": "overhang/cage_fault/35g/40.96.csv",
+   "val_start": 62464,
+   "train_file": "overhang/cage_fault/35g/41.3696.csv",
+   "train_start": 149504,
+   "cos": 0.94775390625
+  },
+  {
+   "val_file": "overhang/cage_fault/35g/40.96.csv",
+   "val_start": 22528,
+   "train_file": "overhang/cage_fault/35g/41.3696.csv",
+   "train_start": 113664,
+   "cos": 0.94287109375
+  },
+  {
+   "val_file": "overhang/cage_fault/35g/40.96.csv",
+   "val_start": 238592,
+   "train_file": "overhang/cage_fault/35g/41.3696.csv",
+   "train_start": 17408,
+   "cos": 0.9404296875
+  },
+  {
+   "val_file": "overhang/cage_fault/35g/40.96.csv",
+   "val_start": 221184,
+   "train_file": "overhang/cage_fault/35g/41.3696.csv",
+   "train_start": 178176,
+   "cos": 0.93896484375
+  },
+  {
+   "val_file": "overhang/cage_fault/35g/40.96.csv",
+   "val_start": 84992,
+   "train_file": "overhang/cage_fault/35g/41.3696.csv",
+   "train_start": 173056,
+   "cos": 0.9384765625
+  },
+  {
+   "val_file": "overhang/cage_fault/35g/40.96.csv",
+   "val_start": 36864,
+   "train_file": "overhang/cage_fault/35g/41.3696.csv",
+   "train_start": 116736,
+   "cos": 0.93701171875
+  },
+  {
+   "val_file": "overhang/cage_fault/35g/40.96.csv",
+   "val_start": 99328,
+   "train_file": "overhang/cage_fault/35g/41.3696.csv",
+   "train_start": 176128,
+   "cos": 0.93701171875
+  }
+ ],
+ "seconds": 26.612109899520874
+}

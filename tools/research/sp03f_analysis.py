@@ -135,7 +135,7 @@ def cmd_select(a):
         sel["grid_best"] = grid_best
         sel["s3_table"] = table
         if a.stage == "s3long":
-            assert all(v["configs_compared"] == 7 for v in final.values()), final
+            assert all(v["configs_compared"] == 8 for v in final.values()), final  # 6 grid + e120 + R0
             sel["final_recipe"] = final
         sel["log"].append({"stage": a.stage, "rule": "max mean selection macro-F1 over random_p2 + "
                                                      "sev_max_nmid", "grid_best": grid_best,
