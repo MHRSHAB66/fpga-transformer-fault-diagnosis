@@ -89,6 +89,7 @@ def main():
     defs = [("C3_k1_maxdsp210", "C3: attention heads 1 key/cycle (architectural), MAX_DSP 210 (not binding)", 210,
              "C3_k1_impl_maxdsp210", "csim 41/41 bit-exact (logits + class, votes = reference); board: not yet"),
             ("C3_k1_maxdsp140", "C3 + MAX_DSP 140", 140, "sweep_c3m140", "same RTL as C3 (csim 41/41); board: not run"),
+            ("C3_k1_maxdsp130", "C3 + MAX_DSP 130", 130, "sweep_c3m130", "same RTL as C3 (csim 41/41); board: not run"),
             ("C3_k1_maxdsp120", "C3 + MAX_DSP 120", 120, "sweep_c3m120", "same RTL as C3 (csim 41/41); board: not run"),
             ("C3_k1_maxdsp100", "C3 + MAX_DSP 100", 100, "sweep_c3m100", "same RTL as C3 (csim 41/41); board: not run"),
             ("B2_V3_maxdsp180", "V3 source unchanged, MAX_DSP 180 (constraint only)", 180, "sweep_v3m180",
