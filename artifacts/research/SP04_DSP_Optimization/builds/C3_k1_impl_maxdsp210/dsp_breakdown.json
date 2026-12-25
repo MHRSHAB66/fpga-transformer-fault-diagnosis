@@ -1,0 +1,22 @@
+{
+ "heads": {
+  "narrow": 64,
+  "wide": 24
+ },
+ "df_attn": {
+  "narrow": 2,
+  "wide": 4
+ },
+ "finish_token": {
+  "wide": 26,
+  "narrow": 8
+ },
+ "layernorm": {
+  "wide": 7
+ },
+ "core_misc": {
+  "wide": 10,
+  "narrow": 5
+ },
+ "total": 150
+}
