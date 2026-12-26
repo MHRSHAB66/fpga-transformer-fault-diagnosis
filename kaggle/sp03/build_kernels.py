@@ -10,6 +10,8 @@ by SHA-256 that the attached fpga-fault-src dataset equals the local core module
     python kaggle/sp03/build_kernels.py --t3 T3c
     kaggle kernels push -p kaggle/sp03/cache
     kaggle kernels push -p kaggle/sp03/gpu-r1        (after the cache run is COMPLETE)
+    python kaggle/sp03/build_kernels.py --only gpu-c2amp   (amplitude-aware CNN control;
+                                                            leaves the other kernel dirs alone)
 """
 from __future__ import annotations
 
@@ -109,6 +111,7 @@ def main():
     from tools.research.sp03_benchmark import jobset
     ap = argparse.ArgumentParser()
     ap.add_argument("--t3", default="T3c", help="gain-robust family chosen after r1")
+    ap.add_argument("--only", nargs="*", default=None, help="kernel dirs to (re)write")
     args = ap.parse_args()
     core_sha = {r: hashlib.sha256((ROOT / "src" / r).read_bytes()).hexdigest() for r in CORE}
     modules = {n: (ROOT / "tools" / "research" / n).read_text(encoding="utf-8") for n in (
@@ -126,9 +129,12 @@ def main():
              "gpu-r3a": ("r3a", "FPGA Fault SP03 GPU R3a", True, jobset("r3a", args.t3)),
              "gpu-r3b": ("r3b", "FPGA Fault SP03 GPU R3b", True, jobset("r3b", args.t3)),
              "gpu-r2b": ("r2b", "FPGA Fault SP03 GPU R2b", True, r2b),
-             "gpu-r2c": ("r2c", "FPGA Fault SP03 GPU R2c", True, r2c)}
+             "gpu-r2c": ("r2c", "FPGA Fault SP03 GPU R2c", True, r2c),
+             "gpu-c2amp": ("c2amp", "FPGA Fault SP03 GPU C2amp", True, jobset("c2amp"))}
     built = {}
     for d, (mode, title, gpu, jobs) in specs.items():
+        if args.only is not None and d not in args.only:
+            continue
         p = HERE / d
         p.mkdir(exist_ok=True)
         code = f"sp03-{d}.py"

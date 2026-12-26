@@ -1,0 +1,16 @@
+[
+ {
+  "id": "N1amp_random_s42",
+  "family": "N1amp",
+  "seed": 42,
+  "split": "random",
+  "cost": 1.2
+ },
+ {
+  "id": "N1amp_speed_mid_s42",
+  "family": "N1amp",
+  "seed": 42,
+  "split": "speed_mid",
+  "cost": 0.8
+ }
+]

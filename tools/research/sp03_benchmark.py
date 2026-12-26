@@ -23,6 +23,10 @@ Neural families
   N1  1D CNN on the same tokens: 3 conv blocks (k=7,5,5; 16/32/32 ch; BN+ReLU; stride
       1/2/2) -> global average pooling -> Linear(32, 4)
   N2  MLP on the flattened tokens: 2048 -> 5 (ReLU) -> 4
+  N1amp  N1 + the T2 amplitude input: the 8 standardized ln(sigma) features (same
+      train-only standardizer) concatenated after global average pooling (and N1's
+      dropout) -> Linear(40, 4); amplitude columns start at zero, so at initialization
+      N1amp(x, z) == N1(x) for every z (the T2 convention). 8,980 params
 All neural models: Adam 1e-3, batch 64, class-weighted cross-entropy (n / (4 n_k)),
 at most 60 epochs, patience 12, checkpoint = best selection-set macro-F1, seed = job seed
 for initialization and batch order.
@@ -77,7 +81,7 @@ COMBINED = [  # E7: noise + gain, applied to validation (pre-declared)
     ("snr10+global_x1.25", 10, [1.25] * 8), ("snr10+cal_mic_preamp_x0.5", 10, CALIBRATION[
         "cal_mic_preamp_x0.5"]), ("snr5+global_x0.8", 5, [0.8] * 8),
     ("snr5+cal_b1_sensor_x1.2", 5, CALIBRATION["cal_b1_sensor_x1.2"])]
-AMP_FAMILIES = {"T2", "T3a", "T3b", "T3c"}
+AMP_FAMILIES = {"T2", "T3a", "T3b", "T3c", "N1amp"}
 
 # Severity / speed hold-outs: identical tables to tools/generalization_study.py, applied
 # to the 1,560 train+validation files only (the original test files are excluded).
@@ -348,9 +352,9 @@ def build_model(family):
     Base, Amp = build_models()
     if family == "T1":
         return Base(**MODEL_CFG)
-    if family in AMP_FAMILIES:
+    if family in AMP_FAMILIES and family.startswith("T"):
         return Amp(n_amp=8, **MODEL_CFG)
-    if family == "N1":
+    if family in ("N1", "N1amp"):
         class CNN(nn.Module):
             def __init__(self):
                 super().__init__()
@@ -361,10 +365,18 @@ def build_model(family):
                 self.drop = nn.Dropout(0.1)
                 self.head = nn.Linear(32, 4)
 
-            def forward(self, x):                       # x [B, 256, 8]
-                h = self.f(x.transpose(1, 2)).mean(dim=2)
-                return self.head(self.drop(h))
-        return CNN()
+            def forward(self, x, amp=None):             # x [B, 256, 8], amp [B, 8]
+                h = self.drop(self.f(x.transpose(1, 2)).mean(dim=2))
+                return self.head(h if amp is None else torch.cat([h, amp], dim=-1))
+        m = CNN()
+        if family == "N1amp":                           # Linear(32 + 8, 4), amp columns = 0
+            new = nn.Linear(32 + 8, 4)
+            with torch.no_grad():
+                new.weight.zero_()
+                new.weight[:, :32].copy_(m.head.weight)
+                new.bias.copy_(m.head.bias)
+            m.head = new
+        return m
     if family == "N2":
         return nn.Sequential(nn.Flatten(), nn.Linear(SEQ * NCH, 5), nn.ReLU(), nn.Dropout(0.1),
                              nn.Linear(5, 4))
@@ -860,6 +872,11 @@ def jobset(name, t3="T3c"):
                 for fam, c in (("T1", 3 * frac + 0.1), ("N1", frac + 0.05)):
                     g(fam, seed=s, cost=c, frac=frac, subset_seed=s)
             g("T2", cost=3 * frac + 0.1, frac=frac, subset_seed=42)
+    elif name == "c2amp":     # amplitude-aware CNN (2x2 control: T1/T2 x N1/N1amp)
+        for seed in (42, 1, 2):
+            g("N1amp", seed=seed, cost=1.2)
+        for split in ("sev_mid", "sev_max_nmid", "speed_mid"):
+            g("N1amp", split=split, cost=0.8)
     elif name == "classical":
         for clf in ("LR", "HGB"):
             for feat in ("amp", "spec", "spec_amp"):

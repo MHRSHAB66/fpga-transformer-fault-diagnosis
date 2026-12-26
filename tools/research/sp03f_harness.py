@@ -13,7 +13,8 @@ project pipeline (src normalize_windows_array + aggregate_mean_float) up to floa
 
 Job fields: id, model (sp03f_models spec), protocol, seed, window, factor, agg (mean | decim |
 none), recipe (R0 | R1 | dict overrides), amp (0/8) + gain_aug, noise_aug, label_shuffle
-(recording | window), frac + subset_seed, robust (run the robustness suite), quant (PTQ bits).
+(recording | window), frac + subset_seed, robust (run the robustness suite), quant (PTQ bits),
+from_ckpt (id of a finished job under --previous: evaluate its best.pt, no training).
 """
 from __future__ import annotations
 
@@ -37,6 +38,7 @@ SEL_SEED = 20261225
 EPS = 1e-8
 SEL_CAP, TRAIN_PROBE = 40000, 20000
 SNRS = [30, 20, 10, 5, 0, -5]
+PREVIOUS = []                                    # roots searched for from_ckpt (set by worker)
 CALIBRATION = {"cal_b1_sensor_x1.2": [1, 1.2, 1.2, 1.2, 1, 1, 1, 1],
                "cal_b2_sensor_x0.8": [1, 1, 1, 1, 0.8, 0.8, 0.8, 1],
                "cal_mic_preamp_x0.5": [1, 1, 1, 1, 1, 1, 1, 0.5],
@@ -457,6 +459,16 @@ def run_job(job, D, outdir, deadline):
             ls.append(D.batch(tr_fid[j], tr_st[j], W, fac)[1])
         ls = torch.cat(ls)
         st = (ls.mean(0), ls.std(0).clamp_min(1e-6))
+    ck = None
+    if job.get("from_ckpt"):                        # evaluation only: reuse a finished checkpoint
+        hits = [h for r in PREVIOUS for h in Path(r).glob(f"**/sp03f_runs/{job['from_ckpt']}/best.pt")]
+        assert hits, f"checkpoint of {job['from_ckpt']} not found under {PREVIOUS}"
+        ck = torch.load(hits[0], map_location=dev, weights_only=False)
+        assert ck["job"]["model"] == job["model"] and ck["job"]["protocol"] == job["protocol"]
+        model.load_state_dict(ck["model_state_dict"])
+        if ck.get("amp_stats"):
+            st = tuple(torch.tensor(v, device=dev) for v in ck["amp_stats"])
+        R["epochs"] = 0
     ev = Evaluator(D, job, model, st, torch)
     sel_idx = np.unique(np.linspace(0, len(se_fid) - 1, min(SEL_CAP, len(se_fid))).astype(int))
     probe = np.unique(np.linspace(0, len(tr_fid) - 1, min(TRAIN_PROBE, len(tr_fid))).astype(int))
@@ -485,6 +497,8 @@ def run_job(job, D, outdir, deadline):
     ytr_t = torch.as_tensor(ytr, device=dev)
     pool = np.array([], dtype=int)
     history, best, stale, step = [], (-1.0, 0, None), 0, 0
+    if ck:
+        best = (-1.0, ck["best_epoch"], ck["model_state_dict"])
     for epoch in range(1, R["epochs"] + 1):
         model.train()
         te, tl, tc, n = time.time(), 0.0, 0, 0
@@ -547,6 +561,8 @@ def run_job(job, D, outdir, deadline):
            "report_files": int(len(re_f)), "train_windows": int(len(tr_fid)),
            "device": torch.cuda.get_device_name(dev) if dev.type == "cuda" else "cpu",
            "torch": torch.__version__}
+    if ck:
+        res["evaluated_from"] = {"job": job["from_ckpt"], "path": str(hits[0])}
     preds = {}
     for part, (fid, stt) in {"sel": (se_fid, se_st), "report": (re_fid, re_st)}.items():
         lg = ev.logits(fid, stt)
@@ -694,6 +710,8 @@ def cmd_worker(args):
     claims = out / "_claims"
     claims.mkdir(parents=True, exist_ok=True)
     deadline = float(args.deadline)
+    if args.previous:
+        PREVIOUS.append(args.previous)
     prev = done_ids(out, [args.previous] if args.previous else [])
     for job in jobs:
         if job["id"] in prev:

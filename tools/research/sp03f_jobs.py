@@ -163,9 +163,26 @@ def s6_s8(sel):
     return jobs
 
 
+def amp2x2():
+    """Amplitude-aware CNN quick experiment (2x2: {Transformer, CNN} x {tokens, tokens + 8 ln sigma}),
+    SP03 recipe R0, seed 42, no gain / noise augmentation. random_p2 T1 / C1 reuse the S1 B0
+    checkpoints (evaluation only); every hold-out model is trained on its own split."""
+    m = {"T1": MODELS["T1"], "T1amp": MODELS["T1"], "C1": MODELS["C1"], "C1amp": MODELS["C1"]}
+    jobs = []
+    for p in ("random_p2", "bear35", "imb35"):
+        for name, spec in m.items():
+            amp = {"amp": 8} if name.endswith("amp") else {}
+            reuse = {"from_ckpt": f"S1_B0_{name}_R0_p2_s42"} if p == "random_p2" and not amp else {}
+            c = (COST[name[:2]] * (0.3 if reuse else 2)) * (1 if p == "random_p2" else 1.3)
+            jobs.append(J(f"AC_{name}_R0_{p}_s42", spec, p, 42, c, recipe="R0",
+                          robust=int(p == "random_p2"), rank=int(p != "random_p2"), **amp, **reuse))
+    return jobs
+
+
 def jobset(name):
     sel = json.loads(SEL.read_text()) if SEL.exists() else {}
-    fn = {"s1": s1, "s2": s2, "s12": lambda: s1() + s2(), "s35": lambda: s3(sel) + s5_screen(sel)}
+    fn = {"s1": s1, "s2": s2, "s12": lambda: s1() + s2(), "s35": lambda: s3(sel) + s5_screen(sel),
+          "amp2x2": amp2x2}
     if name in fn:
         jobs = fn[name]()
     else:
@@ -173,5 +190,6 @@ def jobset(name):
     ids = [j["id"] for j in jobs]
     assert len(ids) == len(set(ids)), "duplicate job ids"
     # within a round, earlier stages first (they unblock later choices), heavy jobs first inside
-    order = {"S1": 0, "S2": 1, "S3": 2, "S3u": 3, "D1": 4, "D2": 5}
-    return sorted(jobs, key=lambda j: (order.get(j["id"].split("_")[0], 9), -j.get("cost", 1.0)))
+    order = {"S1": 0, "S2": 1, "S3": 2, "S3u": 3, "D1": 4, "D2": 5, "AC": 0}
+    return sorted(jobs, key=lambda j: (order.get(j["id"].split("_")[0], 9), j.get("rank", 0),
+                                       -j.get("cost", 1.0)))

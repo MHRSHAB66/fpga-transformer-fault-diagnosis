@@ -1,0 +1,22 @@
+{
+ "jobs": [
+  "N1amp_random_s42",
+  "N1amp_random_s1",
+  "N1amp_random_s2",
+  "N1amp_sev_mid_s42",
+  "N1amp_sev_max_nmid_s42",
+  "N1amp_speed_mid_s42"
+ ],
+ "done": [
+  "N1amp_random_s1",
+  "N1amp_random_s2",
+  "N1amp_random_s42",
+  "N1amp_sev_max_nmid_s42",
+  "N1amp_sev_mid_s42",
+  "N1amp_speed_mid_s42"
+ ],
+ "failed": [],
+ "wall_seconds": 1819.858107328415,
+ "gpus": 2,
+ "workers": 4
+}

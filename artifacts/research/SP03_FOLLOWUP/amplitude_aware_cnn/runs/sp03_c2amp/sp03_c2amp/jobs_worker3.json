@@ -1,0 +1,16 @@
+[
+ {
+  "id": "N1amp_sev_mid_s42",
+  "family": "N1amp",
+  "seed": 42,
+  "split": "sev_mid",
+  "cost": 0.8
+ },
+ {
+  "id": "N1amp_sev_max_nmid_s42",
+  "family": "N1amp",
+  "seed": 42,
+  "split": "sev_max_nmid",
+  "cost": 0.8
+ }
+]

@@ -1,0 +1,21 @@
+{
+  "id": "mehrdadsheikhabbasi/fpga-fault-sp03f-run-amp2x2",
+  "title": "FPGA Fault SP03F Run amp2x2",
+  "code_file": "sp03f-run-amp2x2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "mehrdadsheikhabbasi/fpga-fault-src"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "mehrdadsheikhabbasi/fpga-fault-sp03f-cache",
+    "mehrdadsheikhabbasi/fpga-fault-sp03f-run-s12"
+  ],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

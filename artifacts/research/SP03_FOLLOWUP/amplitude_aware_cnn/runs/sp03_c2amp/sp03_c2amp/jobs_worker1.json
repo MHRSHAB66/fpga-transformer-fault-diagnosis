@@ -1,0 +1,9 @@
+[
+ {
+  "id": "N1amp_random_s1",
+  "family": "N1amp",
+  "seed": 1,
+  "split": "random",
+  "cost": 1.2
+ }
+]
