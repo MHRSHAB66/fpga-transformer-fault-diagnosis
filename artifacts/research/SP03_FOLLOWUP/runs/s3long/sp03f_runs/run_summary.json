@@ -1,0 +1,20 @@
+{
+ "jobs": 10,
+ "done_total": 10,
+ "done_this_session": [
+  "S3_Cbest-C1_lr0.001_wd0.1_e120_random_p2_s0",
+  "S3_Cbest-C1_lr0.001_wd0.1_e120_sev_max_nmid_s0",
+  "S3_Hbest-H2_lr0.002_wd0.1_e120_random_p2_s0",
+  "S3_Hbest-H2_lr0.002_wd0.1_e120_sev_max_nmid_s0",
+  "S3_M1-M1_lr0.002_wd0.01_e120_random_p2_s0",
+  "S3_M1-M1_lr0.002_wd0.01_e120_sev_max_nmid_s0",
+  "S3_T1-T1_lr0.002_wd0.01_e120_random_p2_s0",
+  "S3_T1-T1_lr0.002_wd0.01_e120_sev_max_nmid_s0",
+  "S3_Tbest-T6_lr0.002_wd0.01_e120_random_p2_s0",
+  "S3_Tbest-T6_lr0.002_wd0.01_e120_sev_max_nmid_s0"
+ ],
+ "failed": [],
+ "remaining": [],
+ "wall_seconds": 2961.2493357658386,
+ "gpus": 2
+}

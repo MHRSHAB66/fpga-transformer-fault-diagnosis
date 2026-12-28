@@ -45,6 +45,79 @@
     }
    },
    "final": null
+  },
+  {
+   "stage": "s3long",
+   "rule": "max mean selection macro-F1 over random_p2 + sev_max_nmid",
+   "grid_best": {
+    "Cbest": {
+     "model": "C1",
+     "lr": 0.001,
+     "wd": 0.1,
+     "epochs": 40
+    },
+    "Hbest": {
+     "model": "H2",
+     "lr": 0.002,
+     "wd": 0.1,
+     "epochs": 40
+    },
+    "M1": {
+     "model": "M1",
+     "lr": 0.002,
+     "wd": 0.01,
+     "epochs": 40
+    },
+    "T1": {
+     "model": "T1",
+     "lr": 0.002,
+     "wd": 0.01,
+     "epochs": 40
+    },
+    "Tbest": {
+     "model": "T6",
+     "lr": 0.002,
+     "wd": 0.01,
+     "epochs": 40
+    }
+   },
+   "final": {
+    "Cbest": {
+     "model": "C1",
+     "lr": 0.001,
+     "wd": 0.1,
+     "epochs": 120,
+     "configs_compared": 8
+    },
+    "Hbest": {
+     "model": "H2",
+     "lr": 0.002,
+     "wd": 0.1,
+     "epochs": 120,
+     "configs_compared": 8
+    },
+    "M1": {
+     "model": "M1",
+     "lr": 0.002,
+     "wd": 0.01,
+     "epochs": 120,
+     "configs_compared": 8
+    },
+    "T1": {
+     "model": "T1",
+     "lr": 0.002,
+     "wd": 0.01,
+     "epochs": 120,
+     "configs_compared": 8
+    },
+    "Tbest": {
+     "model": "T6",
+     "lr": 0.002,
+     "wd": 0.01,
+     "epochs": 120,
+     "configs_compared": 8
+    }
+   }
   }
  ],
  "best": {
@@ -281,6 +354,63 @@
   "Tbest|T6|lr0.001|wd0.0|e60": {
    "mean_sel_macro_f1": 0.9887704422490176,
    "n": 2
+  },
+  "Cbest|C1|lr0.001|wd0.1|e120": {
+   "mean_sel_macro_f1": 0.9991063703863408,
+   "n": 2
+  },
+  "Hbest|H2|lr0.002|wd0.1|e120": {
+   "mean_sel_macro_f1": 0.99767415757413,
+   "n": 2
+  },
+  "M1|M1|lr0.002|wd0.01|e120": {
+   "mean_sel_macro_f1": 0.8966606929763472,
+   "n": 2
+  },
+  "T1|T1|lr0.002|wd0.01|e120": {
+   "mean_sel_macro_f1": 0.9112867836285834,
+   "n": 2
+  },
+  "Tbest|T6|lr0.002|wd0.01|e120": {
+   "mean_sel_macro_f1": 0.9889039855129048,
+   "n": 2
+  }
+ },
+ "final_recipe": {
+  "Cbest": {
+   "model": "C1",
+   "lr": 0.001,
+   "wd": 0.1,
+   "epochs": 120,
+   "configs_compared": 8
+  },
+  "Hbest": {
+   "model": "H2",
+   "lr": 0.002,
+   "wd": 0.1,
+   "epochs": 120,
+   "configs_compared": 8
+  },
+  "M1": {
+   "model": "M1",
+   "lr": 0.002,
+   "wd": 0.01,
+   "epochs": 120,
+   "configs_compared": 8
+  },
+  "T1": {
+   "model": "T1",
+   "lr": 0.002,
+   "wd": 0.01,
+   "epochs": 120,
+   "configs_compared": 8
+  },
+  "Tbest": {
+   "model": "T6",
+   "lr": 0.002,
+   "wd": 0.01,
+   "epochs": 120,
+   "configs_compared": 8
   }
  }
 }

@@ -190,13 +190,17 @@ def amp2x2_seeds():
 def jobset(name):
     sel = json.loads(SEL.read_text()) if SEL.exists() else {}
     fn = {"s1": s1, "s2": s2, "s12": lambda: s1() + s2(), "s35": lambda: s3(sel) + s5_screen(sel),
-          "amp2x2": amp2x2, "amp2x2s": amp2x2_seeds}
+          "amp2x2": amp2x2, "amp2x2s": amp2x2_seeds,
+          "main": lambda: s4(sel) + s7(sel) + s6_s8(sel)}
     if name in fn:
         jobs = fn[name]()
     else:
         jobs = {"s3": s3, "s3long": s3_long, "s5": s5_screen, "s7": s7, "s4": s4, "s68": s6_s8}[name](sel)
     ids = [j["id"] for j in jobs]
     assert len(ids) == len(set(ids)), "duplicate job ids"
+    if name == "main":           # seed-major order: a quota stop leaves every model equally covered
+        st = {"S7": 0, "S4": 1, "S6": 2, "S8": 3}
+        return sorted(jobs, key=lambda j: (j["seed"], st[j["id"].split("_")[0]], -j.get("cost", 1.0)))
     # within a round, earlier stages first (they unblock later choices), heavy jobs first inside
     order = {"S1": 0, "S2": 1, "S3": 2, "S3u": 3, "D1": 4, "D2": 5, "AC": 0}
     return sorted(jobs, key=lambda j: (order.get(j["id"].split("_")[0], 9), j.get("rank", 0),
