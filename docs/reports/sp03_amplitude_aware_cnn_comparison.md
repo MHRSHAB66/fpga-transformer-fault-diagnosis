@@ -1,6 +1,6 @@
-# SP03 quick experiment: amplitude-aware CNN vs. Transformer (preliminary)
+# SP03 quick experiment: amplitude-aware CNN vs. Transformer
 
-Branch `research/sp03-followup-attention-audit` · 2026-12-26 · validation data only (the
+Branch `research/sp03-followup-attention-audit` · 2026-12-26, updated 2026-12-28 · validation data only (the
 original held-out test split was not read) · no HLS / Vivado / board work.
 
 **Question.** In SP03, T2 (the amplitude-aware Transformer) was the most noise-robust model
@@ -13,48 +13,71 @@ tell these apart. This experiment adds the missing cell, C2, to make a 2×2 desi
 | **Transformer** (SEQ=256, d=32, 4 heads, 1 layer) | T1 | T2 |
 | **CNN** (SP03 N1) | C1 | **C2 (new)** |
 
-**Status.**
-- **Original SP03 protocol (§3):** complete, 3 seeds.
-- **Corrected protocol `random_p2` and the `bear35` / `imb35` confound hold-outs (§6):**
-  complete for seed 42, and the corrected results confirm the original ones.
-- **Seeds 1 and 2 under the corrected protocol:** running on Kaggle (kernel
-  `fpga-fault-sp03f-run-amp2x2s`).
+**Status: complete.**
+- **Original SP03 protocol (§3):** 3 seeds, plus 3 generalization hold-outs at seed 42.
+- **Corrected protocol `random_p2` (§6):** 3 seeds, plus the `bear35` / `imb35` confound
+  hold-outs at seed 42.
 
 The two protocols are reported in separate tables and never mixed.
 
 ## 1. Summary
 
-1. **Clean data: amplitude only helps the Transformer, because T1 underfits.** T2 − T1 =
-   +1.6 pp balanced accuracy (3 seeds, same sign in every seed). The CNN is already at
-   100 %, so amplitude adds nothing (C2 − C1 = 0.0 pp). With amplitude, the two
-   architectures are equal (T2 − C2 = −0.2 pp).
-2. **0 dB noise: T2 beats C2 by +24.1 pp** (77.4 ± 5.0 % vs 53.3 ± 5.4 %). T2 wins in all
-   3 seeds (+23.8, +33.3, +15.2 pp), and every per-seed recording-level 95 % CI excludes 0.
-   Neither model was trained with noise augmentation.
-3. **Amplitude does not make the CNN noise-robust.** C2 − C1 at 0 dB is +0.2 pp on average,
-   with mixed signs across seeds (−4.0, −2.3, +6.8 pp). For the Transformer the same
-   amplitude input gives +15.4 pp (T2 − T1; +18.9, +17.3, +10.1 pp).
-4. **So T2's noise robustness is an interaction, not a main effect of either factor.** The
-   interaction (T2 − T1) − (C2 − C1) at 0 dB is +15.3 pp, positive in all 3 seeds. Its per-seed
-   CI excludes 0 for seeds 42 and 1 but not for seed 2 (+3.3 pp, CI [−1.1, +7.6]). Without
-   amplitude the architecture gap at 0 dB is smaller and less consistent (T1 − C1 = +8.8 pp;
-   +0.9 pp, not significant, at seed 42).
-5. **The CNN learns to ignore amplitude; the Transformer relies on it.** Under the SP03 gain
-   suite, C2 stays almost gain-invariant: GRS 1.000, worst of 69 scenarios 99.1 ± 0.5 %.
-   T2 is gain-sensitive: GRS 0.961, worst 61.6 ± 9.6 %. T2's noise robustness and its gain
-   sensitivity are two sides of the same reliance on ln σ.
-6. **Generalization (seed 42, single run each):** C2 ≥ C1 on every hold-out. On unseen
-   highest severity, C2 scores 94.8 % vs T2 92.5 % (C1 91.1 %, T1 77.7 %). One seed is not
-   enough to rank T2 against C2 here.
+All values are balanced accuracy, mean of 3 seeds. Neither model family was trained with
+noise or gain augmentation.
 
-**Interpretation (preliminary).** The data does **not** support "attention extracts more
-noise-robust features". The more likely explanation is about which features each model ends
-up relying on. T1 does not fit the tokens perfectly (98.1 % clean), so when amplitude is
-offered the Transformer leans on it. White noise at 0 dB changes every channel's ln σ by the
-same amount (about +0.35, a factor √2), so a model that relies on amplitude degrades slowly
-under noise. The CNN fits the tokens perfectly before amplitude can matter, so it keeps
-relying on token shape, which white noise destroys. This mechanism is a hypothesis
-consistent with the gain results, not something this experiment proves. One test is in §7.
+| At 0 dB white noise | Original SP03 protocol | Corrected protocol (`random_p2`) |
+|---|---|---|
+| T1 / T2 / C1 / C2 (%) | 61.9 / **77.4** / 53.1 / 53.3 | 63.3 / **83.1** / 54.8 / 61.4 |
+| Amplitude, Transformer: T2 − T1 (pp) | **+15.4** (+18.9, +17.3, +10.1) | **+19.8** (+21.8, +21.2, +16.4) |
+| Amplitude, CNN: C2 − C1 (pp) | +0.2 (−4.0, −2.3, +6.8) | +6.7 (+0.2, +11.2, +8.5) |
+| Architecture, with amplitude: T2 − C2 (pp) | **+24.1** (+23.8, +33.3, +15.2) | **+21.7** (+30.4, +26.7, +8.0) |
+| Interaction (T2 − T1) − (C2 − C1) (pp) | +15.3 (+22.8, +19.6, +3.3) | +13.2 (+21.6, +10.0, +7.9) |
+
+Per-seed values are in brackets, in seed order 42 / 1 / 2.
+
+1. **Clean data: amplitude only helps the Transformer, because T1 underfits.** T2 − T1 =
+   +1.6 pp (original protocol) and +2.0 pp (corrected), with the same sign in every seed.
+   The CNN is at 100 %, so C2 − C1 = 0.0 pp. With amplitude, the two architectures are
+   nearly equal (T2 − C2 = −0.2 pp and −0.6 pp; C2 is slightly better).
+2. **At 0 dB, T2 beats C2 in all 6 trained comparisons (3 seeds × 2 protocols).** The mean
+   advantage is +24.1 pp (original) and +21.7 pp (corrected). The per-seed recording-level
+   95 % CI excludes 0 in 5 of the 6 cases. The exception is corrected-protocol seed 2:
+   +8.0 pp, CI [−2.0, 19.3].
+3. **Amplitude helps the CNN much less than the Transformer.** In the original protocol,
+   C2 − C1 at 0 dB is null on average with mixed signs. In the corrected protocol it is
+   +6.7 pp with a consistent sign (CI excludes 0 for seeds 1 and 2, not for seed 42). In
+   both protocols it is far smaller than T2 − T1 (+15.4 / +19.8 pp).
+4. **So T2's noise robustness comes mainly from an amplitude × architecture interaction.**
+   The interaction at 0 dB is positive in all 6 cases. Its per-seed CI excludes 0 in 5 of 6
+   (all three corrected-protocol seeds; original seed 2 is +3.3, CI [−1.1, 7.6]). Without
+   amplitude the architecture gap at 0 dB is smaller and less consistent (T1 − C1 = +8.8 /
+   +8.5 pp, with single seeds not significant in each protocol).
+5. **The CNN barely relies on amplitude; the Transformer relies on it heavily.** C2 stays
+   almost gain-invariant: worst gain scenario 99.1 ± 0.5 % (SP03 suite) and 99.4 ± 0.3 %
+   (follow-up suite). T2 does not: 61.6 ± 9.6 % and 70.1 ± 2.2 %. T2's noise robustness and
+   its gain sensitivity are two sides of the same reliance on ln σ.
+6. **Generalization (seed 42, one run each) favours C2.**
+   - Unseen highest severity: C2 94.8 %, T2 92.5 %, C1 91.1 %, T1 77.7 %.
+   - `bear35` (bearing recordings with 35 g added mass, the audit's confound): bearing
+     recall C2 87.2 %, T2 81.3 %, C1 70.4 %, T1 48.8 %.
+   - `imb35`: all four models are within 66–75 %.
+   - These are single runs and show direction only.
+
+**Interpretation.** The results do **not** show that attention extracts more noise-robust
+features. Across both protocols, the evidence is about which features each model relies on.
+- T1 does not fit the tokens perfectly (about 98 % clean), so when amplitude is available
+  the Transformer leans on it.
+- White noise at 0 dB raises every channel's ln σ by the same amount (about +0.35, a
+  factor √2). A model that relies on amplitude therefore degrades slowly under noise but is
+  sensitive to channel gains.
+- The CNN fits the tokens perfectly before amplitude matters, so it keeps relying on token
+  shape. White noise destroys token shape, and the CNN stays gain-invariant.
+- This mechanism is a hypothesis consistent with the noise and gain results, not something
+  this experiment proves. A direct test is in §7.
+
+For the project this changes nothing in the deployed path. The noise advantage of T2 comes
+with gain sensitivity, and noise-augmented training already gives other models better 0 dB
+accuracy (SP03: GBDT-spec_amp + noise 96.9 %, CNN + noise 96.4 %).
 
 ## 2. Setup (original SP03 protocol)
 
@@ -201,24 +224,31 @@ which neither column includes. C2 costs 7.2× fewer MACs than T2.
   and 36.
 - For comparison, T2's random-split jobs took 94 / 26 / 39 min in SP03. Timings from shared
   GPUs are indicative only.
+- Corrected protocol, one worker per GPU: kernel `fpga-fault-sp03f-run-amp2x2` (seed 42 +
+  `bear35` / `imb35`, 12 jobs) took 77 min, and `fpga-fault-sp03f-run-amp2x2s` (seeds 1
+  and 2, 8 jobs) took 73 min.
+- **Total for the experiment: about 3 h of 2 × T4 session time.**
 
 ## 5. What this does and does not show
 
-- **Shown, within the original SP03 protocol (3 seeds):** giving a CNN the same amplitude
-  features does not reproduce T2's noise robustness. T2's 0 dB advantage over C2 is large
-  and consistent across seeds.
+- **Shown (3 seeds in each protocol):** giving a CNN the same amplitude features does not
+  reproduce T2's noise robustness. T2's 0 dB advantage over C2 has the same sign in all 6
+  seed × protocol cases, although its size varies (+8 to +33 pp). Amplitude helps the CNN
+  little (null in the original protocol, +6.7 pp in the corrected one) and the
+  Transformer a lot (+15 to +20 pp).
 - **Not shown:** that the Transformer is the better architecture. Clean accuracy, gain
   robustness, cost and the hold-out results all favour C2 or tie. The 0 dB advantage comes
   together with T2's strong gain sensitivity, and noise-augmented training already gives
   other models better 0 dB numbers (SP03: GBDT-spec_amp + noise 96.9 %, CNN + noise 96.4 %).
 - **Caveats:**
-  - Checkpoints are selected on the reported set (original protocol).
+  - In the original protocol, checkpoints are selected on the reported set (fixed by the
+    corrected protocol, which gives the same conclusions).
   - Only 5 Normal recordings.
   - The bootstrap CIs cover recording sampling, not training variance.
   - Hold-outs are single runs.
   - Only one way of feeding amplitude (late fusion after pooling) was tested.
 
-## 6. Corrected protocol (`random_p2`) and confound hold-outs, seed 42
+## 6. Corrected protocol (`random_p2`) and confound hold-outs
 
 - **Harness and recipe:** follow-up harness `sp03f_harness.py`, recipe R0 (identical to the
   SP03 recipe), seed 42, no gain or noise augmentation.
@@ -233,7 +263,7 @@ which neither column includes. C2 costs 7.2× fewer MACs than T2.
   generator and are identical for all four models. The gain suite is the follow-up one
   (14 scenarios), so the numbers are not comparable one-for-one with §3.
 
-### 6.1 Clean and noise (balanced accuracy %)
+### 6.1 Clean and noise, seed 42 (balanced accuracy %)
 
 | Model | clean | 30 dB | 20 dB | 10 dB | 5 dB | 0 dB | −5 dB |
 |---|---|---|---|---|---|---|---|
@@ -255,7 +285,7 @@ Per-class recall at 0 dB: T2 has Normal 48.3, imbalance 96.4, misalignment 98.7,
 (false-alarm 51.7 %). C2 has Normal 15.2, imbalance 12.7, misalignment 89.7, bearing 100.0
 (false-alarm 84.8 %).
 
-### 6.2 Effects (pp, paired recording-level 95 % CI)
+### 6.2 Effects, seed 42 (pp, paired recording-level 95 % CI)
 
 | Contrast | clean | 5 dB | 0 dB | −5 dB |
 |---|---|---|---|---|
@@ -265,7 +295,7 @@ Per-class recall at 0 dB: T2 has Normal 48.3, imbalance 96.4, misalignment 98.7,
 | T2 − C2 | −0.2 [−0.4, −0.1] | +5.5 [1.6, 11.5] | **+30.4 [20.5, 39.4]** | +33.9 [30.1, 37.7] |
 | Interaction | +1.5 [1.0, 2.3] | +16.9 [14.0, 19.7] | **+21.6 [13.1, 29.7]** | +34.4 [30.2, 38.3] |
 
-### 6.3 Gain (follow-up suite, 14 scenarios)
+### 6.3 Gain, seed 42 (follow-up suite, 14 scenarios)
 
 | Model | Worst | Common gain (min) | Per-channel (min) | Calibration (min) |
 |---|---|---|---|---|
@@ -287,22 +317,69 @@ audit. Amplitude reduces that error for **both** architectures here: T2 − T1 =
 C2 − C1 = +16.8 pp, and C2 is best. In `imb35` the four models are close. With 32
 recordings, one seed cannot separate them.
 
-### 6.5 Corrected vs. original protocol
+### 6.5 Three-seed confirmation (`random_p2`, seeds 42 / 1 / 2)
 
-The corrected protocol reproduces every qualitative finding of §3:
-- amplitude helps only the Transformer on clean data and under noise;
-- C2 ≈ C1 at 0 dB;
-- T2 − C2 at 0 dB is large (+30.4 pp here vs +23.8 pp for seed 42 in §3);
-- C2 is gain-invariant and T2 is not.
+- **Kernel:** `fpga-fault-sp03f-run-amp2x2s`, 8 jobs (all four models trained for seeds 1
+  and 2), 73 min wall time on 2 × T4.
+- **Training time:** per job 10.5–21.2 min; best epochs 15–46.
+- **Seed 42** uses the §6.1–6.3 runs.
 
-T2 at 0 dB is higher here (84.7 vs 80.1 % for seed 42 in §3). This is one seed with a
-different noise generator, so it is not evidence that the corrected protocol favours T2.
-Three-seed confirmation under `random_p2` is running.
+Balanced accuracy %, mean ± sd over 3 seeds:
 
-## 7. Suggested next steps (not started)
+| Model | clean | 10 dB | 5 dB | 0 dB | −5 dB |
+|---|---|---|---|---|---|
+| T1 | 97.4 ± 1.8 | 92.7 ± 3.9 | 77.7 ± 3.2 | 63.3 ± 0.9 | 43.1 ± 2.9 |
+| T2 | 99.4 ± 0.6 | 99.2 ± 0.7 | 97.4 ± 1.1 | **83.1 ± 2.1** | 66.9 ± 9.0 |
+| C1 | 100.0 ± 0.0 | 98.9 ± 0.7 | 86.1 ± 9.6 | 54.8 ± 9.2 | 39.3 ± 3.5 |
+| C2 | 100.0 ± 0.0 | 99.8 ± 0.1 | 94.3 ± 2.8 | **61.4 ± 9.9** | 43.8 ± 5.0 |
 
-1. (Running) seeds 1 and 2 for all four models under `random_p2`, as the brief specifies,
-   because seed 42 confirmed a meaningful T2 − C2 difference at 0 dB.
+Clean and 0 dB details (3-seed mean, %):
+
+| Model | Condition | Accuracy | Macro-F1 | Normal | Imbalance | Misalign. | Bearing | Normal false-alarm |
+|---|---|---|---|---|---|---|---|---|
+| T1 | clean | 97.92 | 96.13 | 94.0 | 99.8 | 98.7 | 97.2 | 6.01 |
+| T2 | clean | 99.67 | 99.46 | 98.3 | 99.9 | 99.7 | 99.6 | 1.69 |
+| C1 | clean | 99.98 | 99.97 | 99.9 | 100.0 | 100.0 | 100.0 | 0.08 |
+| C2 | clean | 99.99 | 99.99 | 100.0 | 100.0 | 100.0 | 100.0 | 0.00 |
+| T1 | 0 dB | 85.21 | 62.80 | 0.4 | 68.3 | 94.5 | 90.0 | 99.62 |
+| T2 | 0 dB | 94.28 | 86.33 | 48.0 | 91.2 | 97.3 | 96.0 | 52.02 |
+| C1 | 0 dB | 79.66 | 55.37 | 20.1 | 9.9 | 90.0 | 99.1 | 79.95 |
+| C2 | 0 dB | 83.66 | 63.33 | 23.2 | 28.9 | 96.1 | 97.5 | 76.83 |
+
+Effects at 0 dB (pp), per seed with its paired recording-level 95 % CI:
+
+| Contrast | seed 42 | seed 1 | seed 2 | mean |
+|---|---|---|---|---|
+| T2 − T1 | +21.8 [14.3, 29.2] | +21.2 [13.4, 29.2] | +16.4 [8.3, 24.6] | **+19.8** |
+| C2 − C1 | +0.2 [−1.6, 2.0] | +11.2 [8.6, 14.0] | +8.5 [4.6, 12.3] | +6.7 |
+| T1 − C1 | +8.8 [5.0, 12.3] | +16.7 [13.2, 20.1] | +0.1 [−5.0, 5.7] | +8.5 |
+| T2 − C2 | +30.4 [20.5, 39.4] | +26.7 [18.8, 34.3] | +8.0 [−2.0, 19.3] | **+21.7** |
+| Interaction | +21.6 [13.1, 29.7] | +10.0 [1.1, 18.5] | +7.9 [1.1, 15.3] | **+13.2** |
+
+Gain (follow-up suite, 3 seeds): T2 worst 70.1 ± 2.2 %, common gain minimum 81.4 ± 3.8 %.
+C2 worst 99.4 ± 0.3 %, common gain minimum 99.5 ± 0.2 %.
+
+As in the original protocol, the T2 − C2 gap at 0 dB varies a lot between seeds (+8.0 to
++30.4 pp). The sign is stable; the size is not.
+
+### 6.6 Corrected vs. original protocol
+
+The corrected protocol reproduces every qualitative finding of §3, with one nuance:
+- **Same as §3:**
+  - amplitude helps the Transformer on clean data and under noise;
+  - T2 − C2 at 0 dB is large and positive in every seed;
+  - the interaction is positive in every seed;
+  - C2 is gain-invariant and T2 is not.
+- **Nuance:** in the corrected protocol amplitude gives the CNN a small consistent benefit
+  under noise (+6.7 pp at 0 dB, +8.2 pp at 5 dB), whereas in §3 it was null on average. It
+  is still about a third of the Transformer's benefit.
+- **Absolute level:** T2 at 0 dB is somewhat higher here (83.1 vs 77.4 %). This uses a
+  different selection set and noise generator, so the two numbers should not be compared
+  directly.
+
+## 7. Suggested next steps (not started, need approval)
+
+1. Done: seeds 1 and 2 under `random_p2` (§6.5).
 2. **Test the reliance mechanism directly:** evaluate T2 and C2 at 0 dB with the amplitude
    input replaced by its training mean, and with clean ln σ alongside noisy tokens. If T2's
    advantage disappears when amplitude is neutralized, the amplitude mechanism is confirmed.
@@ -316,6 +393,7 @@ Three-seed confirmation under `random_p2` is running.
 python -m pytest tests/test_sp03_amp_cnn.py
 python kaggle/sp03/build_kernels.py --only gpu-c2amp      # Kaggle GPU kernel (pushed 2026-12-25)
 python kaggle/sp03f/build_kernels.py --round amp2x2 --attach run-s12 --hours 4
+python kaggle/sp03f/build_kernels.py --round amp2x2s --attach run-amp2x2 --hours 3
 python -m tools.research.sp03_amp_cnn_analysis            # local, reads the downloaded outputs
 ```
 

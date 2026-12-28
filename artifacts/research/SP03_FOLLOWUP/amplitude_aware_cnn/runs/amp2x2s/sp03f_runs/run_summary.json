@@ -1,0 +1,18 @@
+{
+ "jobs": 8,
+ "done_total": 8,
+ "done_this_session": [
+  "AC_C1_R0_random_p2_s1",
+  "AC_C1_R0_random_p2_s2",
+  "AC_C1amp_R0_random_p2_s1",
+  "AC_C1amp_R0_random_p2_s2",
+  "AC_T1_R0_random_p2_s1",
+  "AC_T1_R0_random_p2_s2",
+  "AC_T1amp_R0_random_p2_s1",
+  "AC_T1amp_R0_random_p2_s2"
+ ],
+ "failed": [],
+ "remaining": [],
+ "wall_seconds": 4373.9713089466095,
+ "gpus": 2
+}

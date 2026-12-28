@@ -66,10 +66,10 @@ def sp03_runs(seed, split="random"):
     return out
 
 
-def sp03f_runs(protocol):
+def sp03f_runs(protocol, seed=42):
     out = {}
     for m, name in SP03F_NAME.items():
-        d = find([OUT / "runs"], f"AC_{name}_R0_{protocol}_s42")
+        d = find([OUT / "runs"], f"AC_{name}_R0_{protocol}_s{seed}")
         if d is not None:
             out[m] = _load(d)
     return out
@@ -199,6 +199,47 @@ def holdout_block(runs):
     return out
 
 
+def seed_mean(blocks):
+    """Mean / sd over seeds of balanced accuracy per condition, gain summaries, and the contrasts
+    (per seed, with sign consistency). blocks: {seed: {"paired": ..., "gain": ...}}."""
+    seeds = list(blocks)
+    common = [m for m in MODELS if all(m in b["paired"]["conditions"]["clean"]["models"]
+                                       for b in blocks.values())]
+    agg, curves = {}, {}
+    for m in common:
+        agg[m], curves[m] = {}, {}
+        for c in CONDS:
+            v = np.array([blocks[sd]["paired"]["conditions"][c]["models"][m]["balanced_accuracy"]
+                          for sd in seeds])
+            sd_ = float(v.std(ddof=1)) if len(v) > 1 else None
+            agg[m][c] = {"mean": float(v.mean()), "sd": sd_, "values": v.tolist()}
+            curves[m][c] = {"mean": float(v.mean()), "lo": float(v.mean() - (sd_ or 0)),
+                            "hi": float(v.mean() + (sd_ or 0))}
+        g = [blocks[sd]["gain"][m] for sd in seeds]
+        if not g[0].get("invariant"):
+            keys = [k for k, v in g[0].items() if isinstance(v, float)]
+            agg[m]["gain"] = {k: {"mean": float(np.mean([x[k] for x in g])),
+                                  "sd": float(np.std([x[k] for x in g], ddof=1)) if len(g) > 1 else None}
+                              for k in keys}
+    con = {}
+    for c in CONDS:
+        con[c] = {}
+        for name, (x, y) in list(CONTRASTS.items()) + [("interaction (T2-T1)-(C2-C1)", (None, None))]:
+            if y is None:
+                if not all(m in agg for m in MODELS):
+                    continue
+                v = [(agg["T2"][c]["values"][i] - agg["T1"][c]["values"][i])
+                     - (agg["C2"][c]["values"][i] - agg["C1"][c]["values"][i]) for i in range(len(seeds))]
+            elif x in agg and y in agg:
+                v = [agg[x][c]["values"][i] - agg[y][c]["values"][i] for i in range(len(seeds))]
+            else:
+                continue
+            ci = [blocks[sd]["paired"]["conditions"][c]["contrasts"].get(name, {}).get("ci") for sd in seeds]
+            con[c][name] = {"mean": float(np.mean(v)), "per_seed": v, "per_seed_ci": ci,
+                            "same_sign_all_seeds": bool(all(t > 0 for t in v) or all(t < 0 for t in v))}
+    return {"seeds": seeds, "models": common, "balanced_accuracy": agg, "contrasts": con}, curves
+
+
 # --------------------------------------------------------------------------- figure
 def noise_figure(S, path):
     import matplotlib
@@ -209,7 +250,7 @@ def noise_figure(S, path):
     label = {"T1": "T1 Transformer, tokens", "T2": "T2 Transformer, tokens + ln σ",
              "C1": "C1 CNN, tokens", "C2": "C2 CNN, tokens + ln σ"}
     panels = [("sp03_3seed", "Original SP03 protocol (3 seeds, mean ± sd)"),
-              ("corrected_s42", "Corrected protocol random_p2 (seed 42, 95% CI)")]
+              ("corrected_3seed", "Corrected protocol random_p2 (3 seeds, mean ± sd)")]
     panels = [p for p in panels if p[0] in S["noise_curves"]]
     fig, axs = plt.subplots(1, len(panels), figsize=(6.2 * len(panels), 4.3), squeeze=False,
                             sharey=True)
@@ -262,42 +303,9 @@ def main():
             "paired": paired_block(runs, "sp03", a.boot),
             "gain": {m: gain_summary_sp03(r) for m, (r, _) in runs.items()},
             "runs": {m: meta_of(r) for m, (r, _) in runs.items()}}
-    if per_seed:                                   # seed means (models present in every seed)
-        common = [m for m in MODELS if all(m in r for r in per_seed.values())]
-        agg, curves = {}, {}
-        for m in common:
-            agg[m], curves[m] = {}, {}
-            for c in CONDS:
-                v = np.array([S["sp03"][f"random_s{s}"]["paired"]["conditions"][c]["models"][m]
-                              ["balanced_accuracy"] for s in per_seed])
-                agg[m][c] = {"mean": float(v.mean()), "sd": float(v.std(ddof=1)) if len(v) > 1 else None,
-                             "values": v.tolist()}
-                sd = agg[m][c]["sd"] or 0.0
-                curves[m][c] = {"mean": float(v.mean()), "lo": float(v.mean() - sd), "hi": float(v.mean() + sd)}
-            g = [S["sp03"][f"random_s{s}"]["gain"][m] for s in per_seed]
-            if not g[0].get("invariant"):
-                agg[m]["gain"] = {k: {"mean": float(np.mean([x[k] for x in g])),
-                                      "sd": float(np.std([x[k] for x in g], ddof=1)) if len(g) > 1 else None}
-                                  for k in ("grs", "worst", "common_gain_min_0.5_to_2",
-                                            "per_channel_logu_r2_min", "mic_preamp_x0.5", "all_accel_x2")}
-        con = {}
-        for c in CONDS:
-            con[c] = {}
-            for name, (x, y) in list(CONTRASTS.items()) + [("interaction (T2-T1)-(C2-C1)", (None, None))]:
-                if y is None:
-                    if not all(m in agg for m in MODELS):
-                        continue
-                    v = [(agg["T2"][c]["values"][i] - agg["T1"][c]["values"][i])
-                         - (agg["C2"][c]["values"][i] - agg["C1"][c]["values"][i]) for i in range(len(per_seed))]
-                elif x in agg and y in agg:
-                    v = [agg[x][c]["values"][i] - agg[y][c]["values"][i] for i in range(len(per_seed))]
-                else:
-                    continue
-                con[c][name] = {"mean": float(np.mean(v)), "per_seed": v,
-                                "same_sign_all_seeds": bool(all(t > 0 for t in v) or all(t < 0 for t in v))}
-        S["sp03"]["seed_mean"] = {"seeds": list(per_seed), "models": common, "balanced_accuracy": agg,
-                                  "contrasts": con}
-        S["noise_curves"]["sp03_3seed"] = curves
+    if per_seed:
+        S["sp03"]["seed_mean"], S["noise_curves"]["sp03_3seed"] = seed_mean(
+            {sd: S["sp03"][f"random_s{sd}"] for sd in per_seed})
     hold = {}
     for split in ("speed_mid", "sev_mid", "sev_max_nmid"):
         runs = sp03_runs(42, split)
@@ -305,18 +313,19 @@ def main():
             hold[split] = holdout_block(runs)
     S["sp03"]["holdout_s42"] = hold
     # ---- corrected protocol (follow-up harness)
-    runs = sp03f_runs("random_p2")
-    if len(runs) >= 2:
-        pb = paired_block(runs, "corrected", a.boot)
-        S["corrected"]["random_p2_s42"] = {"paired": pb,
-                                           "gain": {m: gain_summary_sp03f(r) for m, (r, _) in runs.items()},
-                                           "runs": {m: meta_of(r) for m, (r, _) in runs.items()}}
-        S["noise_curves"]["corrected_s42"] = {
-            m: {c: {"mean": pb["conditions"][c]["models"][m]["balanced_accuracy"],
-                    "lo": pb["conditions"][c]["models"][m]["balanced_accuracy_ci"][0],
-                    "hi": pb["conditions"][c]["models"][m]["balanced_accuracy_ci"][1]}
-                for c in CONDS if c in pb["conditions"] and m in pb["conditions"][c]["models"]}
-            for m in runs}
+    cseeds = []
+    for sd in (42, 1, 2):
+        runs = sp03f_runs("random_p2", sd)
+        if len(runs) < 2:
+            continue
+        cseeds.append(sd)
+        S["corrected"][f"random_p2_s{sd}"] = {
+            "paired": paired_block(runs, "corrected", a.boot),
+            "gain": {m: gain_summary_sp03f(r) for m, (r, _) in runs.items()},
+            "runs": {m: meta_of(r) for m, (r, _) in runs.items()}}
+    if cseeds:
+        S["corrected"]["seed_mean"], S["noise_curves"]["corrected_3seed"] = seed_mean(
+            {sd: S["corrected"][f"random_p2_s{sd}"] for sd in cseeds})
     for p in ("bear35", "imb35"):
         runs = sp03f_runs(p)
         if runs:
