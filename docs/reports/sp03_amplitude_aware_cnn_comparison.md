@@ -13,10 +13,14 @@ tell these apart. This experiment adds the missing cell, C2, to make a 2×2 desi
 | **Transformer** (SEQ=256, d=32, 4 heads, 1 layer) | T1 | T2 |
 | **CNN** (SP03 N1) | C1 | **C2 (new)** |
 
-**Status.** Only the **original SP03 protocol** results are complete. The corrected-protocol
-run (`random_p2`) and the `bear35` / `imb35` hold-outs are running on Kaggle (kernel
-`fpga-fault-sp03f-run-amp2x2`). They will be added in §6 and are not mixed into any table
-here.
+**Status.**
+- **Original SP03 protocol (§3):** complete, 3 seeds.
+- **Corrected protocol `random_p2` and the `bear35` / `imb35` confound hold-outs (§6):**
+  complete for seed 42, and the corrected results confirm the original ones.
+- **Seeds 1 and 2 under the corrected protocol:** running on Kaggle (kernel
+  `fpga-fault-sp03f-run-amp2x2s`).
+
+The two protocols are reported in separate tables and never mixed.
 
 ## 1. Summary
 
@@ -214,24 +218,91 @@ which neither column includes. C2 costs 7.2× fewer MACs than T2.
   - Hold-outs are single runs.
   - Only one way of feeding amplitude (late fusion after pooling) was tested.
 
-## 6. Corrected protocol and confound hold-outs (pending)
+## 6. Corrected protocol (`random_p2`) and confound hold-outs, seed 42
 
-Kaggle kernel `fpga-fault-sp03f-run-amp2x2` uses the follow-up harness with recipe R0 (the
-SP03 recipe) and seed 42:
-- **`random_p2`:** the checkpoint is selected on recordings carved from the training split
-  and reported on the original validation set, with the follow-up robustness suite. T1 and
-  C1 are evaluated from the existing S1 checkpoints `S1_B0_*_R0_p2_s42` (no retraining);
-  T2 and C2 are trained.
-- **`bear35` / `imb35`:** the pre-registered confound variants, with all four models
-  trained on each split.
+- **Harness and recipe:** follow-up harness `sp03f_harness.py`, recipe R0 (identical to the
+  SP03 recipe), seed 42, no gain or noise augmentation.
+- **Kernel:** `fpga-fault-sp03f-run-amp2x2`, 12 jobs in 77 min wall time on 2 × T4 (about
+  1.3 GPU-session hours, against an estimate of about 2.5 h).
+- **`random_p2`:** the checkpoint is selected on 15 % of the training recordings of every
+  setup, so the reported validation set (195 recordings) is never used for selection.
+- **Reused checkpoints:** T1 and C1 are the existing S1 checkpoints `S1_B0_*_R0_p2_s42`,
+  re-evaluated with no training. Their clean confusion matrices equal the S1 results
+  exactly.
+- **Noise and gain:** white-noise realizations come from the follow-up suite's fixed
+  generator and are identical for all four models. The gain suite is the follow-up one
+  (14 scenarios), so the numbers are not comparable one-for-one with §3.
 
-Results will be appended here. They are not comparable number-for-number with §3: the
-selection set, noise generator and gain suite all differ.
+### 6.1 Clean and noise (balanced accuracy %)
+
+| Model | clean | 30 dB | 20 dB | 10 dB | 5 dB | 0 dB | −5 dB |
+|---|---|---|---|---|---|---|---|
+| T1 | 98.2 | 98.2 | 98.2 | 94.5 | 77.7 | 63.0 | 39.8 |
+| T2 | 99.8 | 99.7 | 99.8 | 99.7 | 98.2 | **84.7** | 71.9 |
+| C1 | 100.0 | 100.0 | 99.9 | 98.7 | 89.1 | 54.2 | 40.2 |
+| C2 | 100.0 | 100.0 | 100.0 | 99.9 | 92.7 | **54.4** | 38.0 |
+
+Clean details:
+
+| Model | Accuracy | Macro-F1 | Normal | Imbalance | Misalign. | Bearing | Normal false-alarm |
+|---|---|---|---|---|---|---|---|
+| T1 | 97.95 | 96.50 | 97.0 | 99.9 | 98.8 | 97.0 | 2.95 |
+| T2 | 99.74 | 99.67 | 99.7 | 100.0 | 99.7 | 99.7 | 0.33 |
+| C1 | 99.99 | 99.98 | 99.9 | 100.0 | 100.0 | 100.0 | 0.08 |
+| C2 | 100.00 | 100.00 | 100.0 | 100.0 | 100.0 | 100.0 | 0.00 |
+
+Per-class recall at 0 dB: T2 has Normal 48.3, imbalance 96.4, misalignment 98.7, bearing 95.6
+(false-alarm 51.7 %). C2 has Normal 15.2, imbalance 12.7, misalignment 89.7, bearing 100.0
+(false-alarm 84.8 %).
+
+### 6.2 Effects (pp, paired recording-level 95 % CI)
+
+| Contrast | clean | 5 dB | 0 dB | −5 dB |
+|---|---|---|---|---|
+| T2 − T1 | +1.6 [1.0, 2.4] | +20.5 [18.3, 22.8] | **+21.8 [14.3, 29.2]** | +32.2 [28.4, 36.1] |
+| C2 − C1 | 0.0 [0.0, 0.1] | +3.7 [2.5, 5.0] | **+0.2 [−1.6, 2.0]** | −2.2 [−3.5, −0.9] |
+| T1 − C1 | −1.8 [−2.7, −1.2] | −11.4 [−16.3, −6.2] | +8.8 [5.0, 12.3] | −0.5 [−2.2, 1.4] |
+| T2 − C2 | −0.2 [−0.4, −0.1] | +5.5 [1.6, 11.5] | **+30.4 [20.5, 39.4]** | +33.9 [30.1, 37.7] |
+| Interaction | +1.5 [1.0, 2.3] | +16.9 [14.0, 19.7] | **+21.6 [13.1, 29.7]** | +34.4 [30.2, 38.3] |
+
+### 6.3 Gain (follow-up suite, 14 scenarios)
+
+| Model | Worst | Common gain (min) | Per-channel (min) | Calibration (min) |
+|---|---|---|---|---|
+| T2 | 67.7 (all accelerometers ×2) | 85.2 | 83.2 | 67.7 |
+| C2 | **99.6** (all accelerometers ×2) | 99.6 | 100.0 | 99.6 |
+
+### 6.4 Confound hold-outs (each model trained on its own split)
+
+| Hold-out (report set) | Metric | T1 | T2 | C1 | C2 |
+|---|---|---|---|---|---|
+| `bear35`: bearing 35 g, 173 recordings | bearing recall (%) | 48.8 | 81.3 | 70.4 | **87.2** |
+| | recording-vote errors | 85 | 29 | 44 | **15** |
+| | windows called imbalance | 21,057 | 7,735 | 12,378 | **4,982** |
+| `imb35`: imbalance 35 g, 32 recordings | imbalance recall (%) | 72.8 | 65.6 | 66.6 | **74.9** |
+| | recording-vote errors | 7 | 10 | 8 | 9 |
+
+In `bear35`, most errors are bearing windows called imbalance, the confound found in the
+audit. Amplitude reduces that error for **both** architectures here: T2 − T1 = +32.5 pp and
+C2 − C1 = +16.8 pp, and C2 is best. In `imb35` the four models are close. With 32
+recordings, one seed cannot separate them.
+
+### 6.5 Corrected vs. original protocol
+
+The corrected protocol reproduces every qualitative finding of §3:
+- amplitude helps only the Transformer on clean data and under noise;
+- C2 ≈ C1 at 0 dB;
+- T2 − C2 at 0 dB is large (+30.4 pp here vs +23.8 pp for seed 42 in §3);
+- C2 is gain-invariant and T2 is not.
+
+T2 at 0 dB is higher here (84.7 vs 80.1 % for seed 42 in §3). This is one seed with a
+different noise generator, so it is not evidence that the corrected protocol favours T2.
+Three-seed confirmation under `random_p2` is running.
 
 ## 7. Suggested next steps (not started)
 
-1. If the corrected protocol confirms T2 − C2 at 0 dB, run seeds 1 and 2 for all four models
-   under `random_p2`, as the brief specifies.
+1. (Running) seeds 1 and 2 for all four models under `random_p2`, as the brief specifies,
+   because seed 42 confirmed a meaningful T2 − C2 difference at 0 dB.
 2. **Test the reliance mechanism directly:** evaluate T2 and C2 at 0 dB with the amplitude
    input replaced by its training mean, and with clean ln σ alongside noisy tokens. If T2's
    advantage disappears when amplitude is neutralized, the amplitude mechanism is confirmed.

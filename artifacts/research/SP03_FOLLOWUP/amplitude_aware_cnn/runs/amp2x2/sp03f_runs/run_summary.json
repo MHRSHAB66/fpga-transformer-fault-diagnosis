@@ -1,0 +1,22 @@
+{
+ "jobs": 12,
+ "done_total": 12,
+ "done_this_session": [
+  "AC_C1_R0_bear35_s42",
+  "AC_C1_R0_imb35_s42",
+  "AC_C1_R0_random_p2_s42",
+  "AC_C1amp_R0_bear35_s42",
+  "AC_C1amp_R0_imb35_s42",
+  "AC_C1amp_R0_random_p2_s42",
+  "AC_T1_R0_bear35_s42",
+  "AC_T1_R0_imb35_s42",
+  "AC_T1_R0_random_p2_s42",
+  "AC_T1amp_R0_bear35_s42",
+  "AC_T1amp_R0_imb35_s42",
+  "AC_T1amp_R0_random_p2_s42"
+ ],
+ "failed": [],
+ "remaining": [],
+ "wall_seconds": 4636.086463212967,
+ "gpus": 2
+}

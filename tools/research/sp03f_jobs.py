@@ -179,10 +179,18 @@ def amp2x2():
     return jobs
 
 
+def amp2x2_seeds():
+    """Confirmation of amp2x2 random_p2 with seeds 1 and 2 (all four models trained)."""
+    m = {"T1": MODELS["T1"], "T1amp": MODELS["T1"], "C1": MODELS["C1"], "C1amp": MODELS["C1"]}
+    return [J(f"AC_{name}_R0_random_p2_s{s}", spec, "random_p2", s, COST[name[:2]] * 2, recipe="R0",
+              robust=1, **({"amp": 8} if name.endswith("amp") else {}))
+            for s in (1, 2) for name, spec in m.items()]
+
+
 def jobset(name):
     sel = json.loads(SEL.read_text()) if SEL.exists() else {}
     fn = {"s1": s1, "s2": s2, "s12": lambda: s1() + s2(), "s35": lambda: s3(sel) + s5_screen(sel),
-          "amp2x2": amp2x2}
+          "amp2x2": amp2x2, "amp2x2s": amp2x2_seeds}
     if name in fn:
         jobs = fn[name]()
     else:
