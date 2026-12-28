@@ -1,0 +1,153 @@
+{
+ "job": {
+  "id": "D1_H2_W2048_sev_max_nmid_s0",
+  "model": "CNNATT:N1",
+  "protocol": "sev_max_nmid",
+  "seed": 0,
+  "cost": 4.8,
+  "window": 2048
+ },
+ "recipe": {
+  "opt": "adamw",
+  "lr": 0.001,
+  "wd": 0.05,
+  "batch": 128,
+  "sched": "cosine",
+  "warmup": 2,
+  "epochs": 40,
+  "epoch_windows": 65536,
+  "patience": null,
+  "clip": 1.0
+ },
+ "params": 13236,
+ "L": 512,
+ "best_epoch": 8,
+ "best_sel_macro_f1": 0.969822863283666,
+ "epochs_run": 40,
+ "train_files": 937,
+ "select_files": 333,
+ "report_files": 290,
+ "train_windows": 227691,
+ "device": "Tesla T4",
+ "torch": "2.11.0+cu130",
+ "sel": {
+  "accuracy": 0.9736129572195146,
+  "balanced_accuracy": 0.9869860436120299,
+  "macro_f1": 0.9697334942209164,
+  "recall": [
+   1.0,
+   0.9993354009747453,
+   0.9842978471262097,
+   0.9643109263471645
+  ],
+  "precision": [
+   1.0,
+   0.8327487539228355,
+   0.9992981752556648,
+   0.9935749787853073
+  ],
+  "normal_recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "fault_recall": 1.0,
+  "missed_fault_rate": 0.0,
+  "classes_present": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "confusion": [
+   [
+    488,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    4511,
+    3,
+    0
+   ],
+   [
+    0,
+    0,
+    9967,
+    159
+   ],
+   [
+    0,
+    906,
+    4,
+    24588
+   ]
+  ],
+  "windows": 40626,
+  "recordings": 333,
+  "worst_recording_acc": 0.5901639344262295,
+  "recordings_below_90pct": 31,
+  "vote_balanced_accuracy": 1.0,
+  "vote_errors": 0
+ },
+ "report": {
+  "accuracy": 0.7898530243075184,
+  "balanced_accuracy": 0.898939147105027,
+  "macro_f1": 0.8133112694317668,
+  "recall": [
+   0.9969262295081968,
+   0.9720799180327869,
+   0.9526293378752395,
+   0.6741211030038852
+  ],
+  "precision": [
+   0.9311004784688995,
+   0.35523729289525413,
+   0.9986608637428859,
+   0.9684841059151862
+  ],
+  "normal_recall": 0.9969262295081968,
+  "false_alarm_rate": 0.0030737704918032786,
+  "fault_recall": 0.9979072200906871,
+  "missed_fault_rate": 0.0020927799093128706,
+  "classes_present": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "confusion": [
+   [
+    973,
+    0,
+    0,
+    3
+   ],
+   [
+    45,
+    3795,
+    4,
+    60
+   ],
+   [
+    0,
+    45,
+    8949,
+    400
+   ],
+   [
+    27,
+    6843,
+    8,
+    14228
+   ]
+  ],
+  "windows": 35380,
+  "recordings": 290,
+  "worst_recording_acc": 0.0,
+  "recordings_below_90pct": 97,
+  "vote_balanced_accuracy": 0.9205202312138728,
+  "vote_errors": 55
+ },
+ "train_seconds": 175.93825340270996,
+ "total_seconds": 175.9382553100586
+}

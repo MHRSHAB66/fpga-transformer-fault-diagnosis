@@ -1,0 +1,153 @@
+{
+ "job": {
+  "id": "D1_H2_W4096_speed_mid_s0",
+  "model": "CNNATT:N1",
+  "protocol": "speed_mid",
+  "seed": 0,
+  "cost": 9.6,
+  "window": 4096
+ },
+ "recipe": {
+  "opt": "adamw",
+  "lr": 0.001,
+  "wd": 0.05,
+  "batch": 128,
+  "sched": "cosine",
+  "warmup": 2,
+  "epochs": 40,
+  "epoch_windows": 65536,
+  "patience": null,
+  "clip": 1.0
+ },
+ "params": 13236,
+ "L": 1024,
+ "best_epoch": 27,
+ "best_sel_macro_f1": 1.0,
+ "epochs_run": 40,
+ "train_files": 1082,
+ "select_files": 155,
+ "report_files": 323,
+ "train_windows": 260762,
+ "device": "Tesla T4",
+ "torch": "2.11.0+cu130",
+ "sel": {
+  "accuracy": 1.0,
+  "balanced_accuracy": 1.0,
+  "macro_f1": 1.0,
+  "recall": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "precision": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "normal_recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "fault_recall": 1.0,
+  "missed_fault_rate": 0.0,
+  "classes_present": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "confusion": [
+   [
+    244,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1708,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    2135,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    5368
+   ]
+  ],
+  "windows": 9455,
+  "recordings": 155,
+  "worst_recording_acc": 1.0,
+  "recordings_below_90pct": 0,
+  "vote_balanced_accuracy": 1.0,
+  "vote_errors": 0
+ },
+ "report": {
+  "accuracy": 0.9973608079987819,
+  "balanced_accuracy": 0.9976733639293163,
+  "macro_f1": 0.9920972250909689,
+  "recall": [
+   1.0,
+   0.9933314809669352,
+   1.0,
+   0.9973619747503297
+  ],
+  "precision": [
+   0.9549902152641878,
+   0.9922286983069665,
+   1.0,
+   0.9999055445357514
+  ],
+  "normal_recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "fault_recall": 0.9988030184751496,
+  "missed_fault_rate": 0.0011969815248503773,
+  "classes_present": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "confusion": [
+   [
+    488,
+    0,
+    0,
+    0
+   ],
+   [
+    23,
+    3575,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    5002,
+    0
+   ],
+   [
+    0,
+    28,
+    0,
+    10586
+   ]
+  ],
+  "windows": 19703,
+  "recordings": 323,
+  "worst_recording_acc": 0.819672131147541,
+  "recordings_below_90pct": 4,
+  "vote_balanced_accuracy": 1.0,
+  "vote_errors": 0
+ },
+ "train_seconds": 214.4750576019287,
+ "total_seconds": 214.47505927085876
+}

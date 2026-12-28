@@ -1,0 +1,153 @@
+{
+ "job": {
+  "id": "D1_C1_W4096_speed_mid_s0",
+  "model": "CNN:N1",
+  "protocol": "speed_mid",
+  "seed": 0,
+  "cost": 8.0,
+  "window": 4096
+ },
+ "recipe": {
+  "opt": "adamw",
+  "lr": 0.001,
+  "wd": 0.05,
+  "batch": 128,
+  "sched": "cosine",
+  "warmup": 2,
+  "epochs": 40,
+  "epoch_windows": 65536,
+  "patience": null,
+  "clip": 1.0
+ },
+ "params": 8948,
+ "L": 1024,
+ "best_epoch": 7,
+ "best_sel_macro_f1": 1.0,
+ "epochs_run": 40,
+ "train_files": 1082,
+ "select_files": 155,
+ "report_files": 323,
+ "train_windows": 260762,
+ "device": "Tesla T4",
+ "torch": "2.11.0+cu130",
+ "sel": {
+  "accuracy": 1.0,
+  "balanced_accuracy": 1.0,
+  "macro_f1": 1.0,
+  "recall": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "precision": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "normal_recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "fault_recall": 1.0,
+  "missed_fault_rate": 0.0,
+  "classes_present": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "confusion": [
+   [
+    244,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1708,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    2135,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    5368
+   ]
+  ],
+  "windows": 9455,
+  "recordings": 155,
+  "worst_recording_acc": 1.0,
+  "recordings_below_90pct": 0,
+  "vote_balanced_accuracy": 1.0,
+  "vote_errors": 0
+ },
+ "report": {
+  "accuracy": 1.0,
+  "balanced_accuracy": 1.0,
+  "macro_f1": 1.0,
+  "recall": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "precision": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "normal_recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "fault_recall": 1.0,
+  "missed_fault_rate": 0.0,
+  "classes_present": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "confusion": [
+   [
+    488,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    3599,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    5002,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    10614
+   ]
+  ],
+  "windows": 19703,
+  "recordings": 323,
+  "worst_recording_acc": 1.0,
+  "recordings_below_90pct": 0,
+  "vote_balanced_accuracy": 1.0,
+  "vote_errors": 0
+ },
+ "train_seconds": 146.02255177497864,
+ "total_seconds": 146.02255392074585
+}

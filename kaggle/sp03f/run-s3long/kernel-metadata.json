@@ -1,0 +1,22 @@
+{
+  "id": "mehrdadsheikhabbasi/fpga-fault-sp03f-run-s3long",
+  "title": "FPGA Fault SP03F Run s3long",
+  "code_file": "sp03f-run-s3long.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "mehrdadsheikhabbasi/fpga-fault-src"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "mehrdadsheikhabbasi/fpga-fault-sp03f-cache",
+    "mehrdadsheikhabbasi/fpga-fault-sp03f-run-s12",
+    "mehrdadsheikhabbasi/fpga-fault-sp03f-run-s35"
+  ],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}
