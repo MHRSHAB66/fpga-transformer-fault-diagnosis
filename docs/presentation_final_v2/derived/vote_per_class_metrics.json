@@ -1,0 +1,102 @@
+{
+ "source": "recorded board outputs (fulltest.out); labels artifacts\\results\\fpga_rawinput_testset_20261109\\labels.txt",
+ "note": "derived for the final presentation; no new board run",
+ "runs": {
+  "V3_clean": {
+   "run_dir": "artifacts/results/raw_core_board_fulltest_20261111_130927",
+   "input": "/home/xilinx/raw_testset_20261109/fpga_testset_raw.i32.gz",
+   "deployment": "/home/xilinx/deployments/seq256_vote_z7020_20261110",
+   "windows": 95404,
+   "accuracy_window": 0.9777053373024192,
+   "accuracy_vote_k5": 0.9908389585342333,
+   "recall_window": {
+    "normal": 0.8721311475409836,
+    "imbalance": 0.9777954489845853,
+    "misalignment": 0.9908925318761385,
+    "bearing_fault": 0.9765154403354938
+   },
+   "recall_vote_k5": {
+    "normal": 0.9528688524590164,
+    "imbalance": 0.9886224614631759,
+    "misalignment": 0.9938317602252028,
+    "bearing_fault": 0.9919176515440336
+   },
+   "false_alarm_rate_window": 0.12786885245901639,
+   "false_alarm_rate_vote_k5": 0.0471311475409836,
+   "fault_detection_rate_window": 0.9980314960629921,
+   "fault_detection_rate_vote_k5": 0.9996988081407857
+  },
+  "V4_clean": {
+   "run_dir": "artifacts/results/raw_core_board_fulltest_20261111_155757",
+   "input": "/home/xilinx/raw_testset_20261109/fpga_testset_raw.i32.gz",
+   "deployment": "/home/xilinx/deployments/seq256_vote_noiseaug_z7020_20261111",
+   "windows": 95404,
+   "accuracy_window": 0.9740157645381745,
+   "accuracy_vote_k5": 0.9876734728103643,
+   "recall_window": {
+    "normal": 0.9655737704918033,
+    "imbalance": 0.96372644971862,
+    "misalignment": 0.9795909918860739,
+    "bearing_fault": 0.9750476553564621
+   },
+   "recall_vote_k5": {
+    "normal": 0.9868852459016394,
+    "imbalance": 0.9674577930022021,
+    "misalignment": 0.9911823149528067,
+    "bearing_fault": 0.9923942051086542
+   },
+   "false_alarm_rate_window": 0.03442622950819672,
+   "false_alarm_rate_vote_k5": 0.013114754098360656,
+   "fault_detection_rate_window": 0.9937502689213029,
+   "fault_detection_rate_vote_k5": 0.9987306914504539
+  },
+  "V3_snr0dB": {
+   "run_dir": "artifacts/results/raw_core_board_fulltest_20261111_170226",
+   "input": "/home/xilinx/raw_testset_perturbed_20261111/fpga_testset_raw_snr0.i32.gz",
+   "deployment": "/home/xilinx/deployments/seq256_vote_z7020_20261110",
+   "windows": 95404,
+   "accuracy_window": 0.8278269254957863,
+   "accuracy_vote_k5": 0.8394092490880886,
+   "recall_window": {
+    "normal": 0.002459016393442623,
+    "imbalance": 0.7148886713971128,
+    "misalignment": 0.9974747474747475,
+    "bearing_fault": 0.823293938238658
+   },
+   "recall_vote_k5": {
+    "normal": 0.0,
+    "imbalance": 0.7197210667971617,
+    "misalignment": 0.9954876635204504,
+    "bearing_fault": 0.8438810522302707
+   },
+   "false_alarm_rate_window": 0.9975409836065574,
+   "false_alarm_rate_vote_k5": 1.0,
+   "fault_detection_rate_window": 1.0,
+   "fault_detection_rate_vote_k5": 1.0
+  },
+  "V4_snr0dB": {
+   "run_dir": "artifacts/results/raw_core_board_fulltest_20261111_163200",
+   "input": "/home/xilinx/raw_testset_perturbed_20261111/fpga_testset_raw_snr0.i32.gz",
+   "deployment": "/home/xilinx/deployments/seq256_vote_noiseaug_z7020_20261111",
+   "windows": 95404,
+   "accuracy_window": 0.9013039285564547,
+   "accuracy_vote_k5": 0.9383464005702067,
+   "recall_window": {
+    "normal": 0.8877049180327868,
+    "imbalance": 0.943662833374113,
+    "misalignment": 0.9314456035767511,
+    "bearing_fault": 0.8748570339306138
+   },
+   "recall_vote_k5": {
+    "normal": 0.9639344262295082,
+    "imbalance": 0.957058967457793,
+    "misalignment": 0.9590991886073853,
+    "bearing_fault": 0.9217689668318719
+   },
+   "false_alarm_rate_window": 0.11229508196721312,
+   "false_alarm_rate_vote_k5": 0.036065573770491806,
+   "fault_detection_rate_window": 0.9739469041779614,
+   "fault_detection_rate_vote_k5": 0.9853599242717611
+  }
+ }
+}
