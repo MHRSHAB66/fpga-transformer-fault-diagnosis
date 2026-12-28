@@ -1,0 +1,631 @@
+% BSc thesis extended technical summary (DEAI application).
+% Build: pdflatex thesis_summary && bibtex thesis_summary && pdflatex x2
+% Figures 3-7: python docs/applications/deai_thesis_summary/scripts/make_figures.py
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,margin=2.2cm,top=2.0cm,bottom=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\definecolor{navy}{HTML}{1F4E79}
+\definecolor{sand}{HTML}{F2EEE6}
+\definecolor{ice}{HTML}{E8EFF7}
+\definecolor{rust}{HTML}{C55A11}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy}
+
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=1.3em}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\renewcommand{\arraystretch}{1.08}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize M.\ SheikhAbbasi --- BSc thesis extended technical summary}
+\fancyfoot[R]{\footnotesize \thepage}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ms}{\,ms}
+\newcommand{\pp}{\,pp}
+
+\begin{document}
+
+% ------------------------------------------------------------------ title
+\begin{center}
+{\small\scshape BSc Thesis --- Extended Technical Summary}\\[5pt]
+{\Large\bfseries Real-Time Transformer-Based Machinery Fault Diagnosis on FPGA:\\[2pt]
+Integer-Only Inference, Hardware--Software Co-Design,\\[2pt] and Experimental Evaluation}\\[8pt]
+{\large Mehrdad SheikhAbbasi}\\[2pt]
+{\small B.Sc.\ in Computer Engineering, Department of Computer Engineering,\\
+Amirkabir University of Technology (Tehran Polytechnic), Tehran, Iran}\\[2pt]
+{\small Supervisor: Dr.\ Morteza Saheb-al-Zamani \quad$\cdot$\quad Expected graduation: February 2027 \quad$\cdot$\quad December 2026}\\[2pt]
+{\small Repository: \url{https://github.com/MHRSHAB66/fpga-transformer-fault-diagnosis}}
+\end{center}
+
+\vspace{-2pt}
+{\small\noindent\textit{Status.} This document summarises the technical work of my B.Sc.\ thesis, registered under the title
+\emph{``Design and Implementation of a Real-Time Machinery Condition Monitoring System Using a Transformer Neural Network on FPGA''}
+(signed proposal, version~5). The thesis has not yet been written up in final form or defended; nothing here has been published.
+All numbers come from recorded artefacts in the project repository~\citep{repo}; the evidence level of each result (software, simulation,
+synthesis estimate, post-route report or physical-board measurement) is stated where it matters.}
+
+% ------------------------------------------------------------------ abstract
+\begin{center}\begin{minipage}{0.92\textwidth}
+\small\textbf{Abstract.}
+Machinery condition monitoring requires multichannel vibration signals to be classified continuously within a fixed time budget,
+often on embedded hardware. This thesis investigates whether a Transformer classifier can do so on a low-cost Zynq-7020
+system-on-chip using integer-only arithmetic. On the MAFAULDA dataset (eight channels, \SI{50}{kHz}, four classes, recording-level
+split), each 1{,}024-sample window (20.48\ms) is normalised per channel, quantised and aggregated 4:1 into 256 tokens. A one-layer,
+four-head Transformer (9{,}492 parameters) is trained in PyTorch and converted by symmetric INT10 post-training quantisation with
+fixed-point requantisation and table-based softmax, GELU and LayerNorm. A high-level-synthesis accelerator computes attention one
+query row at a time, runs the heads as parallel dataflow processes and performs the normalisation on chip. On the physical board,
+the logits equal those of an integer software reference on all 95{,}404 held-out test windows; per-window accuracy is 97.77\%
+(float model: 97.65\%), and a five-window majority vote in programmable logic raises system-level accuracy to 99.08\%. The FPGA
+computation takes 15.0\ms\ by HLS schedule. In board-side runs, 1.4~million consecutive windows completed within the 20.48\ms\
+period (maximum 19.25\ms). This is empirical evidence, not a formal worst-case guarantee; with a Windows PC and Ethernet in the
+loop, 0.042\% of windows missed the deadline. Follow-up studies show that on this dataset a small 1D CNN and spectral classifiers
+match or exceed the Transformer in accuracy, noise robustness and data efficiency, pointing to the input representation rather than
+attention as the dominant factor.
+\end{minipage}\end{center}
+
+% ==================================================================
+\section{Introduction and Research Objectives}
+\label{sec:intro}
+
+Unplanned failures of rotating machines (imbalance, shaft misalignment, bearing defects) are a major cause of industrial downtime.
+Predictive maintenance replaces fixed service intervals with continuous inference from sensor data, which turns fault diagnosis
+into a streaming classification problem: multichannel time series arrive at a fixed rate, and each window must be classified before
+the next one is complete. Deep sequence models, including Transformers~\citep{vaswani2017attention}, have been applied to such
+signals~\citep{jin2021tst,nascimento2022t4pdm}, but are usually evaluated offline on a workstation. Running them next to the sensor
+raises three problems: self-attention cost grows quadratically with sequence length; floating-point softmax, LayerNorm and GELU are
+expensive in programmable logic; and a real-time claim requires a defined timing boundary and measured evidence, not only an average
+throughput.
+
+The thesis therefore asks whether a complete data-to-decision pipeline (preprocessing, Transformer inference and the class decision)
+can run on a small FPGA system-on-chip within the acquisition period, with outputs that are verifiably identical to a software
+reference. Its engineering requirements were:
+\begin{enumerate}
+  \item \textbf{Accuracy:} four-class diagnosis on unseen recordings, evaluated without leakage between recordings.
+  \item \textbf{Integer-only inference:} every tensor in the deployed datapath is an integer; real-valued quantities exist only as
+        precomputed constants.
+  \item \textbf{Bit-exact verification:} board outputs must equal a software reference at logit level, not just in aggregate accuracy.
+  \item \textbf{Timing:} one decision per 20.48\ms\ window (48.83 windows/s), with each timing claim tied to an explicit boundary.
+  \item \textbf{Resources:} fit a Xilinx XC7Z020 (53{,}200 LUTs, 220 DSP slices, 140 BRAM tiles) at \SI{100}{MHz}.
+\end{enumerate}
+Because sequence length and bit width affect both accuracy and hardware cost, the work was organised as hardware--software
+co-design: model choices were revisited when hardware evidence required it (Sections~\ref{sec:data} and~\ref{sec:hw}).
+
+% ==================================================================
+\section{Dataset and Data Processing}
+\label{sec:data}
+
+\textbf{Dataset.} MAFAULDA~\citep{mafaulda} contains 1{,}951 recordings from a SpectraQuest machinery fault simulator, each 5\,s at
+\SI{50}{kHz} (250{,}000 samples) with eight channels: a tachometer, triaxial accelerometers at the underhang and overhang bearings,
+and a microphone. Its six simulated states were grouped into four classes: \emph{normal} (49 recordings), \emph{imbalance} (333),
+\emph{misalignment} (horizontal and vertical, 498) and \emph{bearing fault} (underhang and overhang, 1{,}071). All eight channels
+are used.
+
+\textbf{Windows and split.} Each recording is cut into non-overlapping 1{,}024-sample windows (244 per recording); one window spans
+20.48\ms, which defines the real-time period. Windows of one recording are strongly correlated, so the split is made at recording
+level \emph{before} windowing (70/10/20, stratified by class, seed 42); no recording contributes to more than one split
+(Table~\ref{tab:data}). Model and calibration choices were made on training or validation data, with one historical exception
+noted in Section~\ref{sec:quant} (the bit-width sweep). A limitation of this split is examined in Section~\ref{sec:ext}: every test recording shares fault
+type and severity with some training recording, at a median rotation-speed distance of 1.0\,Hz, so the test measures generalisation
+to new recordings and speeds of known conditions rather than to unseen fault severities~\citep{vieira2026realistic}.
+
+\begin{table}[t]
+\centering\small
+\caption{Recording-level split of MAFAULDA (windows of 1{,}024 samples, stride 1{,}024).}
+\label{tab:data}
+\begin{tabular}{lrrrrr}
+\toprule
+Split & Recordings & Normal & Imbalance & Misalignment & Bearing fault \\
+\midrule
+Train      & 1{,}365 & 8{,}296 & 56{,}852 & 85{,}156 & 182{,}756 \\
+Validation &     195 & 1{,}220 &  8{,}052 & 12{,}200 &  26{,}108 \\
+Test       &     391 & 2{,}440 & 16{,}348 & 24{,}156 &  52{,}460 \\
+\midrule
+Test recordings & & 10 & 67 & 99 & 215 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Normalisation.} Each window is z-scored per channel using its own mean and standard deviation. This was chosen because it
+is self-contained, so the hardware needs no stored dataset statistics and no buffering beyond the window being classified, and because it
+removes per-sensor gain. The cost, quantified later (Section~\ref{sec:ext}), is that the absolute vibration level, which partly
+distinguishes normal operation from mild faults, is no longer visible to the model.
+
+\textbf{Temporal aggregation.} The first hardware experiments used the full 1{,}024-sample sequence. Even after extensive HLS
+optimisation, the attention stage remained about three times slower than the window period (Figure~\ref{fig:hls}). Because
+score computation scales with $L^2$, a 4:1 mean over consecutive samples ($L = 256$) reduces the number of attention scores per head
+16-fold, and the per-query score buffer from 1{,}024 to 256 entries. The deployed model was retrained from scratch on aggregated
+tokens. In the INT10 datapath, aggregation is an exact integer mean with round-half-away-from-zero, so the software reference and
+the hardware compute identical tokens. A later spectral study (SP01, Section~\ref{sec:ext}) showed that this aggregation is not an
+anti-aliasing filter: it attenuates the band edge at \SI{6.25}{kHz} by only 3.7\,dB and folds a narrow \SI{22.0}{kHz} line present
+in all sensor channels to \SI{2.98}{kHz}.
+
+\textbf{Class imbalance and metrics.} The training set is imbalanced 22:1 (bearing fault : normal). Training uses class-weighted
+cross-entropy, and results are reported with macro-F1 and per-class recall in addition to accuracy, because accuracy is dominated
+by the bearing-fault class. The normal class is both the rarest and the most safety-relevant (false alarms), and only 10 normal test
+recordings exist, so its recall is uncertain: a recording-level bootstrap gives 87.2\% with a 95\% interval of [79.9, 93.6]\%.
+
+% ==================================================================
+\section{Machine Learning Methodology}
+\label{sec:ml}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, node distance=3.5mm and 3.2mm,
+  blk/.style={draw=navy, fill=ice, rounded corners=1.5pt, align=center, minimum height=9mm, inner sep=2.5pt},
+  pre/.style={blk, fill=sand, draw=rust},
+  arr/.style={-{Latex[length=1.6mm]}, thick, navy!80}]
+\node[pre] (raw) {raw window\\$1024\times 8$};
+\node[pre, right=of raw] (z) {per-channel\\z-score};
+\node[pre, right=of z] (q) {INT10\\quantise};
+\node[pre, right=of q] (agg) {4:1 mean\\$256\times 8$};
+\node[blk, right=of agg] (proj) {linear $8{\to}32$\\+ sinusoidal PE};
+\node[blk, below=7mm of proj, xshift=-4mm] (mhsa) {multi-head\\self-attention\\4 heads, $d_h{=}8$};
+\node[blk, left=of mhsa] (ln1) {add +\\LayerNorm};
+\node[blk, left=of ln1] (ffn) {FFN\\$32{\to}64{\to}32$\\GELU};
+\node[blk, left=of ffn] (ln2) {add +\\LayerNorm};
+\node[blk, left=of ln2] (pool) {mean pool\\over 256\\tokens};
+\node[blk, below=7mm of pool, xshift=6mm] (cls) {LayerNorm, $32{\to}16$,\\GELU, $16{\to}4$};
+\node[blk, right=of cls] (am) {4 logits $\to$\\argmax};
+\node[pre, right=of am] (vote) {majority vote\\over $k$ windows};
+\begin{scope}[on background layer]
+\node[draw=navy, dashed, rounded corners, fit=(mhsa)(ln1)(ffn)(ln2), inner sep=3pt,
+      label={[font=\scriptsize, text=navy]right:{\begin{tabular}{@{}l@{}}1 encoder\\layer\\(post-norm)\end{tabular}}}] (enc) {};
+\end{scope}
+\draw[arr] (raw)--(z); \draw[arr] (z)--(q); \draw[arr] (q)--(agg); \draw[arr] (agg)--(proj);
+\draw[arr] (proj.south) -- ++(0,-2.2mm) -| (mhsa.north);
+\draw[arr] (mhsa)--(ln1); \draw[arr] (ln1)--(ffn); \draw[arr] (ffn)--(ln2); \draw[arr] (ln2)--(pool);
+\draw[arr] (pool.south) -- ++(0,-2.2mm) -| (cls.north);
+\draw[arr] (cls)--(am); \draw[arr] (am)--(vote);
+\end{tikzpicture}
+\caption{Deployed model and preprocessing. Sand-coloured blocks are preprocessing and post-processing; in the final hardware
+(V2--V4) all blocks, including normalisation and voting, run in programmable logic. 9{,}492 trainable parameters; about
+6.36\,M multiply--accumulates per window.}
+\label{fig:model}
+\end{figure}
+
+\textbf{Architecture.} The classifier (Figure~\ref{fig:model}) is a compact Transformer encoder~\citep{vaswani2017attention}. A
+linear projection maps each 8-channel token to $d = 32$, and a fixed sinusoidal positional encoding is added. One post-norm encoder
+layer applies four-head self-attention ($d_h = 8$) and a feed-forward network ($32\to64\to32$, GELU~\citep{hendrycks2016gelu}),
+each followed by a residual connection and LayerNorm~\citep{ba2016layernorm}. Token outputs are mean-pooled, and a small head
+(LayerNorm, $32\to16$, GELU, $16\to4$) produces four logits. Mean pooling was preferred to a class token because it uses no extra
+sequence position and maps to a single accumulation in hardware.
+
+\textbf{Architecture selection.} Size was selected before any hardware existed, by validation accuracy on the full-length
+($L = 1024$) input with a fixed short training budget. Accuracy increased with width: $d = 64$, two layers (69{,}860 parameters)
+reached 99.66\%; $d = 32$, two layers (18{,}036) 98.19\%; $d = 32$, one layer (9{,}492) 98.28\%; and $d = 16$, one layer (2{,}572)
+95.84\%. A wider FFN did not help (FFN 128: 97.46\%). The one-layer $d = 32$ model was chosen as the knee of the accuracy--size
+curve, giving up about 1.4\pp\ of validation accuracy for a 7.4$\times$ reduction in parameters relative to the most accurate
+configuration. The two-layer model trained under the full recipe (98.22\% test accuracy at $L = 1024$) remains a software reference
+only and was never deployed.
+
+\textbf{Training.} Models were trained in PyTorch with Adam (learning rate $10^{-3}$, batch 64) and class-weighted cross-entropy,
+with checkpoints selected on validation data. For the deployed $L = 256$ model, two candidates were trained (from scratch, and
+warm-started from the $L = 1024$ checkpoint) and the one with higher validation macro-F1 (from scratch, 0.963) was selected; the test
+set was then evaluated once. Float test results: accuracy 97.65\%, macro-F1 95.46\%, normal recall 87.3\%.
+
+% ==================================================================
+\section{Quantisation and Efficient Inference}
+\label{sec:quant}
+
+\textbf{Scheme.} Weights, activations and attention probabilities use symmetric signed 10-bit codes without zero point
+($q \in [-511, 511]$, $x \approx s\,q$), in the style of integer-arithmetic-only inference~\citep{jacob2018quantization} and of
+integer-only Transformers~\citep{kim2021ibert,ling2024integer}. Weight scales are per tensor ($s_w = \max|W|/511$). Activation scales
+are max-abs values observed on 4{,}880 windows from 20 training recordings (post-training calibration). Matrix products accumulate in
+32 bits; the result is mapped to the next activation scale by a single integer constant,
+\begin{equation}
+  y = \operatorname{clamp}_{\pm 511}\!\Big(\operatorname{round}_{\mathrm{even}}\big(\mathrm{acc}\cdot M_q / 2^{40}\big)\Big),
+  \qquad M_q = \operatorname{round}\!\big(2^{40} s_x s_w / s_y\big),
+  \label{eq:requant}
+\end{equation}
+and residual additions use two such constants. All tie-breaking rules (round-half-to-even here, round-half-away-from-zero in
+aggregation, lowest index in argmax) are part of the numerical contract, because a single differently rounded value can change a
+class.
+
+\textbf{Nonlinear operations.} Softmax subtracts the row maximum, looks up $\exp$ in a 134-entry table indexed by the clamped integer
+difference, sums the entries, and converts each entry into a probability code in $[0, 511]$ by integer division. GELU is a 1{,}023-entry
+table indexed directly by the INT10 input code. LayerNorm computes an integer mean and variance and obtains $1/\sqrt{\mathrm{var}}$
+from a 256-entry mantissa table and an exponent shift. Table contents are computed once from the float functions; at inference
+time every access is a pure integer index.
+
+\textbf{Why INT10.} The bit width was chosen experimentally, on the earlier $L = 1024$ one-layer model. A sweep on a class-stratified
+subset of 4{,}000 test windows kept 16, 14, 12 and 10 bits within 0.25\pp\ of the float accuracy (96.4\%), whereas 8-bit
+post-training quantisation lost 7.7\pp, collapsing imbalance recall to 0.66. A full-test evaluation of that model at 10 bits
+cost 0.44\pp\ (97.11\% vs 97.55\%). This sweep used test windows, which in hindsight should have been validation windows; the
+choice it supported is coarse (8 vs 10 bits) and was not tuned further. The deployed $L = 256$ model was quantised with the same scheme and showed no degradation
+(Table~\ref{tab:cls}). The hardware motivation (narrower multipliers, accumulators and on-chip storage than 16 bits, with arbitrary
+precision available in HLS) is a design argument; no 16-bit core was synthesised for direct comparison.
+
+\textbf{Calibration sensitivity.} Re-calibrating with 12, 20, 40 and 80 training recordings (three seeds each) gave validation
+accuracies of 98.06--98.17\%, and every recording-level bootstrap interval of the difference to the deployed scales included zero,
+so the deployed scales were kept. The study also exposed a methodological point: an earlier report compared the board with a
+reference calibrated on 12 instead of 20 recordings. The aggregate accuracies differed by only 31 windows, but 225 individual
+predictions differed. Since then, all hardware comparisons use the exact deployed constants.
+
+\textbf{Numerical verification.} Equivalence is checked in a chain: PyTorch float model $\to$ Python integer reference $\to$
+bit-exact C++ model of the HLS source (g++) $\to$ Vitis HLS C-simulation with \texttt{ap\_int} types $\to$ physical board. A
+contract test suite confirms that the float64 implementation of Eq.~\eqref{eq:requant} in the Python reference equals
+the Q40 integer form for every reachable accumulator value under the deployed constants. On the board, all four logits of every
+one of the 95{,}404 test windows equal the C++ model and the Python reference (Section~\ref{sec:eval}).
+
+% ==================================================================
+\section{FPGA Architecture and Hardware--Software Co-Design}
+\label{sec:hw}
+
+\textbf{Platform.} MYIR Z-Turn board with a Xilinx XC7Z020-1CLG400C (dual ARM Cortex-A9 and Artix-7-class logic). The core is
+written in C++ for Vitis HLS 2020.2 and integrated in Vivado 2020.2 at \SI{100}{MHz}. The ARM runs Linux with PYNQ~2.4.
+Figure~\ref{fig:hw} shows the deployed system.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  blk/.style={draw=navy, fill=ice, rounded corners=1.5pt, align=center, minimum height=8.5mm, inner sep=2.2pt},
+  ps/.style={blk, fill=sand, draw=rust, minimum width=22mm},
+  arr/.style={-{Latex[length=1.5mm]}, thick, navy!80},
+  bus/.style={{Latex[length=1.5mm]}-{Latex[length=1.5mm]}, thick, rust}]
+\node[ps] (ddr) at (1.3,0) {DDR: window\\buffers};
+\node[ps] (arm) at (1.3,-1.5) {ARM Cortex-A9\\runtime (C / Python)};
+\node[ps] (eth) at (1.3,-3.0) {Ethernet / UART\\$\to$ PC monitor};
+\node[blk, minimum width=18mm] (dma) at (4.45,0) {AXI DMA\\MM2S / S2MM};
+\node[blk] (ing) at (7.25,0) {raw ingress: mean,\\$\sum d^2$, isqrt, INT10,\\4:1 mean};
+\node[blk] (inp) at (9.75,0) {input proj.\\+ PE};
+\node[blk] (kv) at (11.7,0) {fused K/V\\projection};
+\node[blk] (mem) at (14.35,0) {per-head K/V\\memories ($4\times$),\\8-way banked};
+\node[blk] (heads) at (13.55,-1.6) {4 head processes in parallel:\\score row (256) $\to$ exp-LUT\\softmax $\to$ context};
+\node[blk] (fin) at (10.35,-1.6) {out-proj., add, LN,\\FFN (4 MAC lanes),\\add, LN};
+\node[blk] (pool) at (7.45,-1.6) {mean pool,\\classifier\\(fabric mult.)};
+\node[blk] (arg) at (7.45,-3.05) {argmax +\\vote ($k\le 15$)};
+\node[blk] (regs) at (10.35,-3.05) {AXI-Lite registers:\\class, vote, count, $k$};
+\begin{scope}[on background layer]
+\node[draw=rust, rounded corners, fit=(ddr)(arm)(eth), inner sep=3pt,
+      label={[font=\scriptsize\bfseries, text=rust]above:Processing system}] {};
+\node[draw=navy, rounded corners, fill=navy!3, fit=(ing)(mem)(heads)(arg)(regs), inner sep=3.5pt,
+      label={[font=\scriptsize\bfseries, text=navy]above:Programmable logic: HLS IP at 100 MHz}] {};
+\node[draw=navy!60, dashed, rounded corners, fit=(heads)(fin), inner sep=2pt] (dfbox) {};
+\end{scope}
+\node[font=\scriptsize, text=navy, anchor=north east] at (dfbox.south east) {query-level DATAFLOW, 256 iterations};
+\draw[bus] (ddr)--(dma) node[midway, below, font=\tiny] {AXI HP};
+\draw[arr] (dma)--(ing);
+\draw[arr] (ing)--(inp); \draw[arr] (inp)--(kv); \draw[arr] (kv)--(mem);
+\draw[arr] (mem.south) -- (mem.south |- heads.north);
+\draw[arr] (heads)--(fin); \draw[arr] (fin)--(pool); \draw[arr] (pool)--(arg); \draw[arr] (arg)--(regs);
+\draw[arr] (pool.west) -| node[pos=0.25, below, font=\scriptsize]{4 logits} (dma.south);
+\draw[bus] (regs.south) -- ++(0,-0.55) -| node[pos=0.3, below, font=\scriptsize]{AXI GP: control and results} (3.2,-1.5) -- (arm.east);
+\end{tikzpicture}
+\caption{Deployed system (V3). Each 20.48\ms\ window of raw 24-bit samples ($8{,}192$ words) is moved by DMA into the IP, which
+normalises, quantises, aggregates and classifies it, and returns four logits and the class and vote registers.}
+\label{fig:hw}
+\end{figure}
+
+\textbf{Design versions.} Four physically tested configurations are referred to throughout:
+\textbf{V1} receives windows already normalised and quantised on the host;
+\textbf{V2} receives raw ADC-format samples and performs normalisation and quantisation on chip, with the class decided in logic;
+\textbf{V3} adds the temporal vote in logic (deployed version); and
+\textbf{V4} is V3 with the weights of a noise-augmented model (separate bitstream, Section~\ref{sec:ext}).
+
+\textbf{Main design decisions.} The latency budget is dominated by attention, so most decisions concern it. Figure~\ref{fig:hls}
+traces the HLS interval estimates through the main steps.
+\begin{enumerate}
+\item \emph{Row-wise attention.} $K$ and $V$ are computed once for all 256 tokens (with the two projections fused into one loop
+  nest, which halved its pipeline-fill overhead). Attention is then evaluated one query at a time: the 256 scores of a row are kept
+  in a local buffer, normalised and immediately reduced with $V$. The $L\times L$ score matrix (65{,}536 entries per head) is never
+  stored.
+\item \emph{Parallel heads with private memories.} Unrolling the head loop over shared $K/V$ arrays improved the interval by only
+  0.01\% while adding resources, because all heads competed for the same memory ports. Splitting $K/V$ into four per-head memories
+  and writing the heads as separate processes in one DATAFLOW region reduced the estimated interval 2.6-fold.
+\item \emph{Intra-head parallelism and memory bandwidth.} Per-head $K$ and $V$ are cyclically partitioned eight ways, so a
+  dot product over $d_h = 8$ reads all lanes in one cycle; two keys are processed per pipeline iteration.
+\item \emph{Query-level DATAFLOW.} Separating the immutable input buffer from the output buffer removed a false read-after-write
+  dependency, so that attention for query $i{+}1$ overlaps the residual/LayerNorm/FFN stage of query $i$.
+\item \emph{Selective pipelining instead of full unrolling.} An early variant fully unrolled the inner product of every linear
+  layer, which replicated weight ROMs and needed 136\% of the BRAM. Pipelining only the inner reduction (one weight read per
+  cycle) kept ROMs single-ported; extra MAC lanes were added only where profiling showed a bottleneck (four lanes in the FFN).
+\item \emph{Resource-aware allocation.} Synthesis is limited to 210 of 220 DSP slices. The once-per-window classifier
+  multipliers are mapped to fabric, and the preprocessing multiplications use shift-and-add logic, so neither takes DSPs from the
+  attention datapath.
+\item \emph{On-chip preprocessing.} The IP stores the raw window, computes per-channel sums, an integer mean, the sum of squared
+  deviations and an integer square root, then scales every sample to INT10 and aggregates 4:1 (three passes, about 0.26\ms\ by
+  HLS estimate). Its integer reference is bit-exact with the hardware; test accuracy is 97.7705\% against 97.7684\% for
+  host-side preprocessing.
+\item \emph{ARM--FPGA interface.} One AXI-DMA transfer of 32\,KiB carries a window; four logits return by DMA and the class/vote
+  results by AXI-Lite registers. The first physical bring-up failed because the DMA was configured for at most 16\,KiB per
+  transfer; it was rebuilt with a wider length register rather than splitting frames, which would have violated the
+  stream framing (TLAST) contract.
+\end{enumerate}
+HLS coding style mattered as much as pragmas: a first implementation of the five-window vote with 32-bit integers added 7.3k LUTs
+and failed routing, while a rewrite with 2-bit class and 4-bit count types, written as a select chain, cost 241 LUTs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/fig3_hls_progression.pdf}
+\caption{Vitis HLS interval estimates (XC7Z020, \SI{100}{MHz}) along the design history. Grey: full-length input ($L = 1024$);
+blue: aggregated input ($L = 256$). Estimates from C-synthesis reports, not board measurements; every candidate passed bit-exact
+C-simulation.}
+\label{fig:hls}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Implemented systems on the XC7Z020 (Vivado 2020.2 post-route reports of the complete design: PS, DMA, interconnect and IP).}
+\label{tab:hw}
+\begin{tabular}{llrrrrr}
+\toprule
+Version & Function in logic & LUT & FF & BRAM tiles & DSP & WNS (ns) \\
+\midrule
+V1 & INT10 tokens in, logits out       & 31{,}734 (59.7\%) & 30{,}921 & 70.5 & 210 & $+0.364$ \\
+V2 & + on-chip preprocessing, argmax   & 36{,}670 (68.9\%) & 36{,}163 & 76.5 & 210 & $+0.167$ \\
+V3 & + temporal vote (deployed)        & 36{,}911 (69.4\%) & 36{,}349 & 76.5 & 210 & $+0.135$ \\
+\midrule
+\multicolumn{7}{l}{\footnotesize Device: 53{,}200 LUT, 106{,}400 FF, 140 BRAM tiles, 220 DSP. V4 = V3 with other weights (36{,}788 LUT, WNS $+0.035$\,ns).}\\
+\multicolumn{7}{l}{\footnotesize HLS latency of the V3 core: 1{,}502{,}103--1{,}504{,}183 cycles = 15.02--15.04\ms\ at \SI{100}{MHz}.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==================================================================
+\section{Experimental Evaluation}
+\label{sec:eval}
+
+Unless stated otherwise, results refer to the full test split (391 recordings, 95{,}404 windows) and were measured on the physical
+board. Accuracy runs stream the recorded test windows from a file on the board in test-set order; timing runs replay windows
+preloaded into board memory. There was no live sensor.
+
+\textbf{Classification and numerical equivalence.} Table~\ref{tab:cls} separates per-window accuracy from system-level accuracy
+after voting. Quantisation did not reduce accuracy: the INT10 model with the deployed scales scores 97.77\% against 97.65\% for the
+float model. All four board logits of every test window equal those of the C++ model and of the Python integer reference (V1:
+95{,}404/95{,}404 windows; V2/V3: logits and class register 95{,}404/95{,}404; V3 vote outputs equal a Python vote on all windows).
+With on-chip preprocessing (V2/V3), 93{,}277 windows are correct; the confusion matrix (Figure~\ref{fig:cm}a) shows that the
+dominant error is normal windows predicted as misalignment (11.6\% of normal windows). The one-vs-rest macro ROC-AUC computed from
+the V1 board logits is 0.9991.
+
+\begin{table}[t]
+\centering\small
+\caption{Classification results on the test split (95{,}404 windows). ``Window'' = per-window decision; ``vote'' = majority of the
+last five window decisions over the continuous test stream, including recording boundaries. SW: software; HW: physical board.}
+\label{tab:cls}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Model / version & Accuracy & Accuracy & Macro-F1 & Normal & Evidence \\
+ & window & vote $k{=}5$ & window & recall & \\
+\midrule
+2-layer float, $L{=}1024$ (not deployed) & 98.22\% & --- & 97.12\% & 97.7\% & SW \\
+1-layer float, $L{=}256$                 & 97.65\% & --- & 95.46\% & 87.3\% & SW \\
+INT10 reference, deployed constants      & 97.77\% & --- & 95.65\% & 87.2\% & SW \\
+V1 (host preprocessing)                  & 97.77\% & --- & 95.65\% & 87.2\% & HW, bit-exact \\
+V2/V3 (on-chip preprocessing)            & 97.77\% & 99.08\% & 95.67\% & 87.2\% & HW, bit-exact \\
+\midrule
+V3, white noise at 0\,dB SNR             & 82.78\% & 83.94\% & 62.02\% & 0.3\% & HW, bit-exact \\
+V4 (noise-augmented weights), clean      & 97.40\% & 98.77\% & 94.92\% & 96.6\% & HW, bit-exact \\
+V4, white noise at 0\,dB SNR             & 90.13\% & 93.84\% & 83.51\% & 88.8\% & HW, bit-exact \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_confusion_vote.pdf}
+\caption{(a) Confusion matrix of the V2/V3 per-window class register on the board (row-normalised percentages).
+(b) Causal majority vote over the last $k$ windows of the same recording, computed from the board's per-window decisions; the
+first $k{-}1$ windows of each recording are excluded, so these values (99.56\% at $k = 5$) differ from the continuous-stream
+figure in Table~\ref{tab:cls} (99.08\%), which includes transitions between recordings.}
+\label{fig:cm}
+\end{figure}
+
+\textbf{Temporal voting.} Consecutive windows of one machine state are highly redundant, so a short majority vote trades decision
+delay for reliability (Figure~\ref{fig:cm}b). With $k = 5$ (102\ms\ of signal), normal recall rises from 87.2\% to 96.1\% in the
+per-recording analysis. In the deployed V3 hardware the vote runs continuously across the whole test stream; after each of the 232
+true class changes in that stream, the vote output became correct after a median of 2 and a maximum of 4 windows. The vote improves
+system-level reliability; it does not change the model's per-window accuracy, and on MAFAULDA it benefits from the fact that each
+recording has a constant label.
+
+\textbf{Noise robustness.} Additive white Gaussian noise was applied to the raw test signals and evaluated with the bit-exact C++
+model, which equals the board (Figure~\ref{fig:noise}). Accuracy of the deployed model is stable down to 10\,dB (96.77\%) but
+normal recall collapses below that, falling to 0.3\% at 0\,dB, because noisy normal windows are classified as faults. Training with
+noise at SNR drawn uniformly from 0--30\,dB in half of the batches (V4) costs 0.37\pp\ of clean accuracy and keeps normal recall at 88.8\% at 0\,dB. Both
+configurations were also run on the board with a 0\,dB copy of the test set (Table~\ref{tab:cls}). Removing single sensor channels
+(output stuck at zero) was harmless for the tachometer but reduced accuracy to 76--80\% for any underhang accelerometer axis;
+neither model was trained for this failure.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_noise.pdf}
+\caption{White-noise robustness of the INT10 models on the full test split (bit-exact C++ model; the clean and 0\,dB points were
+also measured on the board with identical results). V4 trades 0.37\pp\ of clean accuracy for a stable normal class.}
+\label{fig:noise}
+\end{figure}
+
+\textbf{Timing boundaries.} Four boundaries are distinguished (Table~\ref{tab:time}, Figure~\ref{fig:lat}). (i) The \emph{FPGA
+computation} has a fixed schedule: 15.02--15.04\ms\ from the HLS report, with routed timing met at \SI{100}{MHz}. This bound assumes
+an unstalled input stream. (ii) The \emph{board boundary} runs from the release of a window resident in board memory to the class
+(and vote) being readable by board software. It includes copying, DMA and register reads, and depends on Linux scheduling
+(SCHED\_FIFO on a dedicated core). (iii) A \emph{native C board loop}, added in the final optimisation phase, removes the Python
+runtime from this path. (iv) The \emph{end-to-end} boundary includes a Windows PC that streams the window over 100\,Mb/s Ethernet
+and receives the result.
+
+\begin{table}[t]
+\centering\small
+\caption{Measured and analytic latency per timing boundary (deadline = window period 20.48\ms). Board runs cycle through 4{,}096
+test windows held in board memory. Medians and maxima in ms.}
+\label{tab:time}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xlrrrr@{}}
+\toprule
+Boundary (version) & Windows & Median & p99.9 & Max & Over 20.48\ms \\
+\midrule
+FPGA computation, HLS schedule (V3) & --- & \multicolumn{3}{c}{15.02--15.04 (analytic)} & --- \\
+Native C board loop, DMA start $\to$ result sent (V3) & 250{,}000 & 15.05 & --- & 15.15 & 0 \\
+Board boundary, release $\to$ vote read, bitstream hash recorded (V3) & 100{,}000 & 16.10 & 16.78 & 16.94 & 0 \\
+Board boundary, release $\to$ class read, historical endurance run; bitstream identity not recorded (V2 or V3) & 1{,}400{,}000 & 15.97 & 16.55 & 19.25 & 0 \\
+Board boundary, release $\to$ vote read (V4) & 30{,}000 & 16.10 & 16.60 & 16.76 & 0 \\
+End to end: window ready on PC $\to$ result at PC; streamed transfer, native board loop (V3) & 100{,}000 & 15.52 & 18.03 & 49.11 & 42 (0.042\%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_board_latency.pdf}
+\caption{Board-boundary response times. (a) Complementary distribution for the historical 1.4\,M-window endurance run and the
+identity-verified 100\,k-window V3 run (which also includes the vote-register read). (b) Stage breakdown of the 100\,k run: the
+FPGA stage varies by only 0.29\ms\ (14.80--15.08\ms); variation comes from the software stages.}
+\label{fig:lat}
+\end{figure}
+
+\textbf{Interpretation.} No board-boundary run, including the 1.4\,M-window endurance run (about eight hours), produced a deadline
+miss. This is \emph{empirical deadline compliance}, not a guaranteed worst case: the observed maximum grew with run length (16.56,
+17.58 and 19.25\ms\ at 100\,k, 300\,k and 1.4\,M windows) while the 99.9th percentile stayed near 16.55\ms, which is the signature
+of a rare-event tail; in the slowest windows, the DMA-completion wait took about 3\ms\ longer than usual, which points to software
+or memory contention, since the core latency is fixed. The endurance run predates bitstream-hash logging. Its outputs match the C++ model on all
+1{,}400{,}200 windows, but because the vote does not alter the logits, this check cannot distinguish V2 from V3. The
+identity-verified 100\,k run was performed later to close this gap. For that run, a 95\% upper bound on the per-window miss
+probability is $2.1\times10^{-4}$ after correcting for serial correlation. Without real-time scheduling, the board path (V1)
+missed 73 of 30{,}000 deadlines. End to end, the PC receive path occasionally delays results by tens of milliseconds, so the complete
+system is soft real time.
+
+\textbf{Throughput and comparison with the on-board CPU.} Throughput matches the acquisition rate in every periodic run (48.83
+results/s, no backlog). Free-running over prepared windows, the board processed 60.9 windows/s. The identical INT10 C++ model on
+one ARM Cortex-A9 core needs 218.6\ms\ per window (median), so the FPGA path is about 14$\times$ faster than the processor already on
+the chip; even both ARM cores together reach only about 8.5 windows/s.
+
+% ==================================================================
+\section{Extended Research Investigations}
+\label{sec:ext}
+
+After the main system was complete, I carried out several follow-up studies, mostly to test my own design assumptions. Unless noted,
+they are software-only, use the validation split (the test split was not used for these comparisons), and none of the alternative
+models was deployed on the FPGA.
+
+\textbf{SP01: what aggregation and normalisation do to the signal.} The 4:1 mean is a four-tap moving average followed by decimation.
+It keeps about 3\% of the energy of a narrow \SI{22.0}{kHz} line and folds it to \SI{2.98}{kHz}. This line appears in all seven
+vibration and acoustic channels of every recording of every class (coherence 0.86--0.99 with the underhang axial channel), and its
+physical amplitude does not depend on the class. An earlier project decision had treated it as a class-specific bearing resonance;
+the study showed that this apparent class dependence came from dividing a constant tone by a class-dependent vibration level, so
+that rationale no longer holds. A fixed linear probe on log band energies still reaches 99.7\% balanced accuracy after aggregation
+(99.9\% at full band), so class information survives aggregation as a whole, although individual channels lose information,
+mainly from content above \SI{6.25}{kHz}.
+
+\textbf{SP02: amplitude information.} Per-window z-scoring hides the vibration level. Feeding the eight per-channel $\ln\sigma$
+values to the classifier head (128 extra parameters, values already computed by the on-chip preprocessing) raised validation
+balanced accuracy from 98.00\% to 99.37\% and normal recall from 96.0\% to 98.7\% (single seed; paired bootstrap intervals exclude
+zero). It also made the model sensitive to sensor gain: a 25\% common gain error reduced normal recall to 83.7\%, and one channel
+off by a factor of two could reduce it to almost zero. Training with random per-channel gains (factor up to 1.5) recovered most of
+the robustness (worst case over the pre-declared gain conditions 94.3\%, three seeds) at 0.4\pp\ of clean accuracy. This trade-off
+between information and calibration robustness is the main reason the amplitude-aware model was not deployed.
+
+\textbf{SP03: is the Transformer necessary?} The deployed architecture (T1) was compared with a 1D CNN of similar size (8{,}948
+parameters, about 7$\times$ fewer MACs), logistic regression and gradient-boosted trees on spectral features, with identical splits
+and training rules (Figure~\ref{fig:sp03}). On this dataset the answer is no. The CNN reached 99.99\% balanced accuracy over three
+seeds against 98.15\% for T1. With identical noise-augmented training, at 0\,dB T1 reached 85.4\% against 96.4\% for the CNN and
+96.9\% for boosted trees. With 5\% of the training recordings, T1 reached 73.6\% against 90.7--94.6\% for the CNN and logistic
+regression. T1 was also the weakest model on the unseen highest severity and the unseen speed band (single seed). Gain invariance follows from the input normalisation,
+not the architecture. The Transformer's value in this project is therefore the completed and verified hardware implementation, not
+classification performance; a quantised CNN on the same hardware flow is the most promising next step. The random recording-level
+split is close to saturation (several models exceed 99.9\%), which also shows why stricter splits are needed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig7_sp03.pdf}
+\caption{SP03 model comparison on the validation split (balanced accuracy). Spectral models use log band energies and $\ln\sigma$
+features. The noise group compares models trained with the same noise augmentation; the data-efficiency group uses 5\% of the
+training recordings (three seeds). Only T1 has a hardware implementation.}
+\label{fig:sp03}
+\end{figure}
+
+\textbf{Generalisation beyond the random split.} Retraining the deployed architecture (float) on stricter splits gave 97.9\%
+accuracy for an unseen 37--47\,Hz speed band and 95.7\% for unseen intermediate fault severities, but only 74.1\% (macro-F1
+72.4\%) when the highest severity of every fault type was held out. The model interpolates between known severities but does not
+extrapolate beyond them, a limitation that the random split does not reveal.
+
+\textbf{Hardware research variants.} Two hardware studies were carried to the board as separate bitstreams with their own
+references. (a) An exhaustive check over all 367{,}657{,}004 reachable input pairs proved that the softmax quotient never exceeds
+511, so the general divider could be replaced by an exact 9-step divider. Post-route LUTs fell by 15.5\% with bit-identical outputs
+on all test windows. (b) Lightweight integrity checks (input-buffer checksum, a repeated classifier tail, range comparators) cost 2.7\%
+LUTs and no measurable latency, and flagged every class-changing single-bit fault in a logical fault-injection campaign at three
+datapath sites. This campaign emulated transient bit flips; it is not radiation testing.
+
+\textbf{End-to-end latency optimisation.} A first measurement of the PC$\to$board$\to$PC path reported 99.6\% late results. Analysis
+showed that most of this came from a measurement artefact: the Python client recorded arrival times late because of interpreter
+locking. The real causes were (1) the PC holding back the tail of each 32\,KiB frame, fixed by a one-byte ``nudge'' packet;
+(2) 2.6\ms\ of wire time at 100\,Mb/s, hidden by streaming each window in 64-sample chunks during acquisition; (3) Python stalls on
+the board, removed by a native C loop; and (4) delays in the PC receive path, reduced by sending each result over one TCP and two
+UDP flows and using the first copy. The final 100\,k-window run had 42 misses (0.042\%), all outputs bit-exact, and no loss or
+reordering (Table~\ref{tab:time}). The remaining misses arise before the PC acknowledges the packet, which points to the PC network
+stack; confirming this would require kernel-level tracing with administrator rights.
+
+% ==================================================================
+\section{Limitations and Future Work}
+\label{sec:lim}
+
+\begin{itemize}
+\item \textbf{Data.} All results use one laboratory dataset recorded on one test rig. The random split shares conditions between train and test,
+  only 10 normal recordings are in the test set, and models do not extrapolate to unseen highest severities. Several follow-up
+  results (SP02, SP03, stricter splits) are single-split or validation-only; a frozen protocol for a final held-out test of the
+  alternative models was drafted but has not been run.
+\item \textbf{Representation.} Per-window normalisation makes the model gain-invariant but discards amplitude; adding amplitude
+  improves accuracy but introduces gain sensitivity. A deployed system would need sensor calibration or gain-robust training.
+\item \textbf{Acquisition.} No live sensor or ADC was connected; ``raw'' input means MAFAULDA samples streamed from board memory in
+  ADC format. Analog front-end effects, clipping and drift are not covered.
+\item \textbf{Timing.} Only the FPGA computation has an analytic bound, and that bound assumes an unstalled input stream. Board-level results are
+  empirical (finite runs, Linux user space without memory locking in most runs), and the 1.4\,M-window run lacks a recorded bitstream
+  identity. The PC path is soft real time and depends on the operating system and network; GUI updates and visible-pixel latency
+  were not bounded. A formal guarantee would require the decision and an alarm output in programmable logic (sensor $\to$ FPGA
+  $\to$ alarm), with the PC as a non-critical monitor.
+\item \textbf{Hardware.} DSP usage is at 210 of 220 slices, which leaves little room for larger models on the XC7Z020. Power was not measured (the board has no current sensor; Vivado's
+  vectorless estimate for the IP is 0.63\,W), so energy per inference is unknown. Hardware costs of the alternative models in SP03 are analytic estimates only.
+\end{itemize}
+Natural next steps are: a quantised 1D CNN implemented with the same verification chain, for a direct comparison of hardware cost; gain-robust
+amplitude features; evaluation on a second dataset or machine; measured energy; and moving the decision into a
+sensor-to-alarm path in logic.
+
+% ==================================================================
+\section{Conclusion}
+\label{sec:concl}
+
+The thesis delivers a working data-to-decision pipeline in which a Transformer classifier, together with per-window normalisation,
+INT10 quantisation and temporal voting, runs in the programmable logic of a Zynq-7020. On all 95{,}404 test windows the board's logits are
+bit-identical to an integer software reference; per-window accuracy is 97.77\% and the five-window vote reaches 99.08\%. The
+FPGA computation takes 15.0\ms\ per 20.48\ms\ window, and board-side runs of up to 1.4\,M windows completed without a deadline
+miss, which supports empirical rather than formally guaranteed real-time operation. The most useful lessons were methodological:
+real-time claims must name their boundary; quantised references must use the exact deployed constants; and the dataset split and
+the input representation influenced the conclusions at least as much as the model architecture. The follow-up comparison showing
+that simpler models are competitive on MAFAULDA does not change the engineering result, but it determines where further research
+effort should go.
+
+\vspace{-2pt}
+{\small
+\bibliographystyle{unsrtnat}
+\setlength{\bibsep}{1.5pt}
+\bibliography{references}
+}
+
+\end{document}
